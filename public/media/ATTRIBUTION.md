@@ -32,3 +32,9 @@ Original generated photoreal artwork of a fictional rural Bangladesh veranda wit
 ### Lovachora Tea Garden · Sylhet
 Genuine still photograph by Shahriar Islam, [Lovachora Tea Garden.jpg](https://commons.wikimedia.org/wiki/File:Lovachora_Tea_Garden.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 Cropped, resized and animated with artificial camera drift; derivative clips/poster remain CC BY-SA 4.0. Not real video footage. Separate on-device environmental ambience.
+
+### Village Pond · Bengal
+Genuine video footage of white ducks in Bangladesh, Tanvir Rahat, 15 May 2024. [Source](https://commons.wikimedia.org/wiki/File:White_ducks_swim_in_the_pond,_Bangladesh.webm) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Silent source SHA-256 0376432b194221b025d8b262b16671b68308b7c4b75f44e0d1870c503a94d9a8. Cropped, graded, short motion-aligned loop transition, resized, and composited behind an original AI-generated transparent wooden window and banana leaf. The composite still and videos remain CC BY-SA 4.0, separate from independent app code and synthesized environmental audio. The window is fictional, the ducks and water are recorded, and the source audio is removed. 480p and 720p delivery from cropped footage.
+
+### Padma Twilight · Rajbari
+Real source photograph by Nazmulasha, 29 August 2016. [Source](https://commons.wikimedia.org/wiki/File:The_Twilight_moment-_Great_Padma_River.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Source SHA-256 51282a08db7dc6adc9a0cda1a0fb98ac8f821b3204497024d1b0bf1a1413f36a. Generated 20-second animation from the photograph using cyclic displacement in the lower water, not recorded moving footage. Original sky and boat retained. Photo-derived clips and poster remain CC BY-SA 4.0. Separate synthesized non-musical ambience.

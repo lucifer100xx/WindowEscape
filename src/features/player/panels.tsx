@@ -420,9 +420,9 @@ export function QualityPanel({ scene, source, onClose }: { scene: SceneDefinitio
   const sourceText = !source
     ? '—'
     : source.kind === 'video'
-      ? `${scene.recordedFootage ? 'Real footage' : scene.animatedArtwork ? (scene.animatedArtwork.photoCredit ? 'Animated photo' : 'Animated artwork') : 'Video loop'}, ${source.quality}${source.offline ? ' (offline copy)' : ''}`
+      ? `${scene.recordedFootage ? (scene.recordedFootage.composition ? 'Footage + AI' : 'Real footage') : scene.animatedArtwork ? (scene.animatedArtwork.photoCredit ? 'Animated photo' : 'Animated artwork') : 'Video loop'}, ${source.quality}${source.offline ? ' (offline copy)' : ''}`
       : source.kind === 'animated-still' ? (scene.animatedArtwork?.photoCredit ? 'Photographic still' : 'Original artwork (still)')
-      : source.kind === 'recorded-still' ? 'Recorded still (actual frame from the recording)'
+      : source.kind === 'recorded-still' ? (scene.recordedFootage?.composition ? 'Composite still (frame from the edited loop)' : 'Recorded still (actual frame from the recording)')
       : source.kind === 'cinematic'
         ? 'Cinematic view (original still with live atmosphere)'
       : source.kind === 'live'
@@ -444,7 +444,7 @@ export function QualityPanel({ scene, source, onClose }: { scene: SceneDefinitio
             label="Playback quality"
             value={quality}
             onChange={setQuality}
-            options={[{ value: 'auto', label: 'Auto' }, ...qualities.map((q) => ({ value: q, label: q })), ...(art ? [{ value: 'cinematic' as const, label: 'Cinematic view' }] : []), { value: 'live', label: scene.recordedFootage ? 'Recorded still' : scene.animatedArtwork ? (scene.animatedArtwork.photoCredit ? 'Photographic still' : 'Artwork still') : 'Live render' }]}
+            options={[{ value: 'auto', label: 'Auto' }, ...qualities.map((q) => ({ value: q, label: q })), ...(art ? [{ value: 'cinematic' as const, label: 'Cinematic view' }] : []), { value: 'live', label: scene.recordedFootage ? (scene.recordedFootage.composition ? 'Composite still' : 'Recorded still') : scene.animatedArtwork ? (scene.animatedArtwork.photoCredit ? 'Photographic still' : 'Artwork still') : 'Live render' }]}
           />
         </Group>
       )}

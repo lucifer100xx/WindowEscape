@@ -33,10 +33,10 @@ function scene(seed: SceneSeed): SceneDefinition {
     thumbnail: seed.recordedFootage?.poster ?? seed.animatedArtwork?.poster ?? CINEMATIC_ART[seed.id]?.thumbnail ?? entry?.thumbnail ?? `/thumbs/${seed.id}.webp`,
     license: { ...ORIGINAL, ...(CINEMATIC_ART[seed.id] ? { visuals: 'Original WindowEscape cinematic concept artwork and procedural fallback.' } : {}) },
   };
-  if (seed.recordedFootage) def.license = { visuals: `Real camera footage, ${seed.recordedFootage.licenseLabel}; ${seed.recordedFootage.editDescription}`, audio: seed.recordedFootage.ambientDescription, attribution: seed.recordedFootage.author };
+  if (seed.recordedFootage) def.license = { visuals: `${seed.recordedFootage.composition ? "Camera footage + AI foreground" : "Real camera footage"}, ${seed.recordedFootage.licenseLabel}; ${seed.recordedFootage.editDescription}`, audio: seed.recordedFootage.ambientDescription, attribution: seed.recordedFootage.author };
   if (seed.animatedArtwork) {
     const credit = seed.animatedArtwork.photoCredit;
-    def.license = { visuals: credit ? `Animated photograph, ${credit.licenseLabel}; cropped and resized with artificial camera movement, derivative under the same license.` : 'Original AI-generated photoreal artwork, with authored rain animation (not camera footage).', audio: ORIGINAL.audio, attribution: credit?.author ?? ORIGINAL.attribution };
+    def.license = { visuals: credit ? `Animated photograph, ${credit.licenseLabel}; artificial motion applied, derivative under the same license.` : 'Original AI-generated photoreal artwork, with authored rain animation (not camera footage).', audio: ORIGINAL.audio, attribution: credit?.author ?? ORIGINAL.attribution };
   }
   if (entry?.video?.length) def.video = entry.video;
   return def;
@@ -255,6 +255,19 @@ export const SCENES: SceneDefinition[] = [
     tags: ['bengal', 'bangladesh', 'monsoon', 'rain', 'village', 'tin roof', 'animated artwork'],
   }),
   scene({
+    id: 'bengal-pond-window',
+    title: 'Village Pond · Bengal',
+    category: 'bengal',
+    collection: 'bengal',
+    recipe: 'bengal-monsoon',
+    description: 'Real white ducks glide across a green Bangladeshi pond, framed by an original weathered wooden window and banana leaf.',
+    recordedFootage: { composition: 'ai-foreground', author: 'Tanvir Rahat', location: 'Bangladesh', sourceUrl: 'https://commons.wikimedia.org/wiki/File:White_ducks_swim_in_the_pond,_Bangladesh.webm', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/', licenseLabel: 'CC BY-SA 4.0', editDescription: 'Real duck and water movement with a fictional AI-generated wooden window foreground. Cropped, color-adjusted, resized and briefly dissolved for looping. Composite clips and poster licensed CC BY-SA 4.0; no native 1080p claim.', ambientDescription: 'Independent synthesized river ripples, forest and birds; source audio removed.', poster: '/cinematic/bengal-pond-window.webp' },
+    audio: { tracks: ['river', 'birds', 'forest', 'wind'], defaults: mix({ river: 0.34, birds: 0.16, forest: 0.16, wind: 0.07 }) },
+    time: { default: 'day', supported: ['day'] },
+    weather: { supported: [], defaults: {} },
+    tags: ['bengal', 'bangladesh', 'village', 'pond', 'ducks', 'real footage', 'ai foreground'],
+  }),
+  scene({
     id: 'village-train-journey',
     title: 'Village Train Journey',
     category: 'bengal',
@@ -306,6 +319,19 @@ export const SCENES: SceneDefinition[] = [
     time: { default: 'day', supported: ['day'] },
     weather: { supported: [], defaults: {} },
     tags: ['bengal', 'bangladesh', 'rajshahi', 'river', 'real footage', 'panorama'],
+  }),
+  scene({
+    id: 'padma-twilight',
+    title: 'Padma Twilight · Rajbari',
+    category: 'bengal',
+    collection: 'bengal',
+    recipe: 'padma-river',
+    description: 'A silhouetted wooden boat and boatman beneath a vivid red-and-gold Padma twilight, with softly animated river reflections.',
+    animatedArtwork: { poster: '/cinematic/padma-twilight.webp', description: 'Genuine 2016 still photograph of the Padma in Rajbari, Bangladesh; original boat and sky retained, artificial cyclic motion applied only to the lower water. Not recorded moving footage. Edited photograph and derived video licensed CC BY-SA 4.0.', photoCredit: { author: 'Nazmulasha', sourceUrl: 'https://commons.wikimedia.org/wiki/File:The_Twilight_moment-_Great_Padma_River.jpg', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/', licenseLabel: 'CC BY-SA 4.0' } },
+    audio: { tracks: ['river', 'wind', 'forest'], defaults: mix({ river: 0.48, wind: 0.14, forest: 0.06 }) },
+    time: { default: 'dusk', supported: ['dusk'] },
+    weather: { supported: [], defaults: {} },
+    tags: ['bengal', 'bangladesh', 'rajbari', 'padma', 'river', 'boat', 'sunset', 'animated photo'],
   }),
   scene({
     id: 'sreemangal-tea-gardens',

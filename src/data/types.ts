@@ -94,6 +94,8 @@ export type SceneVisual =
   | { kind: 'media'; media: 'image' | 'video'; blobId: string; fileName: string };
 
 export interface RecordedFootage {
+  /** Real video with an independently generated foreground layered over it. */
+  composition?: "ai-foreground";
   author: string;
   location: string;
   sourceUrl: string;
@@ -115,7 +117,7 @@ export interface SceneDefinition {
   visual: SceneVisual;
   /** Optional pre-rendered video loops. Absent = live render only. */
   video?: VideoVariant[];
-  /** Genuine recorded footage; the poster is a still from the same recording. */
+  /** Genuine recorded footage, optionally composited with an original foreground. */
   recordedFootage?: RecordedFootage;
   /** Original synthetic animated image, never represented as camera footage. */
   animatedArtwork?: { poster: string; description: string; photoCredit?: Pick<RecordedFootage, "author" | "sourceUrl" | "licenseUrl" | "licenseLabel"> };

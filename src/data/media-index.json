@@ -30,6 +30,31 @@
       }
     ]
   },
+  "bengal-pond-window": {
+    "thumbnail": "/cinematic/bengal-pond-window.webp",
+    "video": [
+      {
+        "time": "day",
+        "durationSec": 6.5,
+        "sources": [
+          {
+            "quality": "480p",
+            "src": "/media/scenes/bengal-pond-window/480p.mp4",
+            "type": "video/mp4; codecs=\"avc1.64001e\"",
+            "bytes": 2242076,
+            "sha256": "30e3befdc1314f5648c67068169df41affd00325d2b54ce344bee8c5fbc7d782"
+          },
+          {
+            "quality": "720p",
+            "src": "/media/scenes/bengal-pond-window/720p.mp4",
+            "type": "video/mp4; codecs=\"avc1.64001f\"",
+            "bytes": 5476121,
+            "sha256": "f33259681910fc5f12efe831efd66c3caf515a803bd8fc0191d51df2c8d8656d"
+          }
+        ]
+      }
+    ]
+  },
   "countryside-road-trip": {
     "thumbnail": "/thumbs/countryside-road-trip.webp"
   },
@@ -267,6 +292,38 @@
   },
   "padma-river": {
     "thumbnail": "/thumbs/padma-river.webp"
+  },
+  "padma-twilight": {
+    "thumbnail": "/cinematic/padma-twilight.webp",
+    "video": [
+      {
+        "time": "dusk",
+        "durationSec": 20,
+        "sources": [
+          {
+            "quality": "480p",
+            "src": "/media/scenes/padma-twilight/480p.mp4",
+            "type": "video/mp4; codecs=\"avc1.64001e\"",
+            "bytes": 1995510,
+            "sha256": "75185300c74282adca4e15259a08667adc622ec58eaa400d4fd7580cf1945b11"
+          },
+          {
+            "quality": "720p",
+            "src": "/media/scenes/padma-twilight/720p.mp4",
+            "type": "video/mp4; codecs=\"avc1.64001f\"",
+            "bytes": 4131883,
+            "sha256": "a1353e3b20f1a356a95843c79cf3382f919eb2d4c6edf561fee4eceffb184dde"
+          },
+          {
+            "quality": "1080p",
+            "src": "/media/scenes/padma-twilight/1080p.mp4",
+            "type": "video/mp4; codecs=\"avc1.640028\"",
+            "bytes": 9607241,
+            "sha256": "a0e557153e1cfee3b12aa6a472b92c48c9874fba83c9ff75f3f088254ce9cab7"
+          }
+        ]
+      }
+    ]
   },
   "rainy-coffee-shop": {
     "thumbnail": "/thumbs/rainy-coffee-shop.webp"

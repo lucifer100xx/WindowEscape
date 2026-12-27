@@ -160,7 +160,7 @@ export function Stage(p: StageProps) {
     if (visual.kind === 'media') cb.current.onSource?.({ kind: visual.media === 'video' ? 'user-video' : 'image' });
     else if (artReady) cb.current.onSource?.({ kind: 'cinematic' });
     else if (!source && animatedPoster) cb.current.onSource?.({ kind: 'animated-still', fallbackReason: videoFailed ?? (cb.current.scene.animatedArtwork?.photoCredit ? 'Photographic still; moving loop unavailable or unselected.' : 'Original artwork; moving rain loop unavailable or unselected.') });
-    else if (!source && recordedPoster) cb.current.onSource?.({ kind: 'recorded-still', fallbackReason: videoFailed ?? 'Actual recorded frame; moving footage is unavailable or unselected.' });
+    else if (!source && recordedPoster) cb.current.onSource?.({ kind: 'recorded-still', fallbackReason: videoFailed ?? (cb.current.scene.recordedFootage?.composition ? 'Composite still; moving footage is unavailable or unselected.' : 'Actual recorded frame; moving footage is unavailable or unselected.') });
     else if (!source) cb.current.onSource?.({ kind: 'live', fallbackReason: videoFailed ?? (art && failedArt === art.src ? 'Cinematic artwork unavailable, showing the original live scene.' : undefined) });
   }, [visual, source, videoFailed, artReady, art, failedArt, recordedPoster, animatedPoster]);
 
@@ -192,7 +192,7 @@ export function Stage(p: StageProps) {
       cb.current.onError?.("Your video couldn't be played. The file may be in a format this browser doesn't support.");
       return;
     }
-    const reason = animatedPoster ? (p.scene.animatedArtwork?.photoCredit ? 'Moving loop unavailable; showing the photograph.' : 'Moving rain loop unavailable; showing its original artwork.') : recordedPoster ? 'Moving footage unavailable; showing an actual still from this recording.' : navigator.onLine ? "The video loop couldn't be played, so you're seeing the live render." : "You're offline and this video isn't downloaded, so you're seeing the live render.";
+    const reason = animatedPoster ? (p.scene.animatedArtwork?.photoCredit ? 'Moving loop unavailable; showing the photograph.' : 'Moving rain loop unavailable; showing its original artwork.') : recordedPoster ? (p.scene.recordedFootage?.composition ? 'Moving footage unavailable; showing the composite still.' : 'Moving footage unavailable; showing an actual still from this recording.') : navigator.onLine ? "The video loop couldn't be played, so you're seeing the live render." : "You're offline and this video isn't downloaded, so you're seeing the live render.";
     setVideoFailed(reason);
     setVideoReady(false);
   };
