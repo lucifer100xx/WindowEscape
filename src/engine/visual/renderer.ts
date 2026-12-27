@@ -405,3 +405,46 @@ export function renderStill(
   bg.forEach((l) => l.dispose?.());
   fg.forEach((l) => l.dispose?.());
 }
+
+/**
+ * Offline/export-only preparation for a deterministic background loop.
+ * The recipe's resource-intensive static tiles are built once rather than
+ * allocating new canvases on every frame. The frame state is identical to
+ * renderStill() and no foreground or runtime effects are baked into the loop.
+ */
+export function prepareBackgroundLoop(
+  canvas: HTMLCanvasElement,
+  spec: SceneSpec,
+  opts: { w: number; h: number; loopSec: number; rain?: number; detail?: number },
+) {
+  const ctx = canvas.getContext('2d');
+  if (!ctx) throw new Error('Canvas 2D unavailable');
+  if (!spec.recipe) throw new Error('prepareBackgroundLoop needs a procedural recipe');
+  canvas.width = opts.w;
+  canvas.height = opts.h;
+  const recipe = getRecipe(spec.recipe);
+  const pal = recipe.palette(spec.time);
+  const detail = opts.detail ?? 1;
+  const env: PrepareEnv = { w: opts.w, h: opts.h, scale: 1, palette: pal, detail };
+  const layers = recipe.background(spec);
+  try {
+    layers.forEach(layer => layer.prepare(env));
+  } catch (error) {
+    layers.forEach(layer => layer.dispose?.());
+    throw error;
+  }
+  return {
+    draw(t: number) {
+      // renderStill starts from a blank canvas; preserve that exact behavior.
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.clearRect(0, 0, opts.w, opts.h);
+      const f: FrameState = {
+        t, dt: 1 / 30, w: opts.w, h: opts.h, palette: pal, detail,
+        motion: 1, speed: 1, loopSec: opts.loopSec, flicker: 0.6, rain: opts.rain ?? 0,
+      };
+      f.flicker = flickerAt(f);
+      drawLayers(ctx, layers, f);
+    },
+    dispose() { layers.forEach(layer => layer.dispose?.()); },
+  };
+}

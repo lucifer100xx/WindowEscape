@@ -51,6 +51,20 @@
             "type": "video/mp4; codecs=\"avc1.4d401e\"",
             "bytes": 113648,
             "sha256": "ee9cc9a57adc4e460d58429f5ec50318ce51538dfe4769ed11c66338d07f8764"
+          },
+          {
+            "quality": "1080p",
+            "src": "/media/scenes/forest-cabin/1080p.webm",
+            "type": "video/webm; codecs=\"vp9\"",
+            "bytes": 369632,
+            "sha256": "fcfec5233cce6b6e60f8021e706d7090f1ba0f71b43a8c385418f710ceaeacde"
+          },
+          {
+            "quality": "1080p",
+            "src": "/media/scenes/forest-cabin/1080p.mp4",
+            "type": "video/mp4; codecs=\"avc1.42c028\"",
+            "bytes": 1000447,
+            "sha256": "0f8d1749853acda93e35d41b3d4a934fb8be54ee22b5ef33d2b671d96ddafb4e"
           }
         ]
       }
