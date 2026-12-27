@@ -14,3 +14,6 @@ Every visual and sound in WindowEscape is original and made for this project.
 No third-party footage, photos, recordings or remote URLs are used. Sizes and SHA-256 hashes of every video file are listed in `src/data/media-index.json`, and downloads are verified against them.
 
 Files you import in the scene builder stay in your browser's storage. They are never uploaded, and they aren't covered by this file.
+
+## V2 cinematic concept art
+The individual `/cinematic/*.webp` stills and corresponding `/thumbs/*-cinematic.webp` were newly generated with OpenAI's built-in image generator for WindowEscape. No third-party footage or recording was retrieved. Prompt summaries and usage distinction are in docs/V2-CINEMATIC.md; source dimensions, checksums and crop/window masks are recorded in src/data/cinematic-index.json. Original runtime renderer and sound assets are unchanged.

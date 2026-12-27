@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
-import type { AppMode, QualityPreference, SceneDefinition, TimeOfDay, WeatherKind, WeatherState } from '@/data/types';
+import type { AppMode, SceneDefinition, TimeOfDay, WeatherKind, WeatherState } from '@/data/types';
+import type { PlaybackQuality } from '@/data/cinematic';
 import { WEATHER_KINDS } from '@/data/types';
 import { sceneMixDefaults } from '@/data/registry';
 import { storage } from './persist';
@@ -23,11 +24,13 @@ export interface PlayerState {
   master: number;
   muted: boolean;
   weather: WeatherState;
+  linkRain: boolean;
   time: TimeOfDay;
+  autoTime: boolean;
   brightness: number;
   warmth: number;
   /** 'live' forces the procedural renderer even when a video loop exists. */
-  quality: QualityPreference | 'live';
+  quality: PlaybackQuality;
   controlsHidden: boolean;
   journey: JourneyState;
   /** Session bookkeeping for history. */
@@ -42,10 +45,12 @@ export interface PlayerState {
   setMaster: (v: number) => void;
   toggleMute: () => void;
   setWeather: (k: WeatherKind, v: number) => void;
-  setTime: (t: TimeOfDay) => void;
+  setLinkRain: (on: boolean) => void;
+  setTime: (t: TimeOfDay, manual?: boolean) => void;
+  setAutoTime: (on: boolean) => void;
   setBrightness: (v: number) => void;
   setWarmth: (v: number) => void;
-  setQuality: (q: QualityPreference | 'live') => void;
+  setQuality: (q: PlaybackQuality) => void;
   setControlsHidden: (h: boolean) => void;
   startJourney: (minutes: number) => void;
   tickJourney: (dt: number) => void;
@@ -71,7 +76,9 @@ export const usePlayer = create<PlayerState>()(
       master: 0.7,
       muted: false,
       weather: { ...EMPTY_WEATHER },
+      linkRain: false,
       time: 'night',
+      autoTime:false,
       brightness: 1,
       warmth: 0,
       quality: 'auto',
@@ -82,7 +89,8 @@ export const usePlayer = create<PlayerState>()(
 
       loadScene: (scene, opts) => {
         const s = get();
-        const levels = opts?.keepMix && s.sceneId ? s.levels : sceneMixDefaults(scene);
+        const mix = opts?.keepMix && s.sceneId ? s.levels : sceneMixDefaults(scene);
+        const levels = s.linkRain && scene.weather.supported.includes('rain') ? {...mix,rain:sceneWeather(scene).rain} : mix;
         set({
           sceneId: scene.id,
           levels,
@@ -98,12 +106,17 @@ export const usePlayer = create<PlayerState>()(
       },
       setPlaying: (p) => set({ playing: p, lastActive: Date.now() }),
       setMode: (m) => set({ mode: m }),
-      setLevel: (id, v) => set((s) => ({ levels: { ...s.levels, [id]: Math.max(0, Math.min(1, v)) } })),
-      setLevels: (levels) => set({ levels: { ...levels } }),
+      setLevel: (id, v) => set((s) => ({ levels: { ...s.levels, [id]: Math.max(0, Math.min(1, v)) }, ...(id==='rain' ? {linkRain:false} : {}) })),
+      setLevels: (levels) => set({ levels: { ...levels }, linkRain:false }),
       setMaster: (v) => set({ master: Math.max(0, Math.min(1, v)), muted: false }),
       toggleMute: () => set((s) => ({ muted: !s.muted })),
-      setWeather: (k, v) => set((s) => ({ weather: { ...s.weather, [k]: Math.max(0, Math.min(1, v)) } })),
-      setTime: (t) => set({ time: t }),
+      setWeather: (k, v) => set((s) => {
+        const value=Math.max(0,Math.min(1,v));
+        return { weather: {...s.weather,[k]:value}, ...(k==='rain' && s.linkRain ? {levels:{...s.levels,rain:value}} : {}) };
+      }),
+      setLinkRain: (on) => set((s) => ({linkRain:on, ...(on ? {levels:{...s.levels,rain:s.weather.rain}} : {})})),
+      setTime: (t,manual=true) => set({time:t,...(manual?{autoTime:false}:{})}),
+      setAutoTime:on=>set({autoTime:on}),
       setBrightness: (v) => set({ brightness: Math.max(0.2, Math.min(1.3, v)) }),
       setWarmth: (v) => set({ warmth: Math.max(-1, Math.min(1, v)) }),
       setQuality: (q) => set({ quality: q }),
@@ -128,7 +141,9 @@ export const usePlayer = create<PlayerState>()(
         master: s.master,
         muted: s.muted,
         weather: s.weather,
+        linkRain: s.linkRain,
         time: s.time,
+        autoTime:s.autoTime,
         brightness: s.brightness,
         warmth: s.warmth,
         quality: s.quality,

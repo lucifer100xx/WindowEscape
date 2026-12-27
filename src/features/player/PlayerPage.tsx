@@ -1,3 +1,4 @@
+import {usePlaylist} from '@/store/playlist';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, Navigate, useNavigate, useParams } from 'react-router';
 import {
@@ -8,6 +9,7 @@ import {
   EyeOff,
   Heart,
   Maximize,
+  PictureInPicture2,
   Minimize,
   Pause,
   Play,
@@ -19,7 +21,7 @@ import {
   Gauge,
   CheckCircle2,
 } from 'lucide-react';
-import type { AppMode } from '@/data/types';
+import {VIDEO_QUALITIES,type AppMode,type VideoQuality} from '@/data/types';
 import { useAllScenes, useScene } from '@/data/registry';
 import { usePlayer } from '@/store/player';
 import { useLibrary } from '@/store/library';
@@ -100,6 +102,7 @@ function Player({ sceneId }: { sceneId: string }) {
   }, [scene]);
 
   const p = usePlayer();
+  const queue=usePlaylist();
   const settings = useSettings();
   const { profile, reducedMotion } = useStageEnv();
   const engine = useEngineSnapshot();
@@ -113,8 +116,9 @@ function Player({ sceneId }: { sceneId: string }) {
   const [panel, setPanel] = useState<PanelId | null>(null);
   const [source, setSource] = useState<StageSource | null>(null);
   const [overControls, setOverControls] = useState(false);
+  const [keyboardControls,setKeyboardControls]=useState(false);
   const hardHidden = p.controlsHidden;
-  const visible = useIdleVisibility(Math.max(1500, settings.autoHideSec * 1000), panel !== null || overControls, hardHidden, rootRef);
+  const visible = useIdleVisibility(Math.max(1500, settings.autoHideSec * 1000), panel !== null || overControls || keyboardControls || !p.playing || (p.mode === 'journey' && !p.journey.active), hardHidden, rootRef);
 
   // Escape mode starts fully immersive.
   useEffect(() => {
@@ -139,7 +143,7 @@ function Player({ sceneId }: { sceneId: string }) {
     return () => window.clearInterval(id);
   }, [p.playing, p.journey.active]);
   useEffect(() => {
-    if (journeyStage?.time && scene?.time.supported.includes(journeyStage.time)) usePlayer.getState().setTime(journeyStage.time);
+    if (journeyStage?.time && scene?.time.supported.includes(journeyStage.time)) usePlayer.getState().setTime(journeyStage.time,false);
   }, [journeyStage?.label, journeyStage?.time, scene]);
 
   const scenery = scene?.journey ? (journeyStage?.scenery ?? scene.journey.stages[0]?.scenery) : undefined;
@@ -251,12 +255,24 @@ function Player({ sceneId }: { sceneId: string }) {
   const fade = cn('transition-opacity duration-500', visible ? 'opacity-100' : 'pointer-events-none opacity-0');
   const modes = MODES.filter((m) => m.id !== 'journey' || scene.journey);
   const needsTap = p.playing && engine.state === 'locked';
+  const journeySetup = p.mode === 'journey' && !!scene.journey && !p.journey.active;
   const hasDownload = scene.visual.kind === 'procedural' && !!scene.video?.length;
+  const canPiP=!!document.pictureInPictureEnabled && (source?.kind==='video'||source?.kind==='user-video');
+  const togglePiP=async()=>{
+    try{if(document.pictureInPictureElement){await document.exitPictureInPicture();return;}
+      const video=rootRef.current?.querySelector<HTMLVideoElement>('video[data-testid="scene-video"]');
+      if(!video||video.readyState<2){toast('Wait for the video loop to load.');return;}
+      await video.requestPictureInPicture();toast('Floating video only; the live weather layer stays in WindowEscape.');
+    }catch{toast('Picture-in-picture is unavailable for this scene.','info');}
+  };
 
   return (
     <div
       ref={rootRef}
       className={cn('on-stage fixed inset-0 select-none overflow-hidden bg-black', !visible && 'cursor-none')}
+      onKeyDownCapture={(e)=>{if(!isTypingTarget(e.target))setKeyboardControls(true);}}
+      onPointerMoveCapture={()=>setKeyboardControls(false)}
+      onPointerDownCapture={()=>setKeyboardControls(false)}
       onPointerDown={(e) => {
         if (hardHidden && e.target === e.currentTarget) usePlayer.getState().setControlsHidden(false);
       }}
@@ -275,6 +291,9 @@ function Player({ sceneId }: { sceneId: string }) {
           brightness={brightness}
           warmth={p.warmth}
           quality={p.quality}
+          journeyActive={p.journey.active && p.mode === 'journey'}
+          verifiedVideo={dl?.status === 'complete'}
+          verifiedQuality={dl?.status === 'complete' && VIDEO_QUALITIES.includes(dl.quality as VideoQuality) ? dl.quality as VideoQuality : undefined}
           profile={profile}
           reducedMotion={reducedMotion}
           allowLightning={lightningAllowed}
@@ -303,8 +322,8 @@ function Player({ sceneId }: { sceneId: string }) {
       {p.mode === 'desk' && <DeskOverlay visible={visible} />}
 
       {/* Paused / tap-to-start */}
-      {(!p.playing || needsTap) && !hardHidden && (
-        <div className="pointer-events-none absolute inset-0 z-20 grid place-items-center">
+      {(!p.playing || needsTap) && !hardHidden && !journeySetup && (
+        <div className={cn("pointer-events-none absolute inset-0 z-20 grid", p.mode === "escape" ? "place-items-center" : "place-items-end justify-items-center pb-24")}>
           <button
             type="button"
             onClick={startPlayback}
@@ -314,7 +333,7 @@ function Player({ sceneId }: { sceneId: string }) {
             <span className="stage-glass grid h-20 w-20 place-items-center rounded-full">
               <Play size={30} fill="currentColor" className="ml-1" />
             </span>
-            <span className="text-sm text-dim">{needsTap ? 'Tap to start sound' : engine.state === 'unsupported' ? 'Sound is not supported in this browser' : 'Press play to step inside'}</span>
+            <span className="rounded-full bg-black/70 px-3 py-1.5 text-sm text-white">{needsTap ? 'Tap to start sound' : engine.state === 'unsupported' ? 'Sound is not supported in this browser' : 'Press play to step inside'}</span>
           </button>
         </div>
       )}
@@ -332,7 +351,7 @@ function Player({ sceneId }: { sceneId: string }) {
           <div className="min-w-0 flex-1">
             <h1 className="truncate font-display text-xl md:text-2xl">{scene.title}</h1>
             <p className="truncate text-[12.5px] text-dim">
-              {source?.kind === 'video' ? `Video loop · ${source.quality}${source.offline ? ' · offline' : ''}` : source?.kind === 'live' ? 'Live render' : source?.kind === 'image' ? 'Your image' : source?.kind === 'user-video' ? 'Your video' : ''}
+              {source?.kind === 'video' ? `Video loop · ${source.quality}${source.offline ? ' · offline' : ''}` : source?.kind === 'cinematic' ? 'Cinematic view · animated still' : source?.kind === 'live' ? 'Live render' : source?.kind === 'image' ? 'Your image' : source?.kind === 'user-video' ? 'Your video' : ''}
               {journeyStage && p.mode === 'journey' ? ` · ${journeyStage.label}` : ''}
             </p>
           </div>
@@ -344,6 +363,7 @@ function Player({ sceneId }: { sceneId: string }) {
               {dl?.status === 'complete' ? <CheckCircle2 size={19} /> : <Download size={19} />}
             </IconButton>
           )}
+          {canPiP && <IconButton tone="stage" label="Floating video (picture-in-picture)" onClick={()=>void togglePiP()} className="hidden sm:inline-flex"><PictureInPicture2 size={19}/></IconButton>}
           {fullscreenSupported() && (
             <IconButton tone="stage" label={isFs ? 'Exit fullscreen (F)' : 'Fullscreen (F)'} onClick={() => void toggleFullscreen(rootRef.current)}>
               {isFs ? <Minimize size={19} /> : <Maximize size={19} />}
@@ -369,6 +389,7 @@ function Player({ sceneId }: { sceneId: string }) {
           ))}
           </div>
         </nav>
+        {queue.active && <div className="mx-auto mt-2 flex max-w-fit items-center gap-2 rounded-full bg-black/70 px-3 py-1 text-xs text-white"><span>Playlist {queue.index+1}/{queue.items.length}</span><button type="button" onClick={queue.stop} className="underline">Stop playlist</button></div>}
       </header>
 
       {/* Bottom bar */}

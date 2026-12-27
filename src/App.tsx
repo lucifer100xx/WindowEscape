@@ -7,6 +7,7 @@ import { Toaster } from '@/components/Toaster';
 import { whenHydrated } from '@/store/persist';
 import { useSettings } from '@/store/settings';
 import { useLibrary } from '@/store/library';
+import { usePlaylist } from '@/store/playlist';
 import { usePlayer } from '@/store/player';
 import { useFocus } from '@/store/focus';
 import { useSleep } from '@/store/sleep';
@@ -20,7 +21,7 @@ const CollectionPage = lazy(() => import('@/features/collection/CollectionPage')
 const SettingsPage = lazy(() => import('@/features/settings/SettingsPage').then((m) => ({ default: m.SettingsPage })));
 const BuilderPage = lazy(() => import('@/features/builder/BuilderPage').then((m) => ({ default: m.BuilderPage })));
 
-const PERSISTED = [useSettings, useLibrary, usePlayer, useFocus, useSleep, useDesk, useCustomScenes];
+const PERSISTED = [useSettings, useLibrary, usePlayer, useFocus, useSleep, useDesk, useCustomScenes, usePlaylist];
 
 function Loading() {
   return (

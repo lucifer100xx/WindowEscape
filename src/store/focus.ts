@@ -13,6 +13,7 @@ export interface FocusConfig {
   rounds: number;
   autoStart: boolean;
   chime: boolean;
+  dailyGoal?: number;
 }
 
 export interface FocusTimer {
@@ -36,7 +37,7 @@ export interface DayStats {
   sessions: number;
 }
 
-export const DEFAULT_FOCUS: FocusConfig = { work: 25, short: 5, long: 15, rounds: 4, autoStart: false, chime: true };
+export const DEFAULT_FOCUS: FocusConfig = { work: 25, short: 5, long: 15, rounds: 4, autoStart: false, chime: true, dailyGoal: 60 };
 
 export const phaseMs = (cfg: FocusConfig, p: FocusPhase) => (p === 'work' ? cfg.work : p === 'short' ? cfg.short : cfg.long) * 60_000;
 

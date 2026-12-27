@@ -1,3 +1,4 @@
+import { cinematicFor } from '@/data/cinematic';
 import { useState, type ReactNode } from 'react';
 import { Link } from 'react-router';
 import { Check, Download, Pause, RotateCcw, Trash2, Volume2, VolumeX, X, Play as PlayIcon, Save } from 'lucide-react';
@@ -11,7 +12,7 @@ import { useSettings } from '@/store/settings';
 import { useSleep } from '@/store/sleep';
 import { useFocus, remaining } from '@/store/focus';
 import { useDownloads, startDownload, pauseDownload, removeDownload, pickSource, canPlay } from '@/offline/downloads';
-import { PROFILE_LABELS } from '@/engine/visual/profiles';
+import { PROFILE_LABELS,profileSettings,resolveProfile } from '@/engine/visual/profiles';
 import { Button, Segmented, Slider, Toggle } from '@/components/ui';
 import { formatBytes, formatClock } from '@/lib/format';
 import type { StageSource } from './Stage';
@@ -65,6 +66,8 @@ export function SoundPanel({ scene, onClose }: { scene: SceneDefinition; onClose
   const { setLevel, setMaster, toggleMute, setLevels } = usePlayer.getState();
   const presets = useLibrary((s) => s.soundPresets);
   const { addSoundPreset, removeSoundPreset } = useLibrary.getState();
+  const linkedRain=usePlayer(s=>s.linkRain);
+  const setLinkedRain=usePlayer(s=>s.setLinkRain);
   const [more, setMore] = useState(false);
   const [name, setName] = useState('');
   const own = sceneTrackIds(scene);
@@ -105,6 +108,16 @@ export function SoundPanel({ scene, onClose }: { scene: SceneDefinition; onClose
             ))}
           </div>
         )}
+      </Group>
+      <Group title="Quick soundscapes">
+        <div className="grid grid-cols-3 gap-2">
+          {([
+            ['Study',{rain:.25,brown:.35,fan:.15}],
+            ['Relax',{ocean:.4,wind:.2,birds:.15}],
+            ['Sleep',{rain:.35,brown:.2,crickets:.15}],
+          ] as const).map(([name,mix])=><Button key={name} size="sm" variant="ghost" onClick={()=>setLevels(mix)}>{name}</Button>)}
+        </div>
+        {scene.weather.supported.includes('rain') && <label className="mt-4 flex items-center gap-2 text-sm"><input type="checkbox" checked={linkedRain} onChange={e=>setLinkedRain(e.target.checked)} className="accent-[#d6a256]" /> Link rain sound to weather intensity</label>}
       </Group>
       <Group title="Saved mixes">
         <form
@@ -162,6 +175,8 @@ const TIME_LABELS: Record<TimeOfDay, string> = { dawn: 'Dawn', day: 'Day', dusk:
 export function AtmospherePanel({ scene, source, reducedMotion, onClose }: { scene: SceneDefinition; source: StageSource | null; reducedMotion: boolean; onClose: () => void }) {
   const weather = usePlayer((s) => s.weather);
   const time = usePlayer((s) => s.time);
+  const autoTime=usePlayer(s=>s.autoTime);
+  const setAutoTime=usePlayer(s=>s.setAutoTime);
   const brightness = usePlayer((s) => s.brightness);
   const warmth = usePlayer((s) => s.warmth);
   const { setWeather, setTime, setBrightness, setWarmth } = usePlayer.getState();
@@ -176,6 +191,7 @@ export function AtmospherePanel({ scene, source, reducedMotion, onClose }: { sce
       {scene.time.supported.length > 1 && (
         <Group title="Time of day">
           <Segmented label="Time of day" value={time} onChange={setTime} options={scene.time.supported.map((t) => ({ value: t, label: TIME_LABELS[t] }))} />
+          <label className="mt-3 flex items-center gap-2 text-sm"><input type="checkbox" checked={autoTime} onChange={e=>setAutoTime(e.target.checked)} className="accent-[#d6a256]" /> Follow local time</label>
           {hasVideoForOtherTimes ? (
             <p className="mt-2 text-[12.5px] leading-snug text-mute">
               The video loop shows {scene.video!.map((v) => TIME_LABELS[v.time].toLowerCase()).join(', ')}. Other times are drawn live.
@@ -326,12 +342,16 @@ export function TimersPanel({ onClose, onOpenFocus }: { onClose: () => void; onO
 
 export function DownloadControls({ scene }: { scene: SceneDefinition }) {
   const item = useDownloads((s) => s.items[scene.id]);
-  const quality = useSettings((s) => s.quality);
+  const preferred = useSettings((s) => s.quality);
+  const chosen = usePlayer((s)=>s.quality);
+  const performance=useSettings(s=>s.performance);
+  const quality = chosen==='480p'||chosen==='720p'||chosen==='1080p'?chosen:preferred;
+  const fallback=profileSettings(resolveProfile(performance)).video;
   const sources = videoFor(scene, scene.time.default);
   if (scene.visual.kind === 'media') return <p className="text-sm text-mute">Your scene lives on this device already. It works offline.</p>;
   if (!sources.length)
-    return <p className="text-sm text-mute">This scene is drawn live on your device and works offline once the app is installed. Nothing to download.</p>;
-  const planned = pickSource(sources, quality, '720p');
+    return <p className="text-sm text-mute">The live renderer and any bundled cinematic view work offline once the app is installed. Nothing to download.</p>;
+  const planned = pickSource(sources, quality, fallback);
   const playable = sources.some((s) => canPlay(s.type));
   const st = item?.status ?? 'none';
   const pct = item && item.total ? Math.round((item.received / item.total) * 100) : 0;
@@ -365,7 +385,7 @@ export function DownloadControls({ scene }: { scene: SceneDefinition }) {
               </Button>
             )}
             {st === 'paused' && (
-              <Button size="sm" variant="ghost" onClick={() => void startDownload(scene.id, quality, '720p')}>
+              <Button size="sm" variant="ghost" onClick={() => void startDownload(scene.id, quality, fallback)}>
                 <PlayIcon size={14} /> Resume
               </Button>
             )}
@@ -378,7 +398,7 @@ export function DownloadControls({ scene }: { scene: SceneDefinition }) {
       {(st === 'none' || st === 'error') && (
         <>
           {item?.error && <p className="text-sm text-ember" role="alert">{item.error}</p>}
-          <Button variant="primary" disabled={!playable || !planned} onClick={() => void startDownload(scene.id, quality, '720p')}>
+          <Button variant="primary" disabled={!playable || !planned} onClick={() => void startDownload(scene.id, quality, fallback)}>
             <Download size={16} /> Download for offline{planned ? ` · ${planned.quality}, ${formatBytes(planned.bytes)}` : ''}
           </Button>
           {!playable && <p className="text-[12.5px] text-mute">This browser can&rsquo;t play the available video formats. The live render still works offline.</p>}
@@ -393,12 +413,16 @@ export function QualityPanel({ scene, source, onClose }: { scene: SceneDefinitio
   const setQuality = usePlayer((s) => s.setQuality);
   const perf = useSettings((s) => s.performance);
   const setSettings = useSettings((s) => s.set);
-  const sources = videoFor(scene, usePlayer.getState().time);
+  const time = usePlayer((s) => s.time);
+  const sources = videoFor(scene, time);
+  const art = cinematicFor(scene,time);
   const qualities = [...new Set(sources.map((s) => s.quality))];
   const sourceText = !source
     ? '—'
     : source.kind === 'video'
       ? `Video loop, ${source.quality}${source.offline ? ' (offline copy)' : ''}`
+      : source.kind === 'cinematic'
+        ? 'Cinematic view (original still with live atmosphere)'
       : source.kind === 'live'
         ? 'Live render on this device'
         : source.kind === 'image'
@@ -410,13 +434,13 @@ export function QualityPanel({ scene, source, onClose }: { scene: SceneDefinitio
         <p className="text-sm">{sourceText}</p>
         {source?.fallbackReason && <p className="mt-1 text-[12.5px] text-amber">{source.fallbackReason}</p>}
       </Group>
-      {scene.visual.kind === 'procedural' && sources.length > 0 && (
+      {scene.visual.kind === 'procedural' && (sources.length > 0 || art) && (
         <Group title="Playback quality">
           <Segmented
             label="Playback quality"
             value={quality}
             onChange={setQuality}
-            options={[{ value: 'auto', label: 'Auto' }, ...qualities.map((q) => ({ value: q, label: q })), { value: 'live', label: 'Live render' }]}
+            options={[{ value: 'auto', label: 'Auto' }, ...qualities.map((q) => ({ value: q, label: q })), ...(art ? [{ value: 'cinematic' as const, label: 'Cinematic view' }] : []), { value: 'live', label: 'Live render' }]}
           />
         </Group>
       )}

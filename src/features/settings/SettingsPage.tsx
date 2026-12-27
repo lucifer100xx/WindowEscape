@@ -1,3 +1,4 @@
+import {usePlayer} from '@/store/player';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { useLocation } from 'react-router';
 import { Download, HardDrive, ShieldCheck, Trash2, Upload } from 'lucide-react';
@@ -291,15 +292,16 @@ export function SettingsPage() {
               ]}
             />
           </Row>
-          <Row label="Video quality" hint="For scenes with pre-rendered loops. Auto follows the performance profile. Every other scene renders live.">
+          <Row label="Video quality" hint="For pre-rendered loops. 1080p is used where available; Auto follows your performance profile. Cinematic views have their own artwork.">
             <Segmented<QualityPreference>
               label="Default video quality"
               value={s.quality}
-              onChange={(quality) => s.set({ quality })}
+              onChange={(quality) => { s.set({ quality }); usePlayer.getState().setQuality(quality); }}
               options={[
                 { value: 'auto', label: 'Auto' },
                 { value: '480p', label: '480p' },
                 { value: '720p', label: '720p' },
+                { value: '1080p', label: '1080p' },
               ]}
             />
           </Row>

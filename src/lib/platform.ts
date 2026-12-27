@@ -60,3 +60,10 @@ export function isTypingTarget(t: EventTarget | null): boolean {
   }
   return false;
 }
+
+/** Select a supported time using the user's device clock, not a remote location. */
+export function clockAtmosphere<T extends 'dawn'|'day'|'dusk'|'night'>(supported:readonly T[],hour:number):T|undefined{
+  const anchors={dawn:6,day:12,dusk:18,night:0};
+  const diff=(a:number)=>Math.min(Math.abs(hour-a),24-Math.abs(hour-a));
+  return [...supported].sort((a,b)=>diff(anchors[a])-diff(anchors[b]))[0];
+}

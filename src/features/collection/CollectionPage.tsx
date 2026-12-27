@@ -1,3 +1,4 @@
+import {PlaylistPanel} from './PlaylistPanel';
 import { useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { Pencil, Play, Trash2 } from 'lucide-react';
@@ -22,6 +23,7 @@ const TABS = [
   { id: 'yours', label: 'Your scenes' },
   { id: 'presets', label: 'Presets' },
   { id: 'history', label: 'History' },
+  { id: 'playlist', label: 'Playlists' },
 ] as const;
 type Tab = (typeof TABS)[number]['id'];
 
@@ -77,6 +79,7 @@ export function CollectionPage() {
       </div>
 
       <div role="tabpanel" id={`panel-${tab}`} aria-labelledby={`tab-${tab}`} className="mt-8">
+        {tab==='playlist' && <PlaylistPanel/>}
         {tab === 'favorites' &&
           (lib.favorites.length ? (
             <Grid scenes={pick(lib.favorites)} />

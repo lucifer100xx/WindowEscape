@@ -1,5 +1,6 @@
 import type { CategoryId, RecipeId, SceneDefinition, TrackId, VideoVariant } from './types';
 import mediaIndex from './media-index.json';
+import { CINEMATIC_ART } from './cinematic';
 
 /**
  * The built-in environment library.
@@ -29,8 +30,8 @@ function scene(seed: SceneSeed): SceneDefinition {
   const def: SceneDefinition = {
     ...rest,
     visual: { kind: 'procedural', recipe },
-    thumbnail: entry?.thumbnail ?? `/thumbs/${seed.id}.webp`,
-    license: { ...ORIGINAL },
+    thumbnail: CINEMATIC_ART[seed.id]?.thumbnail ?? entry?.thumbnail ?? `/thumbs/${seed.id}.webp`,
+    license: { ...ORIGINAL, ...(CINEMATIC_ART[seed.id] ? { visuals: 'Original WindowEscape cinematic concept artwork and procedural fallback.' } : {}) },
   };
   if (entry?.video?.length) def.video = entry.video;
   return def;

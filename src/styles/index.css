@@ -15,7 +15,7 @@
   --line-strong: rgb(239 230 210 / 0.18);
   --text: #efe6d2;
   --text-dim: #b8ae9b;
-  --text-mute: #8a8274;
+  --text-mute: #a69d8c;
   --amber: #d6a256;
   --amber-ink: #1b1409;
   --moss: #7d9a6b;
@@ -156,7 +156,7 @@ input[type='range'].we-range:disabled {
 }
 
 .stage-glass {
-  background: rgb(16 15 13 / 0.62);
+  background: rgb(16 15 13 / 0.78);
   backdrop-filter: blur(14px) saturate(1.1);
   -webkit-backdrop-filter: blur(14px) saturate(1.1);
   border: 1px solid rgb(243 236 220 / 0.08);
@@ -211,4 +211,15 @@ input[type='range'].we-range:disabled {
   .stage-sheet {
     background: rgb(16 15 13 / 0.96);
   }
+}
+
+/* Cinematic artwork remains still when paused; all drift is subtle and opt-out. */
+@keyframes window-drift { 0%,100% { transform: scale(1.025) translate3d(0,0,0); } 50% { transform: scale(1.07) translate3d(-0.5%,0.15%,0); } }
+.cinematic-drift { animation: window-drift 32s ease-in-out infinite; will-change: transform; }
+.cinematic-drift[data-paused="true"] { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .cinematic-drift { animation: none !important; transform: none; } }
+[data-motion="reduce"] .cinematic-drift { animation: none !important; transform: none; }
+@media (max-height: 500px) and (orientation: landscape) {
+  .on-stage header { padding-bottom: 0.5rem; }
+  .on-stage footer { padding-top: 0.5rem; }
 }

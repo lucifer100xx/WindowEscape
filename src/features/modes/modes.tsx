@@ -9,6 +9,7 @@ import { useDesk, type WidgetId } from '@/store/desk';
 import { formatClock, formatDuration, timeOfDayGreeting } from '@/lib/format';
 import { cn } from '@/lib/cn';
 import { Button, Segmented } from '@/components/ui';
+import { startPlayback } from '@/app/playback';
 import { useNow } from '@/features/player/useNow';
 import { SleepTimerControls } from '@/features/player/panels';
 
@@ -108,11 +109,15 @@ export function TaskList({ max }: { max?: number }) {
 function TodayStats() {
   const stats = useFocus((s) => s.stats);
   const today = stats[dayKey()] ?? { minutes: 0, sessions: 0 };
-  const week = Object.entries(stats)
-    .filter(([k]) => Date.now() - new Date(k).getTime() < 7 * 86_400_000)
-    .reduce((a, [, v]) => a + v.minutes, 0);
+  const goal = useFocus((s) => s.config.dailyGoal ?? 60);
+  const days = Array.from({length: 7}, (_, i) => {
+    const d = new Date(); d.setDate(d.getDate()-6+i);
+    return { date: dayKey(d), label: d.toLocaleDateString(undefined,{weekday:'short'}), minutes: stats[dayKey(d)]?.minutes ?? 0 };
+  });
+  const week = days.reduce((sum,d) => sum + d.minutes,0);
+  const max = Math.max(goal,...days.map(d=>d.minutes),1);
   return (
-    <dl className="grid grid-cols-3 gap-3 text-center">
+    <div><dl className="grid grid-cols-3 gap-3 text-center">
       <div>
         <dt className="text-[11px] uppercase tracking-[0.12em] text-dim">Today</dt>
         <dd className="font-display text-xl">{formatDuration(today.minutes * 60)}</dd>
@@ -126,6 +131,13 @@ function TodayStats() {
         <dd className="font-display text-xl">{formatDuration(week * 60)}</dd>
       </div>
     </dl>
+    <div className="mt-4">
+      <div className="flex justify-between text-xs text-dim"><span>Daily focus goal</span><span>{today.minutes}/{goal} min</span></div>
+      <progress className="mt-2 h-2 w-full accent-[#d6a256]" aria-label="Daily focus goal" max={goal} value={Math.min(today.minutes,goal)} />
+      <div className="mt-3 grid grid-cols-7 gap-1.5 text-center text-[10px] text-dim" aria-label="Focus in the last seven days">
+        {days.map(d=><div key={d.date} title={d.date+': '+d.minutes+' minutes'}><div className="flex h-12 items-end justify-center"><div className="w-4 rounded-t bg-[#d6a256]/75" style={{height:Math.max(3,d.minutes/max*100)+'%'}} /></div><span>{d.label}</span><span className="sr-only"> {d.minutes} minutes</span></div>)}
+      </div>
+    </div></div>
   );
 }
 
@@ -155,6 +167,10 @@ function FocusSettings() {
       {field('short', 'Break', 60)}
       {field('long', 'Long', 90)}
       {field('rounds', 'Rounds', 12)}
+      <label className="col-span-4 flex items-center justify-between gap-2 text-[13px] text-dim">Daily goal (minutes)
+        <input aria-label="Daily goal (minutes)" className="h-9 w-20 rounded-xl bg-white/10 px-3 text-[#f3ecdc]" type="number" min={5} max={720} value={config.dailyGoal ?? 60}
+          onChange={(e)=>setConfig({dailyGoal:Math.max(5,Math.min(720,Math.round(Number(e.target.value)||5)))})} />
+      </label>
       <label className="col-span-4 mt-1 flex items-center gap-2 text-[13px] text-dim">
         <input type="checkbox" checked={config.autoStart} onChange={(e) => setConfig({ autoStart: e.target.checked })} className="accent-[#7d9a6b]" />
         Start the next phase automatically
@@ -172,8 +188,8 @@ function FocusSettings() {
 export function FocusOverlay({ visible }: { visible: boolean }) {
   const [settings, setSettings] = useState(false);
   return (
-    <div className="pointer-events-none absolute inset-0 z-10 flex items-start p-4 pt-24 md:p-8 md:pt-28">
-      <div className={cn(card, 'pointer-events-auto w-full max-w-sm transition-opacity duration-500', !visible && 'opacity-80')}>
+    <div className="pointer-events-none absolute inset-x-0 bottom-24 top-24 z-10 flex items-start p-3 md:p-8 md:pt-4">
+      <div className={cn(card, 'pointer-events-auto max-h-full w-full max-w-sm overflow-y-auto overscroll-contain transition-opacity duration-500', !visible && 'opacity-80')}>
         <FocusTimerWidget large />
         <div className={cn('mt-5 grid transition-all duration-500', visible ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0')}>
           <div className="overflow-hidden">
@@ -206,8 +222,8 @@ export function SleepOverlay({ visible }: { visible: boolean }) {
   const active = useSleep((s) => !!s.endsAt);
   const time = new Date(now).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit', hour12: !clock24 });
   return (
-    <div className="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center gap-6 p-6">
-      <p className="on-stage font-display text-7xl font-light tabular-nums opacity-80 md:text-9xl" style={{ textShadow: '0 2px 30px rgb(0 0 0 / 0.5)' }}>
+    <div className="pointer-events-none absolute inset-x-0 bottom-24 top-24 z-10 flex flex-col items-center justify-center gap-4 overflow-y-auto px-4 py-2 md:gap-6">
+      <p className="on-stage font-display text-5xl font-light tabular-nums opacity-90 md:text-9xl" style={{ textShadow: '0 2px 30px rgb(0 0 0 / 0.5)' }}>
         {time}
       </p>
       {(!active || visible) && (
@@ -240,7 +256,7 @@ export function JourneyOverlay({ scene, visible }: { scene: SceneDefinition; vis
   const stage = currentStage(scene.journey.stages, progress);
   if (!journey.active) {
     return (
-      <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center p-6">
+      <div className="pointer-events-none absolute inset-x-0 bottom-24 top-24 z-10 flex items-center justify-center overflow-y-auto p-4">
         <div className={cn(card, 'pointer-events-auto w-full max-w-sm')}>
           <h2 className="font-display text-2xl">Plan a {VEHICLE_WORD[scene.journey.vehicle]}</h2>
           <p className="mt-1 text-sm text-dim">The scenery changes as you go: {scene.journey.stages.map((s) => s.label.toLowerCase()).join(', then ')}.</p>
@@ -252,7 +268,7 @@ export function JourneyOverlay({ scene, visible }: { scene: SceneDefinition; vis
               options={['15', '30', '60', '120'].map((m) => ({ value: m, label: Number(m) >= 60 ? `${Number(m) / 60}h` : `${m}m` }))}
             />
           </div>
-          <Button variant="primary" className="mt-4 w-full" onClick={() => startJourney(Number(minutes))}>
+          <Button variant="primary" className="mt-4 w-full" onClick={() => { startJourney(Number(minutes)); startPlayback(); }}>
             Depart
           </Button>
         </div>

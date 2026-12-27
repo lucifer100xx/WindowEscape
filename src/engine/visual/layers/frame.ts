@@ -243,6 +243,11 @@ export class FrameLayer implements Layer {
           tg.addColorStop(1, rgba(scale(hex('#2a1f18'), 0.8)));
           ctx.fillStyle = tg;
           ctx.fillRect(g.x - 20, ty, g.w + 40, h - ty);
+          for(let i=0;i<Math.round(170*env.detail);i++){
+            const x=g.x-18+rand()*(g.w+36),y=ty+rand()*(h-ty),len=12+rand()*60;
+            ctx.strokeStyle=rgba(scale(wall,rand()>.5?.6:1.5),.18);ctx.lineWidth=.7;
+            ctx.beginPath();ctx.moveTo(x,y);ctx.quadraticCurveTo(x+len*.4,y+rand()*2,x+len,y);ctx.stroke();
+          }
           ctx.fillStyle = rgba(scale(hex('#8a6b52'), 0.5 + p.light * 0.5), 0.7);
           ctx.fillRect(g.x - 20, ty, g.w + 40, 3);
         } else if (style === 'house' || style === 'cabin' || style === 'arched') {
@@ -459,36 +464,35 @@ export class FrameLayer implements Layer {
   }
 
   private drawBow(ctx: Canvas2D, env: PrepareEnv) {
-    const { w, h, palette: p } = env;
-    const wood = scale(hex('#4a3422'), 0.45 + p.light * 0.45);
-    const tip = h * 0.72;
-    ctx.fillStyle = rgba(wood);
-    ctx.beginPath();
-    ctx.moveTo(w * 0.5, tip);
-    ctx.quadraticCurveTo(w * 0.85, h * 0.82, w * 1.05, h);
-    ctx.lineTo(-w * 0.05, h);
-    ctx.quadraticCurveTo(w * 0.15, h * 0.82, w * 0.5, tip);
-    ctx.fill();
-    // Planks and gunwales.
-    ctx.strokeStyle = rgba(scale(wood, 0.6));
-    ctx.lineWidth = 2;
-    for (let i = 1; i < 6; i++) {
-      const k = i / 6;
-      ctx.beginPath();
-      ctx.moveTo(w * 0.5, tip + (h - tip) * k * 0.3);
-      ctx.quadraticCurveTo(w * (0.5 + 0.35 * (1 - k * 0.3)), h * (0.82 + k * 0.05), w * 1.05, h);
-      ctx.moveTo(w * 0.5, tip + (h - tip) * k * 0.3);
-      ctx.quadraticCurveTo(w * (0.5 - 0.35 * (1 - k * 0.3)), h * (0.82 + k * 0.05), -w * 0.05, h);
-      ctx.stroke();
+    const {w,h,palette:p}=env;
+    const wood=scale(hex('#70503a'),.45+p.light*.55),tip=h*.77;
+    const hull=new Path2D();
+    hull.moveTo(w*.5,tip);hull.quadraticCurveTo(w*.66,h*.82,w*.88,h);
+    hull.lineTo(w*.12,h);hull.quadraticCurveTo(w*.34,h*.82,w*.5,tip);hull.closePath();
+    ctx.save();ctx.clip(hull);
+    const gradient=ctx.createLinearGradient(w*.32,tip,w*.69,h);
+    gradient.addColorStop(0,rgba(scale(wood,1.25)));gradient.addColorStop(.45,rgba(wood));gradient.addColorStop(1,rgba(scale(wood,.48)));
+    ctx.fillStyle=gradient;ctx.fillRect(0,tip,w,h-tip);
+    const rand=mulberry32(741);
+    // Tapered wooden boards and subtle long grain. All detail is baked.
+    for(let i=1;i<=12;i++){
+      const x=w*(.12+.76*i/13);
+      ctx.beginPath();ctx.moveTo(w*.5+(x-w*.5)*.075,tip+4);ctx.quadraticCurveTo(w*.5+(x-w*.5)*.42,h*.86,x,h);
+      ctx.strokeStyle=rgba(scale(wood,.42),.7);ctx.lineWidth=1.3+i*.05;ctx.stroke();
     }
-    ctx.strokeStyle = rgba(mix(wood, p.skyBottom, 0.3), 0.8);
-    ctx.lineWidth = 5;
-    ctx.beginPath();
-    ctx.moveTo(w * 0.5, tip);
-    ctx.quadraticCurveTo(w * 0.85, h * 0.82, w * 1.05, h);
-    ctx.moveTo(w * 0.5, tip);
-    ctx.quadraticCurveTo(w * 0.15, h * 0.82, -w * 0.05, h);
-    ctx.stroke();
+    for(let i=0;i<Math.round(170*env.detail);i++){
+      const t=rand(),y=tip+(h-tip)*t,x=w*(.5+(rand()-.5)*.72*t),len=(6+20*t)*rand();
+      ctx.beginPath();ctx.moveTo(x,y);ctx.quadraticCurveTo(x+(x-w*.5)*.025,y+len*.45,x+(x-w*.5)*.035,y+len);
+      ctx.strokeStyle=rgba(rand()>.5?scale(wood,.32):scale(wood,1.4),.18+rand()*.2);ctx.lineWidth=.5+rand()*.6;ctx.stroke();
+    }
+    for(const y of [h*.87,h*.95]){
+      const half=(y-tip)/(h-tip)*w*.34;
+      ctx.fillStyle=rgba(scale(wood,.56));ctx.fillRect(w*.5-half,y,half*2,Math.max(2,h*.008));
+      ctx.fillStyle=rgba(scale(wood,1.35),.5);ctx.fillRect(w*.5-half,y,half*2,1.3);
+    }
+    ctx.restore();
+    ctx.strokeStyle=rgba(scale(wood,.35));ctx.lineWidth=Math.max(4,h*.012);ctx.stroke(hull);
+    ctx.strokeStyle=rgba(mix(wood,p.skyBottom,.28),.78);ctx.lineWidth=2;ctx.stroke(hull);
   }
 
   draw(ctx: Canvas2D, f: FrameState) {

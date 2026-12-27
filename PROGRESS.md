@@ -45,3 +45,6 @@ Phases 0–6 are done and verified: typecheck, production build, 65 unit tests a
 - Phase 7 build-out: Capacitor (Android) and Tauri (Windows) shells, following docs/ROADMAP.md. Live wallpaper and background audio are not implemented and must not be claimed until built and tested on device.
 - Optional: 1080p loops, more video-backed scenes, Firefox and Safari e2e runs (only Chromium is tested here).
 - Possible: a vendor chunk split. The main bundle is 351 kB (113 kB gzip).
+
+## V2 cinematic upgrade — 2026-12-27
+20 original high-detail stills, one per built-in environment, bundled offline with gentle drift and real live weather (not camera footage). Actual 20s 1080p Rainy Train rendered from original procedural engine with VP9 and H.264, legacy 480p/720p kept. Updated photo window weather clipping and live water/boat/wood detail, capped canvas memory. Journey overlay fix, mobile Create, smaller/clearer controls, daily focus goal + seven-day activity, timed scene playlist, rain-sound link, quick mixes, local clock atmosphere, supported video PiP and full local personal-media packages. No new external service or telemetry. See docs/V2-CINEMATIC.md for limitations and asset prompts. Real mobile hardware, 4K and authentic moving footage are not yet verified/delivered. Review branch only; live/default branch unchanged.

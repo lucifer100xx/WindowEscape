@@ -1,3 +1,7 @@
+import {clockAtmosphere} from '@/lib/platform';
+import {useLocation,useNavigate} from 'react-router';
+import {usePlaylist} from '@/store/playlist';
+import {loadSceneById} from './playback';
 import { useEffect, useRef } from 'react';
 import { audioEngine } from '@/engine/audio/AudioEngine';
 import { getScene } from '@/data/registry';
@@ -203,11 +207,45 @@ function usePlatformIntegration() {
   }, [playing]);
 }
 
+/** The custom queue runs app-wide, not only in the player's route. */
+function usePlaylistRunner(){
+  const playing=usePlayer(s=>s.playing),active=usePlaylist(s=>s.active);
+  const navigate=useNavigate(),location=useLocation();
+  const route=useRef(location.pathname);route.current=location.pathname;
+  useEffect(()=>{
+    if(!playing||!active)return;
+    let last=Date.now();
+    const timer=window.setInterval(()=>{
+      const q=usePlaylist.getState(),p=usePlayer.getState();
+      if(!q.active)return;
+      if(p.sceneId!==q.items[q.index]?.sceneId){q.stop();return;}
+      const now=Date.now(),next=q.tick((now-last)/1000);last=now;
+      if(next){if(!loadSceneById(next)){q.stop();return;}if(route.current.startsWith('/play'))navigate('/play/'+next,{replace:true});}
+      else if(!usePlaylist.getState().active){p.setPlaying(false);toast('Your playlist is complete.','success');}
+    },1000);
+    return()=>window.clearInterval(timer);
+  },[playing,active,navigate]);
+}
+function useClockAtmosphere(){
+  const id=usePlayer(s=>s.sceneId),enabled=usePlayer(s=>s.autoTime),journey=usePlayer(s=>s.journey.active);
+  useEffect(()=>{
+    if(!enabled||journey)return;
+    const update=()=>{
+      const scene=getScene(id);if(!scene)return;
+      const d=new Date(),time=clockAtmosphere(scene.time.supported,d.getHours()+d.getMinutes()/60);
+      if(time&&time!==usePlayer.getState().time)usePlayer.getState().setTime(time,false);
+    };
+    update();const timer=window.setInterval(update,60_000);return()=>window.clearInterval(timer);
+  },[id,enabled,journey]);
+}
+
 export function useAppRuntime() {
   useThemeSync();
   useAudioSync();
   useSessionLog();
   useSleepRunner();
   useFocusRunner();
+  usePlaylistRunner();
+  useClockAtmosphere();
   usePlatformIntegration();
 }

@@ -64,3 +64,9 @@ export function deviceHints(): DeviceHints {
 export function resolveProfile(pref: PerformancePreference): PerformanceProfile {
   return pref === 'auto' ? detectProfile(deviceHints()) : pref;
 }
+
+/** Limit each canvas allocation on ultrawide/4K/high-DPR displays. The
+ * underlying photo/video is composited independently at its own resolution. */
+export function safeCanvasScale(w:number,h:number,requested:number,maxPixels=6_000_000):number{
+  return Math.min(requested,Math.sqrt(maxPixels/Math.max(1,w*h)));
+}

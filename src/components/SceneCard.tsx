@@ -1,6 +1,7 @@
 import { Link } from 'react-router';
-import { CheckCircle2, Heart, Film, Sparkles } from 'lucide-react';
+import { CheckCircle2, Heart, Film, Sparkles, Play } from 'lucide-react';
 import type { SceneDefinition } from '@/data/types';
+import { CINEMATIC_ART } from '@/data/cinematic';
 import { CATEGORIES } from '@/data/scenes';
 import { useLibrary } from '@/store/library';
 import { useDownloads } from '@/offline/downloads';
@@ -9,7 +10,7 @@ import { SceneThumb } from './SceneThumb';
 
 export function sourceLabel(scene: SceneDefinition): string {
   if (scene.visual.kind === 'media') return scene.visual.media === 'video' ? 'Your video' : 'Your image';
-  return scene.video?.length ? 'Video loop' : 'Live render';
+  return CINEMATIC_ART[scene.id] ? 'Cinematic view' : scene.video?.length ? 'Video loop' : 'Live render';
 }
 
 export function SceneCard({ scene, size = 'md', className }: { scene: SceneDefinition; size?: 'md' | 'lg'; className?: string }) {
@@ -27,6 +28,7 @@ export function SceneCard({ scene, size = 'md', className }: { scene: SceneDefin
             size === 'lg' && 'md:aspect-[16/9]',
           )}
         />
+        <span aria-hidden className="pointer-events-none absolute left-3 top-3 grid h-9 w-9 place-items-center rounded-full bg-black/55 text-white opacity-0 transition-opacity group-hover:opacity-100 group-focus-within:opacity-100"><Play size={15} fill="currentColor" /></span>
         <div className="mt-2.5 flex items-start justify-between gap-3 pr-1">
           <div className="min-w-0">
             <h3 className="truncate font-display text-[17px] leading-tight text-text">{scene.title}</h3>

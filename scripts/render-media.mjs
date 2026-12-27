@@ -7,7 +7,7 @@
  * Then writes sizes and SHA-256 hashes to src/data/media-index.json, which the
  * download manager verifies against.
  *
- * Usage: node scripts/render-media.mjs [--thumbs] [--videos] [--only <sceneId>]
+ * Usage: node scripts/render-media.mjs [--thumbs] [--videos] [--only <sceneId>] [--hd]
  * Needs ffmpeg with libvpx-vp9 and libx264 on PATH, and Playwright's Chromium.
  */
 import { spawn } from 'node:child_process';
@@ -28,6 +28,7 @@ const args = process.argv.slice(2);
 const only = args.includes('--only') ? args[args.indexOf('--only') + 1] : null;
 const doThumbs = args.includes('--thumbs') || !args.includes('--videos');
 const doVideos = args.includes('--videos') || !args.includes('--thumbs');
+const hd = args.includes('--hd');
 
 /** Starter scenes that ship with pre-rendered loops, and how they're rendered. */
 const LOOPS = [
@@ -37,8 +38,8 @@ const LOOPS = [
   { id: 'ocean-retreat', seconds: 20 },
 ];
 const FPS = 24;
-const RENDER = { w: 1280, h: 720 };
-const OUTPUTS = [
+const RENDER = hd ? {w:1920,h:1080} : { w: 1280, h: 720 };
+const OUTPUTS = hd ? [{ quality:'1080p',h:1080,webmCrf:34,x264Crf:24,level:'4.0',codec:'avc1.4d4028' }] : [
   { quality: '720p', h: 720, webmCrf: 36, x264Crf: 26, level: '3.1', codec: 'avc1.4d401f' },
   { quality: '480p', h: 480, webmCrf: 38, x264Crf: 27, level: '3.0', codec: 'avc1.4d401e' },
 ];
@@ -62,7 +63,7 @@ function run(cmd, argv, input) {
 const server = await createServer({ root, logLevel: 'error', server: { port: 5199, strictPort: false, hmr: false, watch: null } });
 await server.listen();
 const base = server.resolvedUrls?.local[0] ?? 'http://localhost:5199/';
-const browser = await chromium.launch();
+const browser = await chromium.launch(process.env.WE_CHROMIUM_PATH ? {executablePath:process.env.WE_CHROMIUM_PATH} : {});
 const page = await browser.newPage({ viewport: { width: RENDER.w, height: RENDER.h } });
 page.on('pageerror', (e) => console.error('page error:', e.message));
 
@@ -124,8 +125,8 @@ try {
         const scale = `scale=-2:${o.h}:flags=lanczos`;
         const webm = join(dir, `${o.quality}.webm`);
         const mp4 = join(dir, `${o.quality}.mp4`);
-        await run('ffmpeg', ['-y', '-loglevel', 'error', '-i', master, '-vf', scale, '-c:v', 'libvpx-vp9', '-b:v', '0', '-crf', String(o.webmCrf), '-row-mt', '1', '-deadline', 'good', '-cpu-used', '2', '-pix_fmt', 'yuv420p', '-g', String(FPS * 4), '-an', webm]);
-        await run('ffmpeg', ['-y', '-loglevel', 'error', '-i', master, '-vf', scale, '-c:v', 'libx264', '-preset', 'slow', '-crf', String(o.x264Crf), '-profile:v', 'main', '-level', o.level, '-pix_fmt', 'yuv420p', '-g', String(FPS * 4), '-movflags', '+faststart', '-an', mp4]);
+        await run('ffmpeg', ['-y', '-loglevel', 'error', '-i', master, '-vf', scale, '-c:v', 'libvpx-vp9', '-b:v', '0', '-crf', String(o.webmCrf), '-row-mt', '1', '-deadline', 'good', '-cpu-used', hd ? '6' : '2', '-threads', '3', '-pix_fmt', 'yuv420p', '-g', String(FPS * 4), '-an', webm]);
+        await run('ffmpeg', ['-y', '-loglevel', 'error', '-i', master, '-vf', scale, '-c:v', 'libx264', '-preset', hd ? 'veryfast' : 'slow', '-threads', '3', '-crf', String(o.x264Crf), '-profile:v', 'main', '-level', o.level, '-pix_fmt', 'yuv420p', '-g', String(FPS * 4), '-movflags', '+faststart', '-an', mp4]);
         for (const [file, type] of [
           [webm, 'video/webm; codecs="vp9"'],
           [mp4, `video/mp4; codecs="${o.codec}"`],
@@ -139,7 +140,9 @@ try {
           });
         }
       }
-      index[loop.id] = { ...(index[loop.id] ?? {}), video: [{ time: s.time, durationSec: loop.seconds, sources }] };
+      const previous=index[loop.id]?.video?.find(v=>v.time===s.time)?.sources??[];
+      const merged=[...previous.filter(p=>!sources.some(n=>n.src===p.src)),...sources];
+      index[loop.id] = { ...(index[loop.id] ?? {}), video: [{ time: s.time, durationSec: loop.seconds, sources:merged }] };
       const total = sources.reduce((a, x) => a + x.bytes, 0);
       console.log(`video  ${loop.id}: ${sources.length} files, ${(total / 1024 / 1024).toFixed(1)} MB`);
       await rm(tmp, { recursive: true, force: true });

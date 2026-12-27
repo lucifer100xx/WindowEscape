@@ -26,6 +26,8 @@ test('a downloaded scene is verified, then plays from the cache with the network
 
   // A scene that isn't downloaded falls back to the live render rather than breaking.
   await page.goto('/play/midnight-tokyo');
+  await page.getByRole('button',{name:'Quality and offline'}).click();
+  await page.getByRole('radio',{name:'720p'}).click();
   await expect(page.getByTestId('player')).toHaveAttribute('data-source', 'live', { timeout: 15000 });
   await context.setOffline(false);
 });
@@ -39,4 +41,34 @@ test('removing a download clears it everywhere', async ({ page }) => {
   await expect(page.getByRole('button', { name: /Download for offline ·/ })).toBeVisible();
   const cached = await page.evaluate(async () => (await (await caches.open('we-media-v1')).keys()).length);
   expect(cached).toBe(0);
+});
+
+test('bundled cinematic view is available offline and original fallback remains selectable',async({page,context})=>{
+  await page.goto('/play/padma-river');
+  await page.evaluate(async()=>{await navigator.serviceWorker.ready;if(!navigator.serviceWorker.controller)await new Promise(r=>navigator.serviceWorker.addEventListener('controllerchange',r,{once:true}));});
+  await context.setOffline(true);
+  try {
+    await page.goto('/play/padma-river');
+    await page.getByRole('button',{name:'Quality and offline'}).click();
+    await page.getByRole('radio',{name:'Cinematic view'}).click();
+    await expect(page.getByTestId('player')).toHaveAttribute('data-source','cinematic');
+    await expect(page.getByTestId('cinematic-art')).toHaveJSProperty('naturalWidth',1672);
+  } finally {await context.setOffline(false);}
+});
+
+test('Rainy Train offers verified native 1080p video and replays it offline',async({page,context})=>{
+  await page.goto('/play/rainy-train-journey');
+  await page.evaluate(async()=>{await navigator.serviceWorker.ready;if(!navigator.serviceWorker.controller)await new Promise(r=>navigator.serviceWorker.addEventListener('controllerchange',r,{once:true}));});
+  await page.getByRole('button',{name:'Quality and offline'}).click();
+  await page.getByRole('radio',{name:'1080p'}).click();
+  await expect(page.getByTestId('scene-video')).toHaveJSProperty('videoWidth',1920,{timeout:20000});
+  await expect(page.getByTestId('scene-video')).toHaveJSProperty('videoHeight',1080);
+  await page.getByRole('button',{name:/Download for offline · 1080p/}).click();
+  await expect(page.getByText(/Downloaded and verified\s*\(1080p\)/)).toBeVisible({timeout:30000});
+  await context.setOffline(true);
+  try{
+    await page.goto('/play/rainy-train-journey');
+    await expect(page.getByText(/Video loop · 1080p · offline/)).toBeVisible({timeout:20000});
+    await expect(page.getByTestId('scene-video')).toHaveJSProperty('videoWidth',1920,{timeout:20000});
+  }finally{await context.setOffline(false);}
 });

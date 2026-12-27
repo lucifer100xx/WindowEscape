@@ -14,7 +14,7 @@ const NAV = [
   { to: '/', label: 'Explore', icon: Compass, end: true },
   { to: '/collection', label: 'Collection', icon: Library },
   { to: '/play', label: 'Player', icon: MonitorPlay },
-  { to: '/create', label: 'Create', icon: Plus, desktopOnly: true },
+  { to: '/create', label: 'Create', icon: Plus },
   { to: '/settings', label: 'Settings', icon: Settings },
 ];
 
@@ -61,18 +61,18 @@ function MiniPlayer({ compact }: { compact?: boolean }) {
   const navigate = useNavigate();
   if (!scene) return null;
   return (
-    <div className={cn('flex items-center gap-3 rounded-2xl bg-surface p-2 ring-1 ring-line', compact && 'shadow-xl shadow-black/30')}>
-      <button type="button" onClick={() => navigate(`/play/${scene.id}`)} className="flex min-w-0 flex-1 items-center gap-3 text-left" aria-label={`Open ${scene.title} in the player`}>
-        <SceneThumb scene={scene} className="h-10 w-16 shrink-0 rounded-lg" />
-        <span className="min-w-0">
-          <span className="block truncate text-sm text-text">{scene.title}</span>
+    <div className={cn('flex items-center gap-1.5 rounded-2xl bg-surface p-2 ring-1 ring-line', compact && 'shadow-xl shadow-black/30')}>
+      <button type="button" onClick={() => navigate(`/play/${scene.id}`)} className="flex min-w-0 flex-1 items-center gap-2 text-left" aria-label={`Open ${scene.title} in the player`}>
+        <SceneThumb scene={scene} className="h-10 w-11 shrink-0 rounded-lg" />
+        <span className="min-w-0 flex-1">
+          <span className="line-clamp-2 text-xs font-medium leading-tight text-text" title={scene.title}>{scene.title}</span>
           <span className="block text-[12px] text-mute">{playing ? 'Playing' : 'Paused'}</span>
         </span>
       </button>
       <button type="button" onClick={togglePlayback} aria-label={playing ? 'Pause' : 'Play'} className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-text text-bg">
         {playing ? <Pause size={16} style={{ color: 'var(--bg)' }} /> : <Play size={16} style={{ color: 'var(--bg)' }} />}
       </button>
-      <button type="button" onClick={() => navigate(`/play/${scene.id}`)} aria-label="Expand player" className="hidden h-9 w-9 shrink-0 place-items-center rounded-full text-dim hover:text-text md:grid">
+      <button type="button" onClick={() => navigate(`/play/${scene.id}`)} aria-label="Expand player" className="hidden h-7 w-7 shrink-0 place-items-center rounded-full text-dim hover:text-text xl:grid">
         <Maximize2 size={15} />
       </button>
     </div>
@@ -155,13 +155,13 @@ export function AppShell() {
           </div>
         )}
         <nav aria-label="Main navigation" className="flex justify-around px-2 py-1.5">
-          {NAV.filter((n) => !n.desktopOnly).map((n) => (
+          {NAV.map((n) => (
             <NavLink
               key={n.to}
               to={n.to === '/play' ? playerHref : n.to}
               end={n.end}
               className={({ isActive }) =>
-                cn('flex min-w-16 flex-col items-center gap-0.5 rounded-xl px-3 py-1.5 text-[11px]', isActive ? 'text-text' : 'text-mute')
+                cn('flex min-w-0 flex-1 flex-col items-center gap-0.5 rounded-xl px-1 py-2 text-[11px]', isActive ? 'text-text' : 'text-mute')
               }
             >
               <n.icon size={20} aria-hidden />

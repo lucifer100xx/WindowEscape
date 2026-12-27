@@ -1,0 +1,254 @@
+{
+  "padma-river": {
+    "src": "/cinematic/padma-river.webp",
+    "thumbnail": "/thumbs/padma-river-cinematic.webp",
+    "time": "day",
+    "width": 1672,
+    "height": 941,
+    "bytes": 168016,
+    "sha256": "5ca1586326bd107df23dd39e895f39bea05913549592cf2b5a682ca6b4a757a0"
+  },
+  "rainy-train-journey": {
+    "src": "/cinematic/rainy-train-journey.webp",
+    "thumbnail": "/thumbs/rainy-train-journey-cinematic.webp",
+    "time": "night",
+    "width": 1672,
+    "height": 941,
+    "bytes": 226446,
+    "sha256": "9358ea73f8477ad0d9b61fd1c7fb3b4e4247306f7cdfc7a0ee4364efed345a10",
+    "window": [
+      0.15,
+      0.11,
+      0.74,
+      0.66
+    ]
+  },
+  "bengal-monsoon": {
+    "src": "/cinematic/bengal-monsoon.webp",
+    "thumbnail": "/thumbs/bengal-monsoon-cinematic.webp",
+    "time": "day",
+    "width": 1672,
+    "height": 941,
+    "bytes": 372412,
+    "sha256": "190966b2382f1c23d9465f3163c6303bd22025ef3f6808c47e70b43b20742155",
+    "window": [
+      0.21,
+      0.25,
+      0.7,
+      0.63
+    ]
+  },
+  "midnight-library": {
+    "src": "/cinematic/midnight-library.webp",
+    "thumbnail": "/thumbs/midnight-library-cinematic.webp",
+    "time": "night",
+    "width": 1672,
+    "height": 941,
+    "bytes": 265512,
+    "sha256": "e4d6b64eea24faf1cc45f8869b7a22f86648eaa5013f6ef3b1dcbf2560b23cd9",
+    "window": [
+      0.34,
+      0.23,
+      0.32,
+      0.38
+    ]
+  },
+  "forest-cabin": {
+    "src": "/cinematic/forest-cabin.webp",
+    "thumbnail": "/thumbs/forest-cabin-cinematic.webp",
+    "time": "dusk",
+    "width": 1672,
+    "height": 941,
+    "bytes": 255198,
+    "sha256": "aa0b2432b726f8e4e771ca40ed8d1cfa55bd62a1fb62c65f81e41ae8be3c4ff6",
+    "window": [
+      0.2,
+      0.08,
+      0.59,
+      0.57
+    ]
+  },
+  "midnight-tokyo": {
+    "src": "/cinematic/midnight-tokyo.webp",
+    "thumbnail": "/thumbs/midnight-tokyo-cinematic.webp",
+    "time": "night",
+    "width": 1672,
+    "height": 941,
+    "bytes": 228212,
+    "sha256": "59f62063de5b8d6b25901613418ea8185219a0e921af0681862bdb6771242bd9",
+    "window": [
+      0.16,
+      0.04,
+      0.71,
+      0.84
+    ]
+  },
+  "ocean-retreat": {
+    "src": "/cinematic/ocean-retreat.webp",
+    "thumbnail": "/thumbs/ocean-retreat-cinematic.webp",
+    "time": "dusk",
+    "width": 1672,
+    "height": 941,
+    "bytes": 235064,
+    "sha256": "928f0d85eb3ebfdc4285b70155940d6595d238f0aae89e5ec65fe8ebda66584a"
+  },
+  "snowy-mountain-cottage": {
+    "src": "/cinematic/snowy-mountain-cottage.webp",
+    "thumbnail": "/thumbs/snowy-mountain-cottage-cinematic.webp",
+    "time": "day",
+    "width": 1672,
+    "height": 941,
+    "bytes": 305738,
+    "sha256": "94f4ea8ee022ba15ced5f3f25c5a25e9c6dbbc1b693b30a386951bb05ef9f748",
+    "window": [
+      0.27,
+      0.15,
+      0.5,
+      0.55
+    ]
+  },
+  "village-train-journey": {
+    "src": "/cinematic/village-train-journey.webp",
+    "thumbnail": "/thumbs/village-train-journey-cinematic.webp",
+    "time": "day",
+    "width": 1672,
+    "height": 941,
+    "bytes": 255084,
+    "sha256": "d42d684e4099cd707334dbc71b604fe86e082c071b4b5ca69425f6962279699d",
+    "window": [
+      0.13,
+      0.12,
+      0.78,
+      0.65
+    ]
+  },
+  "sreemangal-tea-gardens": {
+    "src": "/cinematic/sreemangal-tea-gardens.webp",
+    "thumbnail": "/thumbs/sreemangal-tea-gardens-cinematic.webp",
+    "time": "dawn",
+    "width": 1672,
+    "height": 941,
+    "bytes": 367434,
+    "sha256": "7bd56a606fcce377057b15251d77c0c8ee1a96da51d2169957671096f2f48433"
+  },
+  "coxs-bazar": {
+    "src": "/cinematic/coxs-bazar.webp",
+    "thumbnail": "/thumbs/coxs-bazar-cinematic.webp",
+    "time": "dusk",
+    "width": 1672,
+    "height": 941,
+    "bytes": 117618,
+    "sha256": "209140cafbb7cbc105bdec12f668512177f43aa27deca843860bcffd762d33cf"
+  },
+  "dhaka-rain": {
+    "src": "/cinematic/dhaka-rain.webp",
+    "thumbnail": "/thumbs/dhaka-rain-cinematic.webp",
+    "time": "dusk",
+    "width": 1672,
+    "height": 941,
+    "bytes": 265460,
+    "sha256": "977996828b9bb6fb72c23bc27dfff52c735038d0f8c8c933dc565a16eb47f9cc",
+    "window": [
+      0.17,
+      0.12,
+      0.68,
+      0.65
+    ]
+  },
+  "above-the-clouds": {
+    "src": "/cinematic/above-the-clouds.webp",
+    "thumbnail": "/thumbs/above-the-clouds-cinematic.webp",
+    "time": "day",
+    "width": 1672,
+    "height": 941,
+    "bytes": 87122,
+    "sha256": "f834916126b666bfd494f3c5971a1b2187a185d2aed7335288d223d223472bd4",
+    "window": [
+      0.22,
+      0.18,
+      0.55,
+      0.56
+    ]
+  },
+  "space-station": {
+    "src": "/cinematic/space-station.webp",
+    "thumbnail": "/thumbs/space-station-cinematic.webp",
+    "time": "night",
+    "width": 1672,
+    "height": 941,
+    "bytes": 160220,
+    "sha256": "b09283a1c4247be361bc3e6568f39d6b8bf7f93b45f31e9cb7fb5e8d4a806601",
+    "window": [
+      0.13,
+      0.17,
+      0.74,
+      0.66
+    ]
+  },
+  "desert-campfire": {
+    "src": "/cinematic/desert-campfire.webp",
+    "thumbnail": "/thumbs/desert-campfire-cinematic.webp",
+    "time": "night",
+    "width": 1672,
+    "height": 941,
+    "bytes": 136966,
+    "sha256": "a358f877bbbfa023ab23b764201a2bf5d561a3a3a096a4b9970543aad8bd0f44"
+  },
+  "rainy-coffee-shop": {
+    "src": "/cinematic/rainy-coffee-shop.webp",
+    "thumbnail": "/thumbs/rainy-coffee-shop-cinematic.webp",
+    "time": "dusk",
+    "width": 1672,
+    "height": 941,
+    "bytes": 308582,
+    "sha256": "dab05c23a3a44b35c5b75a6112ad7f15bf5d7198490f85b2a49ef599427e8cfd",
+    "window": [
+      0.21,
+      0.11,
+      0.62,
+      0.65
+    ]
+  },
+  "underwater-world": {
+    "src": "/cinematic/underwater-world.webp",
+    "thumbnail": "/thumbs/underwater-world-cinematic.webp",
+    "time": "day",
+    "width": 1672,
+    "height": 941,
+    "bytes": 264242,
+    "sha256": "598e754db6002d42a7b3f42cde4236a13e20997ff30a6ea1d6981d7abcc9a800"
+  },
+  "countryside-road-trip": {
+    "src": "/cinematic/countryside-road-trip.webp",
+    "thumbnail": "/thumbs/countryside-road-trip-cinematic.webp",
+    "time": "dusk",
+    "width": 1672,
+    "height": 941,
+    "bytes": 180558,
+    "sha256": "cb88b575fbc63a664fdca6e3df10b887ee46f095a92ff09e8727312881eec9f1",
+    "window": [
+      0.15,
+      0.1,
+      0.7,
+      0.61
+    ]
+  },
+  "winter-morning": {
+    "src": "/cinematic/winter-morning.webp",
+    "thumbnail": "/thumbs/winter-morning-cinematic.webp",
+    "time": "dawn",
+    "width": 1672,
+    "height": 941,
+    "bytes": 172268,
+    "sha256": "d51d00c583a29c9cee081f3ba62fa829db0a0bcd44ed8dd458a67f0deca71c93"
+  },
+  "rural-night": {
+    "src": "/cinematic/rural-night.webp",
+    "thumbnail": "/thumbs/rural-night-cinematic.webp",
+    "time": "night",
+    "width": 1672,
+    "height": 941,
+    "bytes": 162588,
+    "sha256": "e72f42b45908cff33b85cca66092f8dde7f9073cbbaa53ca5b25ea8b6d089ddc"
+  }
+}

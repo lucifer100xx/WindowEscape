@@ -177,6 +177,20 @@
             "type": "video/mp4; codecs=\"avc1.4d401e\"",
             "bytes": 394014,
             "sha256": "6340ebd4e3013ae065c5a423d7d5eec4486ee6efcfdda9533d06771bb40b56f2"
+          },
+          {
+            "quality": "1080p",
+            "src": "/media/scenes/rainy-train-journey/1080p.webm",
+            "type": "video/webm; codecs=\"vp9\"",
+            "bytes": 972448,
+            "sha256": "8e4a2249e351cb09e2cc3c043bebab00e3c4ea8284bd662d75011f1a0d017d4e"
+          },
+          {
+            "quality": "1080p",
+            "src": "/media/scenes/rainy-train-journey/1080p.mp4",
+            "type": "video/mp4; codecs=\"avc1.4d4028\"",
+            "bytes": 1525241,
+            "sha256": "bf5cd03af8cb945803eab7b4ba775ae8225a32a8cafa097396739bf1ab940c49"
           }
         ]
       }

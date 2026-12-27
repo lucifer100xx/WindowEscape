@@ -37,8 +37,9 @@ export default defineConfig({
       },
       injectManifest: {
         // The app shell only. Scene media and thumbnails are never precached:
-        // media is downloaded on request, thumbnails are cached at runtime.
-        globPatterns: ['**/*.{js,css,html,woff2,svg}', 'icons/*.png'],
+        // Video media is downloaded on request; small cinematic stills are
+        // bundled for offline playback. Thumbnails are cached at runtime.
+        globPatterns: ['**/*.{js,css,html,woff2,svg}', 'icons/*.png', 'cinematic/*.webp'],
         globIgnores: ['media/**', 'thumbs/**', 'render.html', 'assets/render-*'],
         maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
       },

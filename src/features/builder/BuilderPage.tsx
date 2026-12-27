@@ -1,3 +1,4 @@
+import {exportScenePackage,importScenePackage} from './scenePackage';
 import { useCallback, useEffect, useMemo, useRef, useState, type DragEvent } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import { FileDown, FileUp, ImagePlus, Music, Play, RefreshCw, Trash2, X } from 'lucide-react';
@@ -331,6 +332,12 @@ export function BuilderPage() {
 
   const importConfig = async (file: File) => {
     try {
+      if(file.name.toLowerCase().endsWith('.wepack')){
+        setBusy('Importing package…');
+        try {const scene=await importScenePackage(file);save(scene);toast('Personal scene and media restored on this device.','success');navigate('/create/'+scene.id,{replace:true});}
+        finally{setBusy(null);}
+        return;
+      }
       if (file.size > 200_000) throw new MediaError('That file is too large to be a scene config.');
       const cfg = parseJson(await file.text(), sceneConfigSchema, 'WindowEscape scene file').scene;
       const tracks = zeroTracks();
@@ -470,7 +477,7 @@ export function BuilderPage() {
       <input
         ref={configInput}
         type="file"
-        accept="application/json,.json"
+        accept="application/json,.json,.wepack,application/octet-stream"
         className="sr-only"
         tabIndex={-1}
         aria-label="Choose a scene file to import"
@@ -496,9 +503,10 @@ export function BuilderPage() {
           <Button variant="ghost" size="sm" onClick={() => configInput.current?.click()}>
             <FileUp size={15} aria-hidden /> Import scene file
           </Button>
+          {editing && <Button variant="ghost" size="sm" disabled={!!busy} onClick={async()=>{setBusy('Exporting package…');try{await exportScenePackage(editing);toast('Scene package prepared.','success');}catch(e){report(e);}finally{setBusy(null);}}}><FileDown size={15} aria-hidden /> Export with media</Button>}
           {editing && (
             <Button variant="ghost" size="sm" onClick={() => downloadJson(sceneToConfig(editing), `${slug(editing.title)}.windowescape-scene.json`)}>
-              <FileDown size={15} aria-hidden /> Export
+              <FileDown size={15} aria-hidden /> Export config
             </Button>
           )}
         </div>

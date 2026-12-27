@@ -21,3 +21,28 @@ test('mobile: bottom navigation and player sheets', async ({ page }) => {
   expect(box!.width).toBeGreaterThan(vp.width * 0.9);
   expect(Math.round(box!.y + box!.height)).toBeGreaterThanOrEqual(vp.height - 4);
 });
+
+test('mobile: Create is directly reachable and journey setup stays in bounds', async ({page})=>{
+  await page.goto('/');
+  await page.getByRole('navigation',{name:'Main navigation'}).last().getByRole('link',{name:'Create'}).click();
+  await expect(page.getByRole('heading',{name:'Build a scene'})).toBeVisible();
+  await page.goto('/play/padma-river');
+  await page.getByRole('navigation',{name:'Modes'}).getByRole('button',{name:'Journey'}).click();
+  const depart=page.getByRole('button',{name:'Depart'});
+  await expect(depart).toBeVisible();
+  const box=await depart.boundingBox();const vp=page.viewportSize()!;
+  expect(box!.x).toBeGreaterThanOrEqual(0);expect(box!.y+box!.height).toBeLessThan(vp.height);
+  await expect(page.getByRole('button',{name:'Play Padma River',exact:true})).toHaveCount(0);
+});
+
+test('compact landscape mode keeps focus and player controls reachable',async({page})=>{
+  await page.setViewportSize({width:844,height:390});
+  await page.goto('/play/padma-river');
+  await page.getByRole('navigation',{name:'Modes'}).getByRole('button',{name:'Focus'}).click();
+  const start=page.getByRole('button',{name:'Start',exact:true});
+  await start.scrollIntoViewIfNeeded();
+  await expect(start).toBeVisible();
+  const vp=page.viewportSize()!,box=await start.boundingBox();
+  expect(box!.x+box!.width).toBeLessThanOrEqual(vp.width);
+  expect(box!.y+box!.height).toBeLessThanOrEqual(vp.height);
+});

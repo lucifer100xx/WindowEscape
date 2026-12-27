@@ -57,6 +57,20 @@ export class WaterLayer implements Layer {
     ctx.fillStyle = hz;
     ctx.fillRect(0, 0, w, Math.min(14, hh));
 
+    // Depth-aware small crest/shadow pairs baked once, not a per-frame pixel filter.
+    // The horizon stays fine; near water has broader irregular surface detail.
+    const texture=mulberry32(o.seed+93);
+    const count=Math.min(2200,Math.round(w*hh/780*(.25+.75*env.detail)));
+    for(let i=0;i<count;i++){
+      const t=Math.pow(texture(),1.5),y=t*hh,x=texture()*w;
+      const width=(2+t*t*64)*(.35+texture()), rise=.25+t*2.7;
+      ctx.beginPath();ctx.moveTo(x-width/2,y);
+      ctx.quadraticCurveTo(x,y-rise,x+width/2,y+rise*.25);
+      ctx.strokeStyle=rgba(mix(p.skyBottom,p.water,.18),(.055+t*.10)*(.45+p.light*.55));ctx.lineWidth=.35+t*.9;ctx.stroke();
+      ctx.beginPath();ctx.moveTo(x-width/3,y+rise);ctx.quadraticCurveTo(x,y+rise*1.5,x+width/2,y+rise);
+      ctx.strokeStyle=rgba(scale(p.water,.42),.07+t*.08);ctx.stroke();
+    }
+
     // Sun or moon glitter path, baked.
     const b = p.body;
     if (b) {
@@ -76,7 +90,7 @@ export class WaterLayer implements Layer {
 
     // Animated ripple glints, denser towards the horizon.
     const rand = mulberry32(o.seed);
-    const n = Math.round((w * hh) / 900 * (0.35 + env.detail * 0.65));
+    const n = Math.min(1800, Math.round((w * hh) / 900 * (0.35 + env.detail * 0.65)));
     this.ripples = [];
     for (let i = 0; i < n; i++) {
       const t = Math.pow(rand(), 1.6);
@@ -107,7 +121,7 @@ export class WaterLayer implements Layer {
         const y = this.y0 + r.y * hh + Math.sin((ph + r.off) * Math.PI * 4) * 1.5 * persp;
         const len = r.len * vis;
         ctx.moveTo(x - len / 2, y);
-        ctx.lineTo(x + len / 2, y);
+        ctx.quadraticCurveTo(x,y-(.2+r.y*2.0)*vis,x+len/2,y+r.y*.6);
       }
       ctx.strokeStyle = pass === 0 ? rgba(light, 0.25 + p.light * 0.2) : rgba(dark, 0.35);
       ctx.lineWidth = pass === 0 ? 1 : 1.4;

@@ -2,7 +2,7 @@ import type { RecipeId, TimeOfDay, WeatherState } from '@/data/types';
 import { phase } from './canvas';
 import { BASE_PALETTES } from './palettes';
 import { getRecipe } from './recipes';
-import { profileSettings, type ProfileSettings } from './profiles';
+import { profileSettings, safeCanvasScale, type ProfileSettings } from './profiles';
 import type { Canvas2D, FrameState, Layer, Palette, PrepareEnv } from './types';
 import { EMPTY_WEATHER, WeatherRenderer } from './weather';
 import { FrameLayer, type GlassRect } from './layers/frame';
@@ -13,6 +13,7 @@ export interface SceneSpec {
   time: TimeOfDay;
   scenery?: string;
   seed: number;
+  photoWindow?: {width:number;height:number;rect:[number,number,number,number]};
 }
 
 /** In live mode all periodic motion repeats every hour. Video renders use the loop length. */
@@ -118,7 +119,7 @@ export class EnvironmentRenderer {
   private prepareAll() {
     if (!this.spec || !this.pal || this.w < 2) return;
     try {
-      const fgS = this.profile.fgScale;
+      const fgS=safeCanvasScale(this.w,this.h,this.profile.fgScale);
       this.fg.width = Math.round(this.w * fgS);
       this.fg.height = Math.round(this.h * fgS);
       this.fgLayers.forEach((l) => l.prepare(this.env(fgS)));
@@ -133,7 +134,7 @@ export class EnvironmentRenderer {
   }
 
   private prepareBg() {
-    const s = this.profile.bgScale;
+    const s=safeCanvasScale(this.w,this.h,this.profile.bgScale);
     this.bg.width = Math.round(this.w * s);
     this.bg.height = Math.round(this.h * s);
     this.bgLayers.forEach((l) => l.prepare(this.env(s)));
@@ -141,6 +142,16 @@ export class EnvironmentRenderer {
   }
 
   glass(): GlassRect | null {
+    const photo=this.spec?.photoWindow;
+    if(photo){
+      const k=Math.max(this.w/photo.width,this.h/photo.height);
+      const dx=(this.w-photo.width*k)/2,dy=(this.h-photo.height*k)/2;
+      const [x,y,w,h]=photo.rect;
+      const left=Math.max(0,dx+x*photo.width*k),top=Math.max(0,dy+y*photo.height*k);
+      const right=Math.min(this.w,dx+(x+w)*photo.width*k),bottom=Math.min(this.h,dy+(y+h)*photo.height*k);
+      if(right>left&&bottom>top)return {x:left,y:top,w:right-left,h:bottom-top,r:0};
+      return null;
+    }
     for (const l of this.fgLayers) if (l instanceof FrameLayer) return l.glass;
     return null;
   }
@@ -221,6 +232,7 @@ export class EnvironmentRenderer {
       const dt = Math.min(0.25, (now - this.last) / 1000);
       this.last = now;
       if (!this.playing && !this.dirty) return;
+      if(this.videoBg&&!this.fgLayers.length&&!Object.values(this.weatherState).some(v=>v>0.01)&&!this.dirty)return;
       this.lastDraw = now;
       if (this.playing) this.t += dt;
       this.frame(this.playing ? dt : 0);
@@ -258,18 +270,24 @@ export class EnvironmentRenderer {
       const f = this.frameState(dt);
       if (!this.videoBg) {
         if (!this.bgPrepared) this.prepareBg();
-        const s = this.profile.bgScale;
+        const s=safeCanvasScale(this.w,this.h,this.profile.bgScale);
         this.bgCtx.setTransform(s, 0, 0, s, 0, 0);
         drawLayers(this.bgCtx, this.bgLayers, f);
       }
       if (dt > 0) this.weather.update(dt, f);
-      const fs = this.profile.fgScale;
+      const fs=safeCanvasScale(this.w,this.h,this.profile.fgScale);
       const c = this.fgCtx;
       c.setTransform(1, 0, 0, 1, 0, 0);
       c.clearRect(0, 0, this.fg.width, this.fg.height);
       c.setTransform(fs, 0, 0, fs, 0, 0);
+      // The authored photo has its own frame: keep rain and glass in the
+      // actual window opening rather than raining over the room furniture.
+      const photoGlass=this.spec?.photoWindow?this.glass():null;
+      c.save();
+      if(photoGlass){c.beginPath();c.rect(photoGlass.x,photoGlass.y,photoGlass.w,photoGlass.h);c.clip();}
       this.weather.drawOutside(c, f);
       this.weather.drawGlass(c, f);
+      c.restore();
       drawLayers(c, this.fgLayers, f);
       this.weather.drawInside(c, f);
     } catch (err) {
@@ -279,7 +297,7 @@ export class EnvironmentRenderer {
   }
 
   /** Composite what is on screen into a canvas, for crossfade transitions. */
-  snapshot(target: HTMLCanvasElement, video?: HTMLVideoElement | null) {
+  snapshot(target: HTMLCanvasElement, video?: HTMLVideoElement | null, image?: HTMLImageElement | null) {
     const ctx = target.getContext('2d');
     if (!ctx) return;
     target.width = this.fg.width;
@@ -291,6 +309,9 @@ export class EnvironmentRenderer {
         const vh = video.videoHeight;
         const k = Math.max(target.width / vw, target.height / vh);
         ctx.drawImage(video, (target.width - vw * k) / 2, (target.height - vh * k) / 2, vw * k, vh * k);
+      } else if (this.videoBg && image?.complete && image.naturalWidth) {
+        const k = Math.max(target.width / image.naturalWidth, target.height / image.naturalHeight);
+        ctx.drawImage(image, (target.width - image.naturalWidth*k)/2, (target.height-image.naturalHeight*k)/2, image.naturalWidth*k, image.naturalHeight*k);
       } else if (!this.videoBg) {
         ctx.drawImage(this.bg, 0, 0, target.width, target.height);
       }
