@@ -33,7 +33,7 @@ function scene(seed: SceneSeed): SceneDefinition {
     thumbnail: seed.recordedFootage?.poster ?? CINEMATIC_ART[seed.id]?.thumbnail ?? entry?.thumbnail ?? `/thumbs/${seed.id}.webp`,
     license: { ...ORIGINAL, ...(CINEMATIC_ART[seed.id] ? { visuals: 'Original WindowEscape cinematic concept artwork and procedural fallback.' } : {}) },
   };
-  if (seed.recordedFootage) def.license = { visuals: 'Real camera footage, CC0 1.0; edited for looping.', audio: 'Original synthesized surf and wind; source recording audio removed.', attribution: seed.recordedFootage.author };
+  if (seed.recordedFootage) def.license = { visuals: `Real camera footage, ${seed.recordedFootage.licenseLabel}; ${seed.recordedFootage.editDescription}`, audio: seed.recordedFootage.ambientDescription, attribution: seed.recordedFootage.author };
   if (entry?.video?.length) def.video = entry.video;
   return def;
 }
@@ -105,7 +105,7 @@ export const SCENES: SceneDefinition[] = [
     collection: 'classic',
     recipe: 'ocean-retreat',
     description: 'Real waves drifting onto the shores of Flic-en-Flac, Mauritius, in daylight.',
-    recordedFootage: { author: 'Benoît Prieur', location: 'Flic-en-Flac, Mauritius', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Vagues_%C3%A0_la_plage_de_Flic-en-Flac.webm', licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/', poster: '/cinematic/flic-en-flac-poster.webp' },
+    recordedFootage: { author: 'Benoît Prieur', location: 'Flic-en-Flac, Mauritius', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Vagues_%C3%A0_la_plage_de_Flic-en-Flac.webm', licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/', licenseLabel: 'CC0 1.0', editDescription: 'Edited loop; original audio removed.', ambientDescription: 'Independent synthesized surf and wind; source audio removed.', poster: '/cinematic/flic-en-flac-poster.webp' },
     audio: { tracks: ['ocean', 'wind'], defaults: mix({ ocean: 0.48, wind: 0.12 }) },
     time: { default: 'day', supported: ['day'] },
     weather: { supported: [], defaults: {} },
@@ -278,6 +278,19 @@ export const SCENES: SceneDefinition[] = [
     tags: ['bengal', 'river', 'boat', 'journey'],
   }),
   scene({
+    id: 'padma-rajshahi-riverbank',
+    title: 'Padma Riverbank · Rajshahi',
+    category: 'bengal',
+    collection: 'bengal',
+    recipe: 'padma-river',
+    description: 'A genuine overcast panorama of the broad Padma riverbank near Rajshahi, Bangladesh.',
+    recordedFootage: { author: 'Roshu Bangal', location: 'Padma River, Rajshahi, Bangladesh', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Padma_River-Bangladesh.webm', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/', licenseLabel: 'CC BY-SA 4.0', editDescription: 'Trimmed panorama, one-second crossfade, resized delivery variants and actual-frame poster; derivatives licensed CC BY-SA 4.0. Original audio removed.', ambientDescription: 'Independent synthesized river ripples, soft wind and birds; not the source recording.', poster: '/cinematic/padma-rajshahi-poster.webp' },
+    audio: { tracks: ['river', 'wind', 'birds'], defaults: mix({ river: 0.5, wind: 0.13, birds: 0.07 }) },
+    time: { default: 'day', supported: ['day'] },
+    weather: { supported: [], defaults: {} },
+    tags: ['bengal', 'bangladesh', 'rajshahi', 'river', 'real footage', 'panorama'],
+  }),
+  scene({
     id: 'sreemangal-tea-gardens',
     title: 'Sreemangal',
     category: 'bengal',
@@ -382,7 +395,7 @@ export const CURATED: CuratedCollection[] = [
     id: 'slow-journeys',
     title: 'Slow journeys',
     blurb: 'Somewhere to be, no hurry getting there.',
-    sceneIds: ['rainy-train-journey', 'village-train-journey', 'padma-river', 'countryside-road-trip', 'above-the-clouds'],
+    sceneIds: ['rainy-train-journey', 'village-train-journey', 'padma-river', 'padma-rajshahi-riverbank', 'countryside-road-trip', 'above-the-clouds'],
   },
   {
     id: 'falling-asleep',

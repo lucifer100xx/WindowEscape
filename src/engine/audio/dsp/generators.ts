@@ -163,6 +163,23 @@ const ocean: Gen = (sr, rand) =>
     0.76,
   );
 
+// Original, quiet riverbank texture: small irregular overlapping ripples, no surf crash or music.
+const river: Gen = (sr, rand) => normalize(bakeLoop(sr, 28, 2, (l,r,n)=>{
+  const sources=[pinkSource(rand),pinkSource(rand)];
+  const low=[new Biquad(sr,'lowpass',700),new Biquad(sr,'lowpass',770)];
+  const ripple=[new Biquad(sr,'bandpass',1250,0.72),new Biquad(sr,'bandpass',1420,0.72)];
+  const drift=smoothMod(rand,n,17);const flutter=smoothMod(rand,n,69);
+  for(let i=0;i<l.length;i++){
+    const t=i/sr;const w=0.58+0.42*drift(i%n);const lap=0.24+0.32*flutter(i%n);
+    for(let ch=0;ch<2;ch++){
+      const pulse=0.65+0.35*fastSin((t*(ch===0?1.13:1.31))+ch*0.19);
+      const bed=low[ch]!.process(sources[ch]!())*w*0.33;
+      const small=ripple[ch]!.process(rand()*2-1)*lap*pulse*0.18;
+      (ch===0?l:r)[i]=bed+small;
+    }
+  }
+}),0.66);
+
 const train: Gen = (sr, rand) =>
   normalize(
     bakeLoop(sr, 16, 0.25, (l, r, n) => {
@@ -495,6 +512,7 @@ export const GENERATORS: Record<TrackId, Gen> = {
   wind,
   fireplace,
   ocean,
+  river,
   train,
   birds,
   crickets,

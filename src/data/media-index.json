@@ -262,5 +262,30 @@
         ]
       }
     ]
+  },
+  "padma-rajshahi-riverbank": {
+    "thumbnail": "/cinematic/padma-rajshahi-poster.webp",
+    "video": [
+      {
+        "time": "day",
+        "durationSec": 20,
+        "sources": [
+          {
+            "quality": "480p",
+            "src": "/media/scenes/padma-rajshahi-riverbank/480p.mp4",
+            "type": "video/mp4; codecs=\"avc1.64001e\"",
+            "bytes": 3331765,
+            "sha256": "3428ee87418e15456be5f44a2b1255e115acf33e381d1ea704240eacae7d93e8"
+          },
+          {
+            "quality": "720p",
+            "src": "/media/scenes/padma-rajshahi-riverbank/720p.mp4",
+            "type": "video/mp4; codecs=\"avc1.64001f\"",
+            "bytes": 6638268,
+            "sha256": "2faa57cee1648d1585b481fa31a2a7ee3c6548355d97a6eb933f9e539d2fcaf6"
+          }
+        ]
+      }
+    ]
   }
 }

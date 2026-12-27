@@ -433,7 +433,7 @@ export function QualityPanel({ scene, source, onClose }: { scene: SceneDefinitio
     <PanelShell id="panel-quality" title="Quality & offline" onClose={onClose}>
       <Group title="Now showing">
         <p className="text-sm">{sourceText}</p>
-        {scene.recordedFootage && <p className="mt-2 text-xs leading-snug text-mute">Actual footage: {scene.recordedFootage.location}. <a className="underline" href={scene.recordedFootage.sourceUrl} target="_blank" rel="noreferrer">{scene.recordedFootage.author}</a> · <a className="underline" href={scene.recordedFootage.licenseUrl} target="_blank" rel="noreferrer">CC0 1.0</a>. Edited loop; independent synthesized surf and wind, original audio removed.</p>}
+        {scene.recordedFootage && <p className="mt-2 text-xs leading-snug text-mute">Actual footage: {scene.recordedFootage.location}. <a className="underline" href={scene.recordedFootage.sourceUrl} target="_blank" rel="noreferrer">{scene.recordedFootage.author}</a> · <a className="underline" href={scene.recordedFootage.licenseUrl} target="_blank" rel="noreferrer">{scene.recordedFootage.licenseLabel}</a>. {scene.recordedFootage.editDescription} {scene.recordedFootage.ambientDescription}</p>}
         {source?.fallbackReason && <p className="mt-1 text-[12.5px] text-amber">{source.fallbackReason}</p>}
       </Group>
       {scene.visual.kind === 'procedural' && (sources.length > 0 || art) && (

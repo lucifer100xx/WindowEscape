@@ -20,6 +20,7 @@ export const TRACK_IDS = [
   'wind',
   'fireplace',
   'ocean',
+  'river',
   'train',
   'birds',
   'crickets',
@@ -96,6 +97,9 @@ export interface RecordedFootage {
   location: string;
   sourceUrl: string;
   licenseUrl: string;
+  licenseLabel: string;
+  editDescription: string;
+  ambientDescription: string;
   poster: string;
 }
 

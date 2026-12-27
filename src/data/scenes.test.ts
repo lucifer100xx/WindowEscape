@@ -9,9 +9,9 @@ import { RECIPES } from '@/engine/visual/recipes';
 const pub = join(process.cwd(), 'public');
 
 describe('scene manifest', () => {
-  it('has 13 classic and 8 Explore Bengal scenes with unique ids', () => {
+  it('has 13 classic and 9 Explore Bengal scenes with unique ids', () => {
     expect(SCENES.filter((s) => s.collection === 'classic')).toHaveLength(13);
-    expect(SCENES.filter((s) => s.collection === 'bengal')).toHaveLength(8);
+    expect(SCENES.filter((s) => s.collection === 'bengal')).toHaveLength(9);
     expect(new Set(SCENES.map((s) => s.id)).size).toBe(SCENES.length);
   });
 
@@ -29,7 +29,7 @@ describe('scene manifest', () => {
       for (const k of s.weather.supported) expect(WEATHER_KINDS).toContain(k);
       // Lightning never starts on by default.
       expect(s.weather.defaults.lightning ?? 0).toBe(0);
-      expect(s.license.visuals).toMatch(s.recordedFootage ? /CC0/ : /Original/);
+      expect(s.license.visuals).toMatch(s.recordedFootage ? /CC0|CC BY-SA/ : /Original/);
       expect(existsSync(join(pub, s.thumbnail))).toBe(true);
       if (s.journey) {
         expect(s.journey.stages[0]?.at).toBe(0);
