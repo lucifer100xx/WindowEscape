@@ -17,7 +17,7 @@ const ORIGINAL = {
   attribution: 'WindowEscape contributors',
 } as const;
 
-type MediaIndex = Record<string, { thumbnail?: string; video?: VideoVariant[] }>;
+type MediaIndex = Record<string, { thumbnail?: string; motionThumbnail?: string; video?: VideoVariant[] }>;
 const media = mediaIndex as MediaIndex;
 
 type SceneSeed = Omit<SceneDefinition, 'thumbnail' | 'video' | 'license' | 'visual'> & {
@@ -30,7 +30,7 @@ function scene(seed: SceneSeed): SceneDefinition {
   const def: SceneDefinition = {
     ...rest,
     visual: { kind: 'procedural', recipe },
-    thumbnail: seed.recordedFootage?.poster ?? seed.animatedArtwork?.poster ?? CINEMATIC_ART[seed.id]?.thumbnail ?? entry?.thumbnail ?? `/thumbs/${seed.id}.webp`,
+    thumbnail: seed.recordedFootage?.poster ?? seed.animatedArtwork?.poster ?? entry?.motionThumbnail ?? CINEMATIC_ART[seed.id]?.thumbnail ?? entry?.thumbnail ?? `/thumbs/${seed.id}.webp`,
     license: { ...ORIGINAL, ...(CINEMATIC_ART[seed.id] ? { visuals: 'Original WindowEscape cinematic concept artwork and procedural fallback.' } : {}) },
   };
   if (seed.recordedFootage) def.license = { visuals: `${seed.recordedFootage.composition ? "Camera footage + AI foreground" : "Real camera footage"}, ${seed.recordedFootage.licenseLabel}; ${seed.recordedFootage.editDescription}`, audio: seed.recordedFootage.ambientDescription, attribution: seed.recordedFootage.author };

@@ -51,7 +51,7 @@ describe('scene manifest', () => {
           expect(createHash('sha256').update(readFileSync(file)).digest('hex')).toBe(src.sha256);
           if(src.origin){
             expect(src.origin.description.length).toBeGreaterThan(20);
-            if(src.origin.kind==='footage-composite')expect(src.origin.credit?.licenseUrl).toMatch(/^https:\/\/creativecommons.org\//);
+            if(src.origin.kind!=='artwork')expect(src.origin.credit?.licenseUrl).toMatch(/^https:\/\/creativecommons.org\//);
             if(src.origin.window){
               const [x,y,w,h]=src.origin.window;
               expect(Math.min(x,y,w,h)).toBeGreaterThanOrEqual(0);

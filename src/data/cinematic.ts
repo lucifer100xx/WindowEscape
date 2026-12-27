@@ -31,7 +31,7 @@ export function chooseCinematic(scene: SceneDefinition, time: TimeOfDay, quality
 
 /** Distinguish real composites, animated stills and the original video loops. */
 export function videoLabel(scene:SceneDefinition, origin?:VideoOrigin):string {
-  if(origin)return origin.kind==='footage-composite'?'Footage + AI':'Animated artwork';
+  if(origin)return origin.kind==='footage-composite'?'Footage + AI':origin.kind==='footage'?'Real footage':'Animated artwork';
   if(scene.recordedFootage)return scene.recordedFootage.composition?'Footage + AI':'Real footage';
   if(scene.animatedArtwork)return scene.animatedArtwork.photoCredit?'Animated photo':'Animated artwork';
   return 'Video loop';

@@ -279,6 +279,52 @@
         "durationSec": 20,
         "sources": [
           {
+            "quality": "480p",
+            "src": "/media/scenes/midnight-tokyo/cinematic/480p.mp4",
+            "type": "video/mp4; codecs=\"avc1.64001e\"",
+            "bytes": 2834332,
+            "sha256": "113769917797cdc8568ab182ed6762d47da2bf171d25bf95e26b844ecd3fe7bd",
+            "origin": {
+              "kind": "footage-composite",
+              "description": "Actual 2014 Tokyo Tower nighttime timelapse by mrhayata; slowed, cropped, color-graded and composited behind the original fictional AI apartment window. Real skyline, imaginary room; live rain is simulated separately, not recorded on site. Composite CC BY-SA 2.0.",
+              "credit": {
+                "author": "mrhayata / Flickr via Wikimedia Commons",
+                "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tokyo_Tower_-_Time-Lapse.webm",
+                "licenseLabel": "CC BY-SA 2.0",
+                "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/"
+              },
+              "window": [
+                0.3,
+                0.04,
+                0.41,
+                0.84
+              ]
+            }
+          },
+          {
+            "quality": "720p",
+            "src": "/media/scenes/midnight-tokyo/cinematic/720p.mp4",
+            "type": "video/mp4; codecs=\"avc1.64001f\"",
+            "bytes": 6377556,
+            "sha256": "179e430bc4d3c17f443829c4c1b8f4cd61d67dcd859a9b144dcf3b454d589de9",
+            "origin": {
+              "kind": "footage-composite",
+              "description": "Actual 2014 Tokyo Tower nighttime timelapse by mrhayata; slowed, cropped, color-graded and composited behind the original fictional AI apartment window. Real skyline, imaginary room; live rain is simulated separately, not recorded on site. Composite CC BY-SA 2.0.",
+              "credit": {
+                "author": "mrhayata / Flickr via Wikimedia Commons",
+                "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tokyo_Tower_-_Time-Lapse.webm",
+                "licenseLabel": "CC BY-SA 2.0",
+                "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/"
+              },
+              "window": [
+                0.3,
+                0.04,
+                0.41,
+                0.84
+              ]
+            }
+          },
+          {
             "quality": "720p",
             "src": "/media/scenes/midnight-tokyo/720p.webm",
             "type": "video/webm; codecs=\"vp9\"",
@@ -308,7 +354,8 @@
           }
         ]
       }
-    ]
+    ],
+    "motionThumbnail": "/cinematic/midnight-tokyo-motion.webp"
   },
   "ocean-retreat": {
     "thumbnail": "/thumbs/ocean-retreat.webp",
@@ -317,6 +364,57 @@
         "time": "dusk",
         "durationSec": 20,
         "sources": [
+          {
+            "quality": "480p",
+            "src": "/media/scenes/ocean-retreat/cinematic/480p.mp4",
+            "type": "video/mp4; codecs=\"avc1.64001e\"",
+            "bytes": 3292809,
+            "sha256": "63485a82289917dbdeb7b7dfe07d7e33af3458107954ca7936e42409dde28cab",
+            "origin": {
+              "kind": "footage",
+              "description": "Genuine sunset wave footage at Beach 4, Kalaloch, Washington, filmed by Joe Mabel. Continuous selected passage, modest color grade and one-second loop dissolve; actual 1920×1080 footage, source audio removed. Live fog/rain and sound are independent. Derivative CC BY-SA 4.0.",
+              "credit": {
+                "author": "Joe Mabel",
+                "sourceUrl": "https://commons.wikimedia.org/wiki/File:Waves_crashing_on_rocks_off_Beach_4,_Kalaloch_Beach,_Washington_01.webm",
+                "licenseLabel": "CC BY-SA 4.0",
+                "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+              }
+            }
+          },
+          {
+            "quality": "720p",
+            "src": "/media/scenes/ocean-retreat/cinematic/720p.mp4",
+            "type": "video/mp4; codecs=\"avc1.64001f\"",
+            "bytes": 7103647,
+            "sha256": "a10f6aa8cda17c37de35f0ff173f7bb4cd597247b6c5e2dd695d71deefa2ad17",
+            "origin": {
+              "kind": "footage",
+              "description": "Genuine sunset wave footage at Beach 4, Kalaloch, Washington, filmed by Joe Mabel. Continuous selected passage, modest color grade and one-second loop dissolve; actual 1920×1080 footage, source audio removed. Live fog/rain and sound are independent. Derivative CC BY-SA 4.0.",
+              "credit": {
+                "author": "Joe Mabel",
+                "sourceUrl": "https://commons.wikimedia.org/wiki/File:Waves_crashing_on_rocks_off_Beach_4,_Kalaloch_Beach,_Washington_01.webm",
+                "licenseLabel": "CC BY-SA 4.0",
+                "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+              }
+            }
+          },
+          {
+            "quality": "1080p",
+            "src": "/media/scenes/ocean-retreat/cinematic/1080p.mp4",
+            "type": "video/mp4; codecs=\"avc1.640028\"",
+            "bytes": 9878044,
+            "sha256": "bb63bd69e6cdd28a78b673b7feb91ef6dbfb5264c786a1bc10d815ce1500c93f",
+            "origin": {
+              "kind": "footage",
+              "description": "Genuine sunset wave footage at Beach 4, Kalaloch, Washington, filmed by Joe Mabel. Continuous selected passage, modest color grade and one-second loop dissolve; actual 1920×1080 footage, source audio removed. Live fog/rain and sound are independent. Derivative CC BY-SA 4.0.",
+              "credit": {
+                "author": "Joe Mabel",
+                "sourceUrl": "https://commons.wikimedia.org/wiki/File:Waves_crashing_on_rocks_off_Beach_4,_Kalaloch_Beach,_Washington_01.webm",
+                "licenseLabel": "CC BY-SA 4.0",
+                "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+              }
+            }
+          },
           {
             "quality": "720p",
             "src": "/media/scenes/ocean-retreat/720p.webm",
@@ -347,7 +445,8 @@
           }
         ]
       }
-    ]
+    ],
+    "motionThumbnail": "/cinematic/ocean-retreat-motion.webp"
   },
   "padma-rajshahi-riverbank": {
     "thumbnail": "/cinematic/padma-rajshahi-poster.webp",

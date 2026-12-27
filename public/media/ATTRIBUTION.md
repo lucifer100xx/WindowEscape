@@ -50,3 +50,9 @@ Genuine moving landscape filmed on the Rigi Railway, Switzerland, by Ddayzzz / W
 
 ### Legacy Forest Cabin cinematic motion (480p/720p)
 Original AI-generated WindowEscape scene artwork with independently authored periodic mist, lamp glow and steam. Not real moving camera footage; independent on-device audio and live weather remain. Original procedural video files and still are retained.
+
+### Midnight Tokyo cinematic motion (480p/720p)
+Real 2014 Tokyo Tower timelapse by mrhayata, [source](https://commons.wikimedia.org/wiki/File:Tokyo_Tower_-_Time-Lapse.webm), [original Flickr](https://www.flickr.com/photos/mrhayata/11682719514/), CC BY-SA 2.0 (license reviewed by Commons in 2021). Selected actual nighttime passage, slowed, cropped, graded and dissolved, composited behind original fictional AI apartment window. Real city and fictional room; live rain separate, no source audio. The edited composite media are CC BY-SA 2.0.
+
+### Ocean Retreat cinematic motion (480p/720p/1080p)
+Actual sunset surf at Beach 4, Kalaloch, Washington, © Joe Mabel, 7 November 2020, [original](https://commons.wikimedia.org/wiki/File:Waves_crashing_on_rocks_off_Beach_4,_Kalaloch_Beach,_Washington_01.webm), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Selected continuous passage, light color grade, one-second dissolve, native 1080p and downsized variants. Derivatives CC BY-SA 4.0; source soundtrack removed. Original fictional artwork and live/procedural rendering remain.
