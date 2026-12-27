@@ -611,7 +611,50 @@
     ]
   },
   "rural-night": {
-    "thumbnail": "/thumbs/rural-night.webp"
+    "thumbnail": "/thumbs/rural-night.webp",
+    "video": [
+      {
+        "time": "night",
+        "durationSec": 20,
+        "sources": [
+          {
+            "quality": "480p",
+            "src": "/media/scenes/rural-night/cinematic/480p.mp4",
+            "type": "video/mp4; codecs=\"avc1.64001e\"",
+            "bytes": 1360741,
+            "sha256": "3b1311df342acce7ff87e98441d225f88a555ab5b7d941bb9385e96e1e157034",
+            "origin": {
+              "kind": "artwork",
+              "description": "Original photoreal AI Bengali village artwork with authored moonlit pond reflections, warm window light and softly pulsing fireflies; not recorded moving footage. Live weather remains separately adjustable.",
+              "window": [
+                0.095,
+                0.055,
+                0.795,
+                0.86
+              ]
+            }
+          },
+          {
+            "quality": "720p",
+            "src": "/media/scenes/rural-night/cinematic/720p.mp4",
+            "type": "video/mp4; codecs=\"avc1.64001f\"",
+            "bytes": 2797367,
+            "sha256": "e23977d2a1b6acf1ffb65bd737033edab860d7f1c47d6edc70e7f36c8c5175f0",
+            "origin": {
+              "kind": "artwork",
+              "description": "Original photoreal AI Bengali village artwork with authored moonlit pond reflections, warm window light and softly pulsing fireflies; not recorded moving footage. Live weather remains separately adjustable.",
+              "window": [
+                0.095,
+                0.055,
+                0.795,
+                0.86
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "motionThumbnail": "/cinematic/rural-night-motion.webp"
   },
   "snowy-mountain-cottage": {
     "thumbnail": "/thumbs/snowy-mountain-cottage.webp"
@@ -629,6 +672,37 @@
     "thumbnail": "/thumbs/village-train-journey.webp"
   },
   "winter-morning": {
-    "thumbnail": "/thumbs/winter-morning.webp"
+    "thumbnail": "/thumbs/winter-morning.webp",
+    "video": [
+      {
+        "time": "dawn",
+        "durationSec": 20,
+        "sources": [
+          {
+            "quality": "480p",
+            "src": "/media/scenes/winter-morning/cinematic/480p.mp4",
+            "type": "video/mp4; codecs=\"avc1.64001e\"",
+            "bytes": 2501336,
+            "sha256": "4cef7dcd499a061c46befeaf7a0ae74aa39668a8659c1ebd0c2baf8cde88e8f9",
+            "origin": {
+              "kind": "artwork",
+              "description": "Original photoreal AI Bengal sunrise artwork with authored drifting low fog and gently swaying dew-covered grass; not recorded moving footage. Background dawn mist is part of the art; live weather remains separately adjustable."
+            }
+          },
+          {
+            "quality": "720p",
+            "src": "/media/scenes/winter-morning/cinematic/720p.mp4",
+            "type": "video/mp4; codecs=\"avc1.64001f\"",
+            "bytes": 5466584,
+            "sha256": "7ff7f7bf7067eef903c937810da9bf45a5d7be6e54b48a73e3cdf9b02a20fcce",
+            "origin": {
+              "kind": "artwork",
+              "description": "Original photoreal AI Bengal sunrise artwork with authored drifting low fog and gently swaying dew-covered grass; not recorded moving footage. Background dawn mist is part of the art; live weather remains separately adjustable."
+            }
+          }
+        ]
+      }
+    ],
+    "motionThumbnail": "/cinematic/winter-morning-motion.webp"
   }
 }

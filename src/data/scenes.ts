@@ -18,7 +18,7 @@ const ORIGINAL = {
 } as const;
 
 type MediaIndex = Record<string, { thumbnail?: string; motionThumbnail?: string; video?: VideoVariant[] }>;
-const media = mediaIndex as MediaIndex;
+const media = mediaIndex as unknown as MediaIndex;
 
 type SceneSeed = Omit<SceneDefinition, 'thumbnail' | 'video' | 'license' | 'visual'> & {
   recipe: RecipeId;
@@ -389,7 +389,7 @@ export const SCENES: SceneDefinition[] = [
     category: 'bengal',
     collection: 'bengal',
     recipe: 'winter-morning',
-    description: 'Fog over mustard fields, date palms fading into a pale sun.',
+    description: 'Fog over dew-covered fields, date palms fading into a pale sun.',
     audio: { tracks: ['birds', 'wind', 'forest'], defaults: mix({ birds: 0.3, wind: 0.15, forest: 0.15 }) },
     time: { default: 'dawn', supported: ['dawn', 'day'] },
     weather: { supported: ['fog', 'dust'], defaults: { fog: 0.7 } },
