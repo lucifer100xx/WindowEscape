@@ -49,6 +49,15 @@ describe('scene manifest', () => {
           expect(existsSync(file), file).toBe(true);
           expect(statSync(file).size).toBe(src.bytes);
           expect(createHash('sha256').update(readFileSync(file)).digest('hex')).toBe(src.sha256);
+          if(src.origin){
+            expect(src.origin.description.length).toBeGreaterThan(20);
+            if(src.origin.kind==='footage-composite')expect(src.origin.credit?.licenseUrl).toMatch(/^https:\/\/creativecommons.org\//);
+            if(src.origin.window){
+              const [x,y,w,h]=src.origin.window;
+              expect(Math.min(x,y,w,h)).toBeGreaterThanOrEqual(0);
+              expect(x+w).toBeLessThanOrEqual(1);expect(y+h).toBeLessThanOrEqual(1);
+            }
+          }
         }
       }
     }

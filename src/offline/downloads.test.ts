@@ -158,3 +158,12 @@ describe('download manager', () => {
     expect(await (await db()).get('downloads', 'test-scene')).toBeUndefined();
   });
 });
+
+it('prefers new cinematic motion for Auto but preserves explicit original 1080p',()=>{
+  const old720={quality:'720p' as const,src:'/old-720',type:'video/mp4',bytes:1,sha256:'old'};
+  const old1080={...old720,quality:'1080p' as const,src:'/old-1080'};
+  const enhanced={...old720,src:'/new-720',origin:{kind:'artwork' as const,description:'New artwork'}};
+  expect(pickSource([old1080,old720,enhanced],'auto','1080p',()=>true)).toEqual(enhanced);
+  expect(pickSource([old1080,old720,enhanced],'720p','720p',()=>true)).toEqual(enhanced);
+  expect(pickSource([old1080,old720,enhanced],'1080p','720p',()=>true)).toEqual(old1080);
+});

@@ -16,6 +16,8 @@ export interface DownloadItem {
   received: number;
   total: number;
   quality?: string;
+  /** Exact verified or resumable source; older downloads retain their bytes. */
+  sourceUrl?: string;
   error?: string;
 }
 
@@ -67,7 +69,8 @@ export function pickSource(sources: VideoSource[], quality: QualityPreference, f
   const want = quality === 'auto' ? fallback : quality;
   const rank = (q: VideoQuality) => VIDEO_QUALITIES.indexOf(q);
   const target = rank(want);
-  const sorted = [...ok].sort((a, b) => rank(b.quality) - rank(a.quality));
+  const pool=quality==='auto'&&ok.some(s=>s.origin)?ok.filter(s=>s.origin):ok;
+  const sorted = [...pool].sort((a, b) => rank(b.quality) - rank(a.quality) || Number(!!b.origin)-Number(!!a.origin));
   return sorted.find((s) => rank(s.quality) <= target) ?? sorted[sorted.length - 1] ?? null;
 }
 
@@ -210,7 +213,7 @@ export async function startDownload(sceneId: string, quality: QualityPreference,
 
   const ctrl = new AbortController();
   controllers.set(sceneId, ctrl);
-  setItem(sceneId, { status: 'downloading', total, received: progress(rec), quality: rec.quality, error: undefined });
+  setItem(sceneId, { status: 'downloading', total, received: progress(rec), quality: rec.quality, sourceUrl: rec.files[0]?.url, error: undefined });
   await saveRecord(rec);
   try {
     const cache = await caches.open(MEDIA_CACHE);
@@ -317,11 +320,11 @@ export async function reconcileDownloads() {
         }
       }
       if (rec.status === 'complete' && intact) {
-        items[rec.sceneId] = { sceneId: rec.sceneId, status: 'complete', received: total, total, quality: rec.quality };
+        items[rec.sceneId] = { sceneId: rec.sceneId, status: 'complete', received: total, total, quality: rec.quality, sourceUrl: rec.files[0]?.url };
       } else {
         rec.status = 'partial';
         await saveRecord(rec);
-        items[rec.sceneId] = { sceneId: rec.sceneId, status: 'paused', received: progress(rec), total, quality: rec.quality };
+        items[rec.sceneId] = { sceneId: rec.sceneId, status: 'paused', received: progress(rec), total, quality: rec.quality, sourceUrl: rec.files[0]?.url };
       }
     }
     useDownloads.setState({ items, ready: true });

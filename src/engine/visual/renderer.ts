@@ -158,7 +158,8 @@ export class EnvironmentRenderer {
 
   setScene(spec: SceneSpec) {
     const same =
-      this.spec && this.spec.recipe === spec.recipe && this.spec.time === spec.time && this.spec.scenery === spec.scenery && this.spec.seed === spec.seed;
+      this.spec && this.spec.recipe === spec.recipe && this.spec.time === spec.time && this.spec.scenery === spec.scenery && this.spec.seed === spec.seed &&
+      JSON.stringify(this.spec.photoWindow)===JSON.stringify(spec.photoWindow);
     if (same) return;
     this.disposeLayers();
     this.spec = spec;

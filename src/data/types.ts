@@ -64,7 +64,17 @@ export type RecipeId =
   | 'rural-night'
   | 'dhaka-rain';
 
+/** Provenance for an upgraded cinematic clip; legacy videos remain intact. */
+export interface VideoOrigin {
+  kind: 'artwork' | 'footage-composite';
+  description: string;
+  credit?: { author: string; sourceUrl: string; licenseLabel: string; licenseUrl: string };
+  /** Normalized aperture of the precomposited window, for live weather. */
+  window?: [number,number,number,number];
+}
+
 export interface VideoSource {
+  origin?: VideoOrigin;
   quality: VideoQuality;
   /** Path under /media, served same-origin. */
   src: string;

@@ -44,3 +44,9 @@ Real moving camera footage, © Yahya / Wikimedia Commons, [Kochikhali point, Sun
 
 ### Dhanmondi Rain Window · Dhaka
 Actual 2014 still photo by Ibrahim Husain Meraj, [Buildings and roof after rain in Dhanmondi, Dhaka.JPG](https://commons.wikimedia.org/wiki/File:Buildings_and_roof_after_rain_in_Dhanmondi,_Dhaka.JPG), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Source SHA256 79575fe9f304a555cc68ec1a464545712d59a69e91d0e869de9b87f85d609d7c. Cropped and color-graded, with independent original AI-generated fictional window foreground and authored moving rain/glass particles. Animated photograph, not real moving footage; composite poster and clips CC BY-SA 3.0. Independent synthesized rain, distant city and wind stems. Delivery 720p/480p.
+
+### Legacy Rainy Train cinematic motion (480p/720p)
+Genuine moving landscape filmed on the Rigi Railway, Switzerland, by Ddayzzz / Wikimedia Commons ([source](https://commons.wikimedia.org/wiki/File:View_from_a_Rigi_Railways_cogwheel_train_between_Rigi_Kulm_and_Rigi_Staffel,_2026.webm), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)), as composited into the original AI-generated fictional carriage image. Selected continuous landscape-only daytime passage, crop, slow motion, blue-hour color grade and dissolve; the new composite video is CC BY-SA 4.0. Rain/time are simulated, not a recording of a rainy night. Source audio removed. Original procedural loop, separate AI art, live-render and original synthesized sounds remain independent.
+
+### Legacy Forest Cabin cinematic motion (480p/720p)
+Original AI-generated WindowEscape scene artwork with independently authored periodic mist, lamp glow and steam. Not real moving camera footage; independent on-device audio and live weather remain. Original procedural video files and still are retained.

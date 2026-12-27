@@ -132,6 +132,40 @@
         "durationSec": 20,
         "sources": [
           {
+            "quality": "480p",
+            "src": "/media/scenes/forest-cabin/cinematic/480p.mp4",
+            "type": "video/mp4; codecs=\"avc1.64001e\"",
+            "bytes": 1571303,
+            "sha256": "4fbc06ed884993c9b5035ce818383db1fc0021595726e25b3a2f896d2997d3aa",
+            "origin": {
+              "kind": "artwork",
+              "description": "Original photoreal AI cabin still animated with cyclic distant mist, warm lamp light and subtle cup steam. Not actual moving camera footage. Live weather remains separately adjustable; original still and procedural video retained.",
+              "window": [
+                0.22,
+                0.05,
+                0.56,
+                0.63
+              ]
+            }
+          },
+          {
+            "quality": "720p",
+            "src": "/media/scenes/forest-cabin/cinematic/720p.mp4",
+            "type": "video/mp4; codecs=\"avc1.64001f\"",
+            "bytes": 3296157,
+            "sha256": "911a6c099feff9d3a2f4d2cf229c237e93cba72456f3e8e5a24bec28e97549b2",
+            "origin": {
+              "kind": "artwork",
+              "description": "Original photoreal AI cabin still animated with cyclic distant mist, warm lamp light and subtle cup steam. Not actual moving camera footage. Live weather remains separately adjustable; original still and procedural video retained.",
+              "window": [
+                0.22,
+                0.05,
+                0.56,
+                0.63
+              ]
+            }
+          },
+          {
             "quality": "720p",
             "src": "/media/scenes/forest-cabin/720p.webm",
             "type": "video/webm; codecs=\"vp9\"",
@@ -385,6 +419,52 @@
         "time": "night",
         "durationSec": 20,
         "sources": [
+          {
+            "quality": "480p",
+            "src": "/media/scenes/rainy-train-journey/cinematic/480p.mp4",
+            "type": "video/mp4; codecs=\"avc1.64001e\"",
+            "bytes": 3436607,
+            "sha256": "1b0c980ee602761cd4e6fdf29dace326d9c95e70f10e3bcab134ae887b9b6e36",
+            "origin": {
+              "kind": "footage-composite",
+              "description": "Real 2026 daytime Rigi Railways landscape in Switzerland, slowed and blue-hour color-graded, composited into the original fictional AI train carriage. Night and rain are simulated; not a real nighttime or rainy recording. Live weather is separate. Composite clip CC BY-SA 4.0; source sound removed.",
+              "credit": {
+                "author": "Ddayzzz / Wikimedia Commons",
+                "sourceUrl": "https://commons.wikimedia.org/wiki/File:View_from_a_Rigi_Railways_cogwheel_train_between_Rigi_Kulm_and_Rigi_Staffel,_2026.webm",
+                "licenseLabel": "CC BY-SA 4.0",
+                "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+              },
+              "window": [
+                0.17,
+                0.18,
+                0.73,
+                0.6
+              ]
+            }
+          },
+          {
+            "quality": "720p",
+            "src": "/media/scenes/rainy-train-journey/cinematic/720p.mp4",
+            "type": "video/mp4; codecs=\"avc1.64001f\"",
+            "bytes": 7941237,
+            "sha256": "81c8402b22f8e2b91298708f7496d081cd9d4e9a25811f156857cbb62319fdb8",
+            "origin": {
+              "kind": "footage-composite",
+              "description": "Real 2026 daytime Rigi Railways landscape in Switzerland, slowed and blue-hour color-graded, composited into the original fictional AI train carriage. Night and rain are simulated; not a real nighttime or rainy recording. Live weather is separate. Composite clip CC BY-SA 4.0; source sound removed.",
+              "credit": {
+                "author": "Ddayzzz / Wikimedia Commons",
+                "sourceUrl": "https://commons.wikimedia.org/wiki/File:View_from_a_Rigi_Railways_cogwheel_train_between_Rigi_Kulm_and_Rigi_Staffel,_2026.webm",
+                "licenseLabel": "CC BY-SA 4.0",
+                "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+              },
+              "window": [
+                0.17,
+                0.18,
+                0.73,
+                0.6
+              ]
+            }
+          },
           {
             "quality": "720p",
             "src": "/media/scenes/rainy-train-journey/720p.webm",

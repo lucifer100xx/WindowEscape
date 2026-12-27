@@ -21,7 +21,7 @@ test('a downloaded scene is verified, then plays from the cache with the network
   await context.setOffline(true);
   await page.goto('/play/forest-cabin');
   await expect(page.getByTestId('player')).toHaveAttribute('data-source', 'video');
-  await expect(page.getByText(/Video loop · \d+p · offline/)).toBeVisible();
+  await expect(page.getByText(/(?:Video loop|Animated artwork) · \d+p · offline/)).toBeVisible();
   const ready = await page.getByTestId('scene-video').evaluate(
     (v: HTMLVideoElement) => new Promise<number>((r) => (v.readyState >= 2 ? r(v.readyState) : v.addEventListener('loadeddata', () => r(v.readyState), { once: true }))),
   );
@@ -59,13 +59,13 @@ test('bundled cinematic view is available offline and original fallback remains 
   } finally {await context.setOffline(false);}
 });
 
-// Every scene with a genuine native HD asset gets the same online decode
+// Every scene with a verified 1080p rendition gets the same online decode
 // and offline download/playback regression. New HD scenes cannot silently
 // escape coverage, and non-HD scenes are not falsely expected to offer 1080p.
 const hdSceneIds = Object.entries(mediaIndex)
   .filter(([,entry]) => entry.video?.some(v=>v.sources.some(source=>source.quality==="1080p")))
   .map(([id])=>id);
-for (const sceneId of hdSceneIds) test(`${sceneId} offers verified native 1080p video and replays it offline`,async({page,context})=>{
+for (const sceneId of hdSceneIds) test(`${sceneId} offers verified 1080p video and replays it offline`,async({page,context})=>{
   await page.goto(`/play/${sceneId}`);
   await page.evaluate(async()=>{await navigator.serviceWorker.ready;if(!navigator.serviceWorker.controller)await new Promise(r=>navigator.serviceWorker.addEventListener('controllerchange',r,{once:true}));});
   await page.getByRole('button',{name:'Quality and offline'}).click();
@@ -78,7 +78,7 @@ for (const sceneId of hdSceneIds) test(`${sceneId} offers verified native 1080p 
   await context.setOffline(true);
   try{
     await page.goto(`/play/${sceneId}`);
-    await expect(page.getByText(/(?:Video loop|Real footage) · 1080p · offline/)).toBeVisible({timeout:20000});
+    await expect(page.getByText(/(?:Video loop|Real footage|Animated photo|Animated artwork|Footage \+ AI) · 1080p · offline/)).toBeVisible({timeout:20000});
     await expect(page.getByTestId('scene-video')).toHaveJSProperty('videoWidth',1920,{timeout:20000});
   }finally{await context.setOffline(false);}
 });
