@@ -5,6 +5,31 @@
   "bengal-monsoon": {
     "thumbnail": "/thumbs/bengal-monsoon.webp"
   },
+  "bengal-monsoon-veranda": {
+    "thumbnail": "/cinematic/bengal-monsoon-veranda.webp",
+    "video": [
+      {
+        "time": "day",
+        "durationSec": 20,
+        "sources": [
+          {
+            "quality": "480p",
+            "src": "/media/scenes/bengal-monsoon-veranda/480p.mp4",
+            "type": "video/mp4; codecs=\"avc1.64001e\"",
+            "bytes": 2955283,
+            "sha256": "1f3ad4c6283a423a2bfbd440af1469d51a4d3ff90557153f75d3cd370cbe5a34"
+          },
+          {
+            "quality": "720p",
+            "src": "/media/scenes/bengal-monsoon-veranda/720p.mp4",
+            "type": "video/mp4; codecs=\"avc1.64001f\"",
+            "bytes": 7740843,
+            "sha256": "ec1863beef9ec3b88fab7bc1f8511767e39df1bae7dc2993157d1f80a89c9f57"
+          }
+        ]
+      }
+    ]
+  },
   "countryside-road-trip": {
     "thumbnail": "/thumbs/countryside-road-trip.webp"
   },
@@ -16,6 +41,38 @@
   },
   "dhaka-rain": {
     "thumbnail": "/thumbs/dhaka-rain.webp"
+  },
+  "flic-en-flac-shore": {
+    "thumbnail": "/cinematic/flic-en-flac-poster.webp",
+    "video": [
+      {
+        "time": "day",
+        "durationSec": 20,
+        "sources": [
+          {
+            "quality": "480p",
+            "src": "/media/scenes/flic-en-flac-shore/480p.mp4",
+            "type": "video/mp4; codecs=\"avc1.4d401e\"",
+            "bytes": 3837171,
+            "sha256": "bf220b3f4991dc4e64f88a7015e332311a46f3925b695af8204907b5faa89750"
+          },
+          {
+            "quality": "720p",
+            "src": "/media/scenes/flic-en-flac-shore/720p.mp4",
+            "type": "video/mp4; codecs=\"avc1.4d401f\"",
+            "bytes": 7608997,
+            "sha256": "e7de124bb307ab1e3b0fec8a2de0956c8d7c278a65a5d3503fad1131e4e3170e"
+          },
+          {
+            "quality": "1080p",
+            "src": "/media/scenes/flic-en-flac-shore/1080p.mp4",
+            "type": "video/mp4; codecs=\"avc1.640028\"",
+            "bytes": 10423171,
+            "sha256": "f6230845526b8e80f382247edea2dda0826ad2b2a5c4badc1e75cdf7df1e1349"
+          }
+        ]
+      }
+    ]
   },
   "forest-cabin": {
     "thumbnail": "/thumbs/forest-cabin.webp",
@@ -65,6 +122,38 @@
             "type": "video/mp4; codecs=\"avc1.42c028\"",
             "bytes": 1000447,
             "sha256": "0f8d1749853acda93e35d41b3d4a934fb8be54ee22b5ef33d2b671d96ddafb4e"
+          }
+        ]
+      }
+    ]
+  },
+  "lovachora-tea-garden": {
+    "thumbnail": "/cinematic/lovachora-tea-garden.webp",
+    "video": [
+      {
+        "time": "day",
+        "durationSec": 20,
+        "sources": [
+          {
+            "quality": "480p",
+            "src": "/media/scenes/lovachora-tea-garden/480p.mp4",
+            "type": "video/mp4; codecs=\"avc1.64001e\"",
+            "bytes": 4223339,
+            "sha256": "5fb1fc3fd5331e576fbf3d31ff373ccf2ff1e0bc351c430a90fb8af0eaec0ba7"
+          },
+          {
+            "quality": "720p",
+            "src": "/media/scenes/lovachora-tea-garden/720p.mp4",
+            "type": "video/mp4; codecs=\"avc1.64001f\"",
+            "bytes": 7850278,
+            "sha256": "0b1532a6ac8a7720157322ccd864936138bfa889db7de5c5b95e1eb49051b481"
+          },
+          {
+            "quality": "1080p",
+            "src": "/media/scenes/lovachora-tea-garden/1080p.mp4",
+            "type": "video/mp4; codecs=\"avc1.640028\"",
+            "bytes": 9970832,
+            "sha256": "92ab7766c4fadd3da366fd3700de8e28ad997d05e0c05509f617b79fb316a946"
           }
         ]
       }
@@ -151,6 +240,31 @@
       }
     ]
   },
+  "padma-rajshahi-riverbank": {
+    "thumbnail": "/cinematic/padma-rajshahi-poster.webp",
+    "video": [
+      {
+        "time": "day",
+        "durationSec": 20,
+        "sources": [
+          {
+            "quality": "480p",
+            "src": "/media/scenes/padma-rajshahi-riverbank/480p.mp4",
+            "type": "video/mp4; codecs=\"avc1.64001e\"",
+            "bytes": 3331765,
+            "sha256": "3428ee87418e15456be5f44a2b1255e115acf33e381d1ea704240eacae7d93e8"
+          },
+          {
+            "quality": "720p",
+            "src": "/media/scenes/padma-rajshahi-riverbank/720p.mp4",
+            "type": "video/mp4; codecs=\"avc1.64001f\"",
+            "bytes": 6638268,
+            "sha256": "2faa57cee1648d1585b481fa31a2a7ee3c6548355d97a6eb933f9e539d2fcaf6"
+          }
+        ]
+      }
+    ]
+  },
   "padma-river": {
     "thumbnail": "/thumbs/padma-river.webp"
   },
@@ -230,62 +344,5 @@
   },
   "winter-morning": {
     "thumbnail": "/thumbs/winter-morning.webp"
-  },
-  "flic-en-flac-shore": {
-    "thumbnail": "/cinematic/flic-en-flac-poster.webp",
-    "video": [
-      {
-        "time": "day",
-        "durationSec": 20,
-        "sources": [
-          {
-            "quality": "480p",
-            "src": "/media/scenes/flic-en-flac-shore/480p.mp4",
-            "type": "video/mp4; codecs=\"avc1.4d401e\"",
-            "bytes": 3837171,
-            "sha256": "bf220b3f4991dc4e64f88a7015e332311a46f3925b695af8204907b5faa89750"
-          },
-          {
-            "quality": "720p",
-            "src": "/media/scenes/flic-en-flac-shore/720p.mp4",
-            "type": "video/mp4; codecs=\"avc1.4d401f\"",
-            "bytes": 7608997,
-            "sha256": "e7de124bb307ab1e3b0fec8a2de0956c8d7c278a65a5d3503fad1131e4e3170e"
-          },
-          {
-            "quality": "1080p",
-            "src": "/media/scenes/flic-en-flac-shore/1080p.mp4",
-            "type": "video/mp4; codecs=\"avc1.640028\"",
-            "bytes": 10423171,
-            "sha256": "f6230845526b8e80f382247edea2dda0826ad2b2a5c4badc1e75cdf7df1e1349"
-          }
-        ]
-      }
-    ]
-  },
-  "padma-rajshahi-riverbank": {
-    "thumbnail": "/cinematic/padma-rajshahi-poster.webp",
-    "video": [
-      {
-        "time": "day",
-        "durationSec": 20,
-        "sources": [
-          {
-            "quality": "480p",
-            "src": "/media/scenes/padma-rajshahi-riverbank/480p.mp4",
-            "type": "video/mp4; codecs=\"avc1.64001e\"",
-            "bytes": 3331765,
-            "sha256": "3428ee87418e15456be5f44a2b1255e115acf33e381d1ea704240eacae7d93e8"
-          },
-          {
-            "quality": "720p",
-            "src": "/media/scenes/padma-rajshahi-riverbank/720p.mp4",
-            "type": "video/mp4; codecs=\"avc1.64001f\"",
-            "bytes": 6638268,
-            "sha256": "2faa57cee1648d1585b481fa31a2a7ee3c6548355d97a6eb933f9e539d2fcaf6"
-          }
-        ]
-      }
-    ]
   }
 }

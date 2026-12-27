@@ -65,6 +65,27 @@ const rain: Gen = (sr, rand) =>
     0.8,
   );
 
+// Close rain on corrugated metal: dense soft patter plus irregular
+// resonant short drops. Independent original non-musical ambience.
+const tinRain: Gen = (sr, rand) => normalize(bakeLoop(sr, 24, 2, (l, r, n) => {
+  const left = pinkSource(rand), right = pinkSource(rand);
+  const lo = [new Biquad(sr, 'bandpass', 780, 0.7), new Biquad(sr, 'bandpass', 850, 0.7)];
+  const hi = [new Biquad(sr, 'bandpass', 2750, 0.7), new Biquad(sr, 'bandpass', 3100, 0.7)];
+  const mod = smoothMod(rand, n, 8);
+  for (let i = 0; i < l.length; i++) {
+    const a = left(), b = right(), level = 0.8 + 0.18 * mod(i % n);
+    l[i] = (lo[0]!.process(a) * 0.47 + hi[0]!.process(a) * 0.32) * level;
+    r[i] = (lo[1]!.process(b) * 0.47 + hi[1]!.process(b) * 0.32) * level;
+  }
+  const drops = Math.round(l.length / sr * 72);
+  for (let k = 0; k < drops; k++) {
+    addBurst(l, r, sr, rand, Math.floor(rand() * l.length), {
+      amp: 0.025 + rand() * rand() * 0.21, decay: 0.002 + rand() * 0.009,
+      freq: 650 + rand() * 2600, q: 1.6 + rand() * 2.2, pan: rand() * 1.5 - 0.75,
+    });
+  }
+}), 0.75);
+
 const wind: Gen = (sr, rand) =>
   normalize(
     bakeLoop(sr, 20, 2, (l, r, n) => {
@@ -508,6 +529,7 @@ const music: Gen = (sr, rand) => {
 
 export const GENERATORS: Record<TrackId, Gen> = {
   rain,
+  'tin-rain': tinRain,
   thunder,
   wind,
   fireplace,

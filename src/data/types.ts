@@ -16,6 +16,7 @@ export type WeatherKind = (typeof WEATHER_KINDS)[number];
 
 export const TRACK_IDS = [
   'rain',
+  'tin-rain',
   'thunder',
   'wind',
   'fireplace',
@@ -116,6 +117,8 @@ export interface SceneDefinition {
   video?: VideoVariant[];
   /** Genuine recorded footage; the poster is a still from the same recording. */
   recordedFootage?: RecordedFootage;
+  /** Original synthetic animated image, never represented as camera footage. */
+  animatedArtwork?: { poster: string; description: string; photoCredit?: Pick<RecordedFootage, "author" | "sourceUrl" | "licenseUrl" | "licenseLabel"> };
   audio: {
     /** Tracks that belong to this scene, in mixer order. */
     tracks: TrackId[];

@@ -351,7 +351,7 @@ function Player({ sceneId }: { sceneId: string }) {
           <div className="min-w-0 flex-1">
             <h1 className="truncate font-display text-xl md:text-2xl">{scene.title}</h1>
             <p className="truncate text-[12.5px] text-dim">
-              {source?.kind === 'video' ? `${scene.recordedFootage ? 'Real footage' : 'Video loop'} · ${source.quality}${source.offline ? ' · offline' : ''}` : source?.kind === 'recorded-still' ? 'Recorded still · motion unavailable' : source?.kind === 'cinematic' ? 'Cinematic view · animated still' : source?.kind === 'live' ? 'Live render' : source?.kind === 'image' ? 'Your image' : source?.kind === 'user-video' ? 'Your video' : ''}
+              {source?.kind === 'video' ? `${scene.recordedFootage ? 'Real footage' : scene.animatedArtwork ? (scene.animatedArtwork.photoCredit ? 'Animated photo' : 'Animated artwork') : 'Video loop'} · ${source.quality}${source.offline ? ' · offline' : ''}` : source?.kind === 'animated-still' ? (scene.animatedArtwork?.photoCredit ? 'Photographic still · motion unavailable' : 'Original artwork · motion unavailable') : source?.kind === 'recorded-still' ? 'Recorded still · motion unavailable' : source?.kind === 'cinematic' ? 'Cinematic view · animated still' : source?.kind === 'live' ? 'Live render' : source?.kind === 'image' ? 'Your image' : source?.kind === 'user-video' ? 'Your video' : ''}
               {journeyStage && p.mode === 'journey' ? ` · ${journeyStage.label}` : ''}
             </p>
           </div>

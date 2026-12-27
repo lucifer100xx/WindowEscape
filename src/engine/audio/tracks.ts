@@ -2,6 +2,7 @@ import type { TrackId } from '@/data/types';
 
 export const TRACK_LABELS: Record<TrackId, string> = {
   rain: 'Rain',
+  'tin-rain': 'Rain on tin roof',
   thunder: 'Thunder',
   wind: 'Wind',
   fireplace: 'Fireplace',
@@ -21,6 +22,7 @@ export const TRACK_LABELS: Record<TrackId, string> = {
 /** Perceived loudness trim per stem so equal slider positions sound balanced. */
 export const TRACK_TRIM: Record<TrackId, number> = {
   rain: 0.75,
+  'tin-rain': 0.64,
   thunder: 0.9,
   wind: 0.7,
   fireplace: 0.8,

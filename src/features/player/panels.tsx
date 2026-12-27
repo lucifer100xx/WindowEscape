@@ -420,7 +420,8 @@ export function QualityPanel({ scene, source, onClose }: { scene: SceneDefinitio
   const sourceText = !source
     ? '—'
     : source.kind === 'video'
-      ? `${scene.recordedFootage ? 'Real footage' : 'Video loop'}, ${source.quality}${source.offline ? ' (offline copy)' : ''}`
+      ? `${scene.recordedFootage ? 'Real footage' : scene.animatedArtwork ? (scene.animatedArtwork.photoCredit ? 'Animated photo' : 'Animated artwork') : 'Video loop'}, ${source.quality}${source.offline ? ' (offline copy)' : ''}`
+      : source.kind === 'animated-still' ? (scene.animatedArtwork?.photoCredit ? 'Photographic still' : 'Original artwork (still)')
       : source.kind === 'recorded-still' ? 'Recorded still (actual frame from the recording)'
       : source.kind === 'cinematic'
         ? 'Cinematic view (original still with live atmosphere)'
@@ -433,6 +434,7 @@ export function QualityPanel({ scene, source, onClose }: { scene: SceneDefinitio
     <PanelShell id="panel-quality" title="Quality & offline" onClose={onClose}>
       <Group title="Now showing">
         <p className="text-sm">{sourceText}</p>
+        {scene.animatedArtwork && <p className="mt-2 text-xs leading-snug text-mute">{scene.animatedArtwork.description} {scene.animatedArtwork.photoCredit && <><a className="underline" href={scene.animatedArtwork.photoCredit.sourceUrl} target="_blank" rel="noreferrer">{scene.animatedArtwork.photoCredit.author}</a> · <a className="underline" href={scene.animatedArtwork.photoCredit.licenseUrl} target="_blank" rel="noreferrer">{scene.animatedArtwork.photoCredit.licenseLabel}</a>.</>}</p>}
         {scene.recordedFootage && <p className="mt-2 text-xs leading-snug text-mute">Actual footage: {scene.recordedFootage.location}. <a className="underline" href={scene.recordedFootage.sourceUrl} target="_blank" rel="noreferrer">{scene.recordedFootage.author}</a> · <a className="underline" href={scene.recordedFootage.licenseUrl} target="_blank" rel="noreferrer">{scene.recordedFootage.licenseLabel}</a>. {scene.recordedFootage.editDescription} {scene.recordedFootage.ambientDescription}</p>}
         {source?.fallbackReason && <p className="mt-1 text-[12.5px] text-amber">{source.fallbackReason}</p>}
       </Group>
@@ -442,7 +444,7 @@ export function QualityPanel({ scene, source, onClose }: { scene: SceneDefinitio
             label="Playback quality"
             value={quality}
             onChange={setQuality}
-            options={[{ value: 'auto', label: 'Auto' }, ...qualities.map((q) => ({ value: q, label: q })), ...(art ? [{ value: 'cinematic' as const, label: 'Cinematic view' }] : []), { value: 'live', label: scene.recordedFootage ? 'Recorded still' : 'Live render' }]}
+            options={[{ value: 'auto', label: 'Auto' }, ...qualities.map((q) => ({ value: q, label: q })), ...(art ? [{ value: 'cinematic' as const, label: 'Cinematic view' }] : []), { value: 'live', label: scene.recordedFootage ? 'Recorded still' : scene.animatedArtwork ? (scene.animatedArtwork.photoCredit ? 'Photographic still' : 'Artwork still') : 'Live render' }]}
           />
         </Group>
       )}

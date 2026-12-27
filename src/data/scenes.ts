@@ -30,10 +30,14 @@ function scene(seed: SceneSeed): SceneDefinition {
   const def: SceneDefinition = {
     ...rest,
     visual: { kind: 'procedural', recipe },
-    thumbnail: seed.recordedFootage?.poster ?? CINEMATIC_ART[seed.id]?.thumbnail ?? entry?.thumbnail ?? `/thumbs/${seed.id}.webp`,
+    thumbnail: seed.recordedFootage?.poster ?? seed.animatedArtwork?.poster ?? CINEMATIC_ART[seed.id]?.thumbnail ?? entry?.thumbnail ?? `/thumbs/${seed.id}.webp`,
     license: { ...ORIGINAL, ...(CINEMATIC_ART[seed.id] ? { visuals: 'Original WindowEscape cinematic concept artwork and procedural fallback.' } : {}) },
   };
   if (seed.recordedFootage) def.license = { visuals: `Real camera footage, ${seed.recordedFootage.licenseLabel}; ${seed.recordedFootage.editDescription}`, audio: seed.recordedFootage.ambientDescription, attribution: seed.recordedFootage.author };
+  if (seed.animatedArtwork) {
+    const credit = seed.animatedArtwork.photoCredit;
+    def.license = { visuals: credit ? `Animated photograph, ${credit.licenseLabel}; cropped and resized with artificial camera movement, derivative under the same license.` : 'Original AI-generated photoreal artwork, with authored rain animation (not camera footage).', audio: ORIGINAL.audio, attribution: credit?.author ?? ORIGINAL.attribution };
+  }
   if (entry?.video?.length) def.video = entry.video;
   return def;
 }
@@ -238,6 +242,19 @@ export const SCENES: SceneDefinition[] = [
     tags: ['bengal', 'monsoon', 'rain', 'village', 'tin roof'],
   }),
   scene({
+    id: 'bengal-monsoon-veranda',
+    title: 'Monsoon Veranda · Bengal',
+    category: 'bengal',
+    collection: 'bengal',
+    recipe: 'bengal-monsoon',
+    description: 'A shelter beneath a weathered tin roof, with falling rain, lush village greenery and ripples in the courtyard. Original animated artwork.',
+    animatedArtwork: { poster: '/cinematic/bengal-monsoon-veranda.webp', description: 'Original AI-generated photoreal scene of a fictional Bangladeshi veranda, with authored falling rain, eave drips and puddle ripples. This is animated artwork, not real camera footage.' },
+    audio: { tracks: ['tin-rain', 'rain', 'wind', 'birds'], defaults: mix({ 'tin-rain': 0.55, rain: 0.26, wind: 0.10, birds: 0.04 }) },
+    time: { default: 'day', supported: ['day'] },
+    weather: { supported: [], defaults: {} },
+    tags: ['bengal', 'bangladesh', 'monsoon', 'rain', 'village', 'tin roof', 'animated artwork'],
+  }),
+  scene({
     id: 'village-train-journey',
     title: 'Village Train Journey',
     category: 'bengal',
@@ -301,6 +318,19 @@ export const SCENES: SceneDefinition[] = [
     time: { default: 'dawn', supported: ['dawn', 'day', 'dusk'] },
     weather: { supported: ['fog', 'rain'], defaults: { fog: 0.45 } },
     tags: ['bengal', 'tea', 'hills', 'mist', 'nature'],
+  }),
+  scene({
+    id: 'lovachora-tea-garden',
+    title: 'Lovachora Tea Garden · Sylhet',
+    category: 'bengal',
+    collection: 'bengal',
+    recipe: 'sreemangal',
+    description: 'A bamboo fence, tall shade trees and rolling tea plantations in Lovachora, Sylhet, seen through a slow animated photographic panorama.',
+    animatedArtwork: { poster: '/cinematic/lovachora-tea-garden.webp', description: 'Genuine still photograph of Lovachora, Sylhet, Bangladesh. Cropped, resized and animated with a slow artificial camera drift; not recorded moving footage. Edited photograph and derived video are licensed CC BY-SA 4.0.', photoCredit: { author: 'Shahriar Islam', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Lovachora_Tea_Garden.jpg', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/', licenseLabel: 'CC BY-SA 4.0' } },
+    audio: { tracks: ['birds', 'forest', 'wind'], defaults: mix({ birds: 0.14, forest: 0.23, wind: 0.15 }) },
+    time: { default: 'day', supported: ['day'] },
+    weather: { supported: [], defaults: {} },
+    tags: ['bengal', 'bangladesh', 'sylhet', 'lovachora', 'tea', 'nature', 'animated photo'],
   }),
   scene({
     id: 'coxs-bazar',

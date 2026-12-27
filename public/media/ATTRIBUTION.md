@@ -25,3 +25,10 @@ Camera footage: *Vagues à la plage de Flic-en-Flac*, Benoît Prieur, 19 Februar
 ## Recorded footage — Padma Riverbank · Rajshahi
 
 *Padma River-Bangladesh*, Roshu Bangal, 16 October 2015, Rajshahi, Bangladesh. [Original source](https://commons.wikimedia.org/wiki/File:Padma_River-Bangladesh.webm) · [CC BY-SA 4.0 International](https://creativecommons.org/licenses/by-sa/4.0/). Original description revision 456174273; original SHA-256 c6896a9115cb7d62e0109ee0e11bcac64728aeaf5a7b36e20beec66a917c096c. Original audio removed entirely. The new 20-second panorama loop is trimmed from the recording with a one-second crossfade and encoded at native 1280×720 and derived 854×480 at 24 fps; poster from actual footage. Distributed video and poster adaptations are licensed CC BY-SA 4.0, separate from independent app code and original synthesized river/wind/bird audio. No native 1080p/4K claim.
+
+### Monsoon Veranda · Bengal
+Original generated photoreal artwork of a fictional rural Bangladesh veranda with independently authored rain, eave drips and puddle-ripple animation, not real footage. 720p/480p, 20-second cyclic animation. Silent video; on-device tin-roof rain ambience and separate environmental stems. See `scenes/bengal-monsoon-veranda/CREDITS.txt`.
+
+### Lovachora Tea Garden · Sylhet
+Genuine still photograph by Shahriar Islam, [Lovachora Tea Garden.jpg](https://commons.wikimedia.org/wiki/File:Lovachora_Tea_Garden.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+Cropped, resized and animated with artificial camera drift; derivative clips/poster remain CC BY-SA 4.0. Not real video footage. Separate on-device environmental ambience.
