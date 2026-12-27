@@ -67,6 +67,31 @@
   "dhaka-rain": {
     "thumbnail": "/thumbs/dhaka-rain.webp"
   },
+  "dhanmondi-rain-window": {
+    "thumbnail": "/cinematic/dhanmondi-rain-window.webp",
+    "video": [
+      {
+        "time": "day",
+        "durationSec": 20,
+        "sources": [
+          {
+            "quality": "480p",
+            "src": "/media/scenes/dhanmondi-rain-window/480p.mp4",
+            "type": "video/mp4; codecs=\"avc1.64001e\"",
+            "bytes": 3142282,
+            "sha256": "50743ec9c7f26270cdd499b70a0da464f55b199c81878f6b1aa673b08649c416"
+          },
+          {
+            "quality": "720p",
+            "src": "/media/scenes/dhanmondi-rain-window/720p.mp4",
+            "type": "video/mp4; codecs=\"avc1.64001f\"",
+            "bytes": 6810897,
+            "sha256": "f77f2daab06cd7720d536f1607d4b2c3b1aea42c50b758b4454267f8cc46c29c"
+          }
+        ]
+      }
+    ]
+  },
   "flic-en-flac-shore": {
     "thumbnail": "/cinematic/flic-en-flac-poster.webp",
     "video": [
@@ -147,6 +172,31 @@
             "type": "video/mp4; codecs=\"avc1.42c028\"",
             "bytes": 1000447,
             "sha256": "0f8d1749853acda93e35d41b3d4a934fb8be54ee22b5ef33d2b671d96ddafb4e"
+          }
+        ]
+      }
+    ]
+  },
+  "kochikhali-sundarbans": {
+    "thumbnail": "/cinematic/kochikhali-sundarbans.webp",
+    "video": [
+      {
+        "time": "day",
+        "durationSec": 20,
+        "sources": [
+          {
+            "quality": "480p",
+            "src": "/media/scenes/kochikhali-sundarbans/480p.mp4",
+            "type": "video/mp4; codecs=\"avc1.64001e\"",
+            "bytes": 3342680,
+            "sha256": "fcaf83da3c4bfd7f97ad50415d5aa272ef7b770630f9f0f3c77789b44cd9473d"
+          },
+          {
+            "quality": "720p",
+            "src": "/media/scenes/kochikhali-sundarbans/720p.mp4",
+            "type": "video/mp4; codecs=\"avc1.64001f\"",
+            "bytes": 7698358,
+            "sha256": "f5253cf1e6cd0e503b79a869fab81cd4026eb8acf1b738c71fdafbefb4e39200"
           }
         ]
       }

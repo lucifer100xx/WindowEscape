@@ -38,3 +38,9 @@ Genuine video footage of white ducks in Bangladesh, Tanvir Rahat, 15 May 2024. [
 
 ### Padma Twilight · Rajbari
 Real source photograph by Nazmulasha, 29 August 2016. [Source](https://commons.wikimedia.org/wiki/File:The_Twilight_moment-_Great_Padma_River.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Source SHA-256 51282a08db7dc6adc9a0cda1a0fb98ac8f821b3204497024d1b0bf1a1413f36a. Generated 20-second animation from the photograph using cyclic displacement in the lower water, not recorded moving footage. Original sky and boat retained. Photo-derived clips and poster remain CC BY-SA 4.0. Separate synthesized non-musical ambience.
+
+### Kochikhali · Sundarbans
+Real moving camera footage, © Yahya / Wikimedia Commons, [Kochikhali point, Sundarbans.webm](https://commons.wikimedia.org/wiki/File:Kochikhali_point,_Sundarbans.webm), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Original SHA-1 a3e72efb44e852f094f230e965ff5433db7d9663 verified; original audio removed. A continuous landscape passage is cropped, lightly graded, slowed, dissolved into a loop, resized and made available at 720p and 480p. Poster/edited video derivatives CC BY-SA 4.0; separate synthesized environmental audio.
+
+### Dhanmondi Rain Window · Dhaka
+Actual 2014 still photo by Ibrahim Husain Meraj, [Buildings and roof after rain in Dhanmondi, Dhaka.JPG](https://commons.wikimedia.org/wiki/File:Buildings_and_roof_after_rain_in_Dhanmondi,_Dhaka.JPG), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Source SHA256 79575fe9f304a555cc68ec1a464545712d59a69e91d0e869de9b87f85d609d7c. Cropped and color-graded, with independent original AI-generated fictional window foreground and authored moving rain/glass particles. Animated photograph, not real moving footage; composite poster and clips CC BY-SA 3.0. Independent synthesized rain, distant city and wind stems. Delivery 720p/480p.

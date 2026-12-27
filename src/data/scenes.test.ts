@@ -9,9 +9,9 @@ import { RECIPES } from '@/engine/visual/recipes';
 const pub = join(process.cwd(), 'public');
 
 describe('scene manifest', () => {
-  it('has 13 classic and 13 Explore Bengal scenes with unique ids', () => {
+  it('has 13 classic and 15 Explore Bengal scenes with unique ids', () => {
     expect(SCENES.filter((s) => s.collection === 'classic')).toHaveLength(13);
-    expect(SCENES.filter((s) => s.collection === 'bengal')).toHaveLength(13);
+    expect(SCENES.filter((s) => s.collection === 'bengal')).toHaveLength(15);
     expect(new Set(SCENES.map((s) => s.id)).size).toBe(SCENES.length);
   });
 

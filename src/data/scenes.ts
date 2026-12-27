@@ -371,6 +371,19 @@ export const SCENES: SceneDefinition[] = [
     tags: ['bengal', 'beach', 'sunset', 'ocean'],
   }),
   scene({
+    id: 'kochikhali-sundarbans',
+    title: 'Kochikhali · Sundarbans',
+    category: 'bengal',
+    collection: 'bengal',
+    recipe: 'padma-river',
+    description: 'A real boat-side panorama of Bangladesh’s mangrove roots, green canopy, exposed tidal mudflats and quiet river channel at Kochikhali.',
+    recordedFootage: { author: 'Yahya / Wikimedia Commons', location: 'Kochikhali, Sundarbans, Bangladesh', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Kochikhali_point,_Sundarbans.webm', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/', licenseLabel: 'CC BY-SA 4.0', editDescription: 'Selected landscape-only passage of the real recording; cropped lens edges, lightly graded, slowed camera motion and blended loop transition. 720p and 480p derived from cropped footage, licensed CC BY-SA 4.0.', ambientDescription: 'Independent synthesized river, forest, birds and wind; original source audio removed.', poster: '/cinematic/kochikhali-sundarbans.webp' },
+    audio: { tracks: ['river', 'forest', 'birds', 'wind'], defaults: mix({ river: 0.42, forest: 0.24, birds: 0.12, wind: 0.11 }) },
+    time: { default: 'day', supported: ['day'] },
+    weather: { supported: [], defaults: {} },
+    tags: ['bengal', 'bangladesh', 'sundarbans', 'mangrove', 'river', 'nature', 'real footage'],
+  }),
+  scene({
     id: 'winter-morning',
     title: 'Winter Morning',
     category: 'bengal',
@@ -406,6 +419,20 @@ export const SCENES: SceneDefinition[] = [
     weather: { supported: ['rain', 'lightning', 'condensation', 'fog'], defaults: { rain: 0.7, condensation: 0.4 } },
     tags: ['bengal', 'city', 'rain', 'evening'],
   }),
+  scene({
+    id: 'dhanmondi-rain-window',
+    title: 'Dhanmondi Rain Window · Dhaka',
+    category: 'bengal',
+    collection: 'bengal',
+    recipe: 'dhaka-rain',
+    description: 'A real Dhaka rooftop after monsoon rain, viewed through an imaginary apartment window with a clay plant pot and animated rain on the glass.',
+    animatedArtwork: { poster: '/cinematic/dhanmondi-rain-window.webp', description: 'Genuine 2014 Dhanmondi rooftop photograph by Ibrahim Husain Meraj, cropped and color-graded; original AI-generated apartment window and authored moving rain and glass droplets. Fictional composite view, not recorded moving footage. Derived video and poster licensed CC BY-SA 3.0.', photoCredit: { author: 'Ibrahim Husain Meraj', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Buildings_and_roof_after_rain_in_Dhanmondi,_Dhaka.JPG', licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/', licenseLabel: 'CC BY-SA 3.0' } },
+    audio: { tracks: ['rain', 'city', 'wind'], defaults: mix({ rain: 0.58, city: 0.12, wind: 0.08 }) },
+    time: { default: 'day', supported: ['day'] },
+    weather: { supported: [], defaults: {} },
+    tags: ['bengal', 'bangladesh', 'dhaka', 'dhanmondi', 'monsoon', 'rain', 'city', 'animated photo', 'ai foreground'],
+  }),
+
 ];
 
 export const CATEGORIES: { id: CategoryId; label: string }[] = [
