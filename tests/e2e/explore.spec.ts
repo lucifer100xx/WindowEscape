@@ -33,3 +33,14 @@ for (const path of ['/', '/collection', '/settings', '/create']) {
     expect(await seriousViolations(page)).toEqual([]);
   });
 }
+
+test('featured hero preserves cinematic artwork instead of covering it with the old live renderer',async({page})=>{
+  await page.goto('/settings');
+  await page.getByRole('radio',{name:'Cinematic',exact:true}).click();
+  await page.getByRole('link',{name:'Explore',exact:true}).click();
+  const hero=page.locator('section[aria-labelledby="featured-title"]');
+  const art=hero.getByTestId('cinematic-art');
+  await expect(art).toBeVisible({timeout:15000});
+  await expect.poll(()=>art.evaluate((i:HTMLImageElement)=>i.naturalWidth)).toBeGreaterThan(1400);
+  await expect(art).toHaveCSS('opacity','1');
+});

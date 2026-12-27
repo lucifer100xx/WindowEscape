@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { Heart, Play, Search, X, RotateCcw } from 'lucide-react';
+import { cinematicFor } from '@/data/cinematic';
 import { CATEGORIES, CURATED, SCENES, sceneCategories } from '@/data/scenes';
 import { useAllScenes, useScene } from '@/data/registry';
 import type { CategoryId, SceneDefinition } from '@/data/types';
@@ -58,7 +59,7 @@ function Hero({ scene }: { scene: SceneDefinition }) {
             playing={inView}
             brightness={1}
             warmth={0}
-            quality="live"
+            quality={cinematicFor(scene,scene.time.default) ? "cinematic" : "live"}
             profile={previewProfile}
             reducedMotion={reducedMotion}
             allowLightning={false}
