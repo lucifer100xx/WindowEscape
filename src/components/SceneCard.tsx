@@ -10,6 +10,7 @@ import { SceneThumb } from './SceneThumb';
 
 export function sourceLabel(scene: SceneDefinition): string {
   if (scene.visual.kind === 'media') return scene.visual.media === 'video' ? 'Your video' : 'Your image';
+  if (scene.recordedFootage) return 'Real footage';
   return CINEMATIC_ART[scene.id] ? 'Cinematic view' : scene.video?.length ? 'Video loop' : 'Live render';
 }
 

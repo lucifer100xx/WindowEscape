@@ -420,7 +420,8 @@ export function QualityPanel({ scene, source, onClose }: { scene: SceneDefinitio
   const sourceText = !source
     ? '—'
     : source.kind === 'video'
-      ? `Video loop, ${source.quality}${source.offline ? ' (offline copy)' : ''}`
+      ? `${scene.recordedFootage ? 'Real footage' : 'Video loop'}, ${source.quality}${source.offline ? ' (offline copy)' : ''}`
+      : source.kind === 'recorded-still' ? 'Recorded still (actual frame from the recording)'
       : source.kind === 'cinematic'
         ? 'Cinematic view (original still with live atmosphere)'
       : source.kind === 'live'
@@ -432,6 +433,7 @@ export function QualityPanel({ scene, source, onClose }: { scene: SceneDefinitio
     <PanelShell id="panel-quality" title="Quality & offline" onClose={onClose}>
       <Group title="Now showing">
         <p className="text-sm">{sourceText}</p>
+        {scene.recordedFootage && <p className="mt-2 text-xs leading-snug text-mute">Actual footage: {scene.recordedFootage.location}. <a className="underline" href={scene.recordedFootage.sourceUrl} target="_blank" rel="noreferrer">{scene.recordedFootage.author}</a> · <a className="underline" href={scene.recordedFootage.licenseUrl} target="_blank" rel="noreferrer">CC0 1.0</a>. Edited loop; independent synthesized surf and wind, original audio removed.</p>}
         {source?.fallbackReason && <p className="mt-1 text-[12.5px] text-amber">{source.fallbackReason}</p>}
       </Group>
       {scene.visual.kind === 'procedural' && (sources.length > 0 || art) && (
@@ -440,7 +442,7 @@ export function QualityPanel({ scene, source, onClose }: { scene: SceneDefinitio
             label="Playback quality"
             value={quality}
             onChange={setQuality}
-            options={[{ value: 'auto', label: 'Auto' }, ...qualities.map((q) => ({ value: q, label: q })), ...(art ? [{ value: 'cinematic' as const, label: 'Cinematic view' }] : []), { value: 'live', label: 'Live render' }]}
+            options={[{ value: 'auto', label: 'Auto' }, ...qualities.map((q) => ({ value: q, label: q })), ...(art ? [{ value: 'cinematic' as const, label: 'Cinematic view' }] : []), { value: 'live', label: scene.recordedFootage ? 'Recorded still' : 'Live render' }]}
           />
         </Group>
       )}

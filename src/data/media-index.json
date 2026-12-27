@@ -230,5 +230,37 @@
   },
   "winter-morning": {
     "thumbnail": "/thumbs/winter-morning.webp"
+  },
+  "flic-en-flac-shore": {
+    "thumbnail": "/cinematic/flic-en-flac-poster.webp",
+    "video": [
+      {
+        "time": "day",
+        "durationSec": 20,
+        "sources": [
+          {
+            "quality": "480p",
+            "src": "/media/scenes/flic-en-flac-shore/480p.mp4",
+            "type": "video/mp4; codecs=\"avc1.4d401e\"",
+            "bytes": 3837171,
+            "sha256": "bf220b3f4991dc4e64f88a7015e332311a46f3925b695af8204907b5faa89750"
+          },
+          {
+            "quality": "720p",
+            "src": "/media/scenes/flic-en-flac-shore/720p.mp4",
+            "type": "video/mp4; codecs=\"avc1.4d401f\"",
+            "bytes": 7608997,
+            "sha256": "e7de124bb307ab1e3b0fec8a2de0956c8d7c278a65a5d3503fad1131e4e3170e"
+          },
+          {
+            "quality": "1080p",
+            "src": "/media/scenes/flic-en-flac-shore/1080p.mp4",
+            "type": "video/mp4; codecs=\"avc1.640028\"",
+            "bytes": 10423171,
+            "sha256": "f6230845526b8e80f382247edea2dda0826ad2b2a5c4badc1e75cdf7df1e1349"
+          }
+        ]
+      }
+    ]
   }
 }

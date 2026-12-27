@@ -78,7 +78,7 @@ for (const sceneId of hdSceneIds) test(`${sceneId} offers verified native 1080p 
   await context.setOffline(true);
   try{
     await page.goto(`/play/${sceneId}`);
-    await expect(page.getByText(/Video loop · 1080p · offline/)).toBeVisible({timeout:20000});
+    await expect(page.getByText(/(?:Video loop|Real footage) · 1080p · offline/)).toBeVisible({timeout:20000});
     await expect(page.getByTestId('scene-video')).toHaveJSProperty('videoWidth',1920,{timeout:20000});
   }finally{await context.setOffline(false);}
 });

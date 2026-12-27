@@ -30,9 +30,10 @@ function scene(seed: SceneSeed): SceneDefinition {
   const def: SceneDefinition = {
     ...rest,
     visual: { kind: 'procedural', recipe },
-    thumbnail: CINEMATIC_ART[seed.id]?.thumbnail ?? entry?.thumbnail ?? `/thumbs/${seed.id}.webp`,
+    thumbnail: seed.recordedFootage?.poster ?? CINEMATIC_ART[seed.id]?.thumbnail ?? entry?.thumbnail ?? `/thumbs/${seed.id}.webp`,
     license: { ...ORIGINAL, ...(CINEMATIC_ART[seed.id] ? { visuals: 'Original WindowEscape cinematic concept artwork and procedural fallback.' } : {}) },
   };
+  if (seed.recordedFootage) def.license = { visuals: 'Real camera footage, CC0 1.0; edited for looping.', audio: 'Original synthesized surf and wind; source recording audio removed.', attribution: seed.recordedFootage.author };
   if (entry?.video?.length) def.video = entry.video;
   return def;
 }
@@ -96,6 +97,19 @@ export const SCENES: SceneDefinition[] = [
     time: { default: 'dusk', supported: ['dawn', 'day', 'dusk', 'night'] },
     weather: { supported: ['fog', 'rain'], defaults: { fog: 0.15 } },
     tags: ['ocean', 'beach', 'waves', 'sunset'],
+  }),
+  scene({
+    id: 'flic-en-flac-shore',
+    title: 'Flic-en-Flac Shore',
+    category: 'ocean',
+    collection: 'classic',
+    recipe: 'ocean-retreat',
+    description: 'Real waves drifting onto the shores of Flic-en-Flac, Mauritius, in daylight.',
+    recordedFootage: { author: 'Benoît Prieur', location: 'Flic-en-Flac, Mauritius', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Vagues_%C3%A0_la_plage_de_Flic-en-Flac.webm', licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/', poster: '/cinematic/flic-en-flac-poster.webp' },
+    audio: { tracks: ['ocean', 'wind'], defaults: mix({ ocean: 0.48, wind: 0.12 }) },
+    time: { default: 'day', supported: ['day'] },
+    weather: { supported: [], defaults: {} },
+    tags: ['ocean', 'beach', 'waves', 'real footage', 'mauritius'],
   }),
   scene({
     id: 'snowy-mountain-cottage',

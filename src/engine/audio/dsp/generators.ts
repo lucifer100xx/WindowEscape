@@ -126,31 +126,41 @@ const fireplace: Gen = (sr, rand) =>
     0.8,
   );
 
+// Naturalistic synthesized surf: irregular swell timing, broad low rumble,
+// short foam hiss at the crest and a softer wash retreat. No recorded or musical
+// material is used; this remains an independent, offline mixer layer.
 const ocean: Gen = (sr, rand) =>
   normalize(
-    bakeLoop(sr, 27, 1.5, (l, r) => {
-      const period = 9;
+    bakeLoop(sr, 36, 2, (l, r, n) => {
       const src = [pinkSource(rand), pinkSource(rand)];
       const filt = [new Biquad(sr, 'lowpass', 800), new Biquad(sr, 'lowpass', 800)];
+      const foam = [new Biquad(sr, 'bandpass', 3600, 0.65), new Biquad(sr, 'bandpass', 4200, 0.65)];
       const rumble = brownSource(rand);
-      const rlp = new Biquad(sr, 'lowpass', 180);
-      const amps = [1, 0.8, 0.92];
+      const rlp = new Biquad(sr, 'lowpass', 150);
+      const periods = [6.7, 8.9, 7.4, 6.1, 6.9]; // exactly 36 s total
+      const amps = [0.8, 0.95, 0.68, 0.83, 0.74];
+      const texture = smoothMod(rand, n, 13);
       for (let i = 0; i < l.length; i++) {
         const t = i / sr;
-        const rb = rlp.process(rumble()) * 0.25;
+        const rb = rlp.process(rumble()) * 0.19;
         for (let ch = 0; ch < 2; ch++) {
-          const tt = t + ch * 0.07;
-          const wave = Math.floor(tt / period);
-          const u = (tt % period) / period;
-          const env = u < 0.55 ? Math.pow(u / 0.55, 2.2) * 0.75 : 0.75 * Math.exp(-(u - 0.55) * 4.5) + 0.12 * Math.sin(Math.min(1, (u - 0.55) * 2.2) * Math.PI);
-          const a = amps[wave % 3]!;
-          if (i % 32 === 0) filt[ch]!.set('lowpass', 350 + 4200 * env * a, 0.6);
-          const v = filt[ch]!.process(src[ch]!()) * (0.1 + env * a * 1.1) + rb;
-          (ch === 0 ? l : r)[i] = v;
+          let phase = (t + ch * 0.1) % 36;
+          let wave = 0;
+          while (wave < periods.length - 1 && phase >= periods[wave]!) { phase -= periods[wave]!; wave++; }
+          const u = phase / periods[wave]!;
+          const a = amps[wave]!;
+          const swell = u < 0.48 ? Math.pow(u / 0.48, 2.2) : Math.exp(-(u - 0.48) * 6.2);
+          const crest = Math.exp(-Math.pow((u - 0.52) / 0.16, 2));
+          const retreat = Math.exp(-Math.pow((u - 0.72) / 0.19, 2));
+          if (i % 64 === 0) filt[ch]!.set('lowpass', 330 + 3400 * swell * a, 0.7);
+          const slight = 0.86 + 0.14 * texture(i % n);
+          const wash = filt[ch]!.process(src[ch]!()) * (0.08 + swell * a * 0.85);
+          const hiss = foam[ch]!.process(rand() * 2 - 1) * (0.025 + a * (crest * 0.40 + retreat * 0.09));
+          (ch === 0 ? l : r)[i] = (wash + hiss) * slight + rb * (0.65 + swell * 0.45);
         }
       }
     }),
-    0.85,
+    0.76,
   );
 
 const train: Gen = (sr, rand) =>

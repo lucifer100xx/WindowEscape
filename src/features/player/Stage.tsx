@@ -9,7 +9,7 @@ import { chooseCinematic, type PlaybackQuality } from '@/data/cinematic';
 import { cn } from '@/lib/cn';
 
 export interface StageSource {
-  kind: 'video' | 'live' | 'image' | 'user-video' | 'cinematic';
+  kind: 'video' | 'live' | 'image' | 'user-video' | 'cinematic' | 'recorded-still';
   quality?: string;
   offline?: boolean;
   /** Set when the video loop failed and we fell back to the live renderer. */
@@ -70,6 +70,7 @@ export function Stage(p: StageProps) {
   const visual = p.scene.visual;
   const mediaBlob = useBlobUrl(visual.kind === 'media' ? visual.blobId : null);
   const art = chooseCinematic(p.scene, p.time, p.quality, p.profile.id, p.journeyActive,p.verifiedVideo);
+  const recordedPoster = p.scene.recordedFootage?.poster;
   const artPath = art && art.src !== failedArt ? art.src : undefined;
   const artReady = !!artPath && readyArt === artPath;
   const sources = useMemo(() => videoFor(p.scene, p.time), [p.scene, p.time]);
@@ -119,7 +120,7 @@ export function Stage(p: StageProps) {
     lastKey.current = sceneKey;
     setVideoFailed(null);
     r.setScene({
-      recipe: visual.kind === 'procedural' && !artReady ? visual.recipe : null,
+      recipe: visual.kind === 'procedural' && !artReady && !recordedPoster ? visual.recipe : null,
       time: p.time,
       scenery: p.scenery,
       seed: hashString(p.scene.id),
@@ -156,8 +157,9 @@ export function Stage(p: StageProps) {
   useEffect(() => {
     if (visual.kind === 'media') cb.current.onSource?.({ kind: visual.media === 'video' ? 'user-video' : 'image' });
     else if (artReady) cb.current.onSource?.({ kind: 'cinematic' });
+    else if (!source && recordedPoster) cb.current.onSource?.({ kind: 'recorded-still', fallbackReason: videoFailed ?? 'Actual recorded frame; moving footage is unavailable or unselected.' });
     else if (!source) cb.current.onSource?.({ kind: 'live', fallbackReason: videoFailed ?? (art && failedArt === art.src ? 'Cinematic artwork unavailable, showing the original live scene.' : undefined) });
-  }, [visual, source, videoFailed, artReady, art, failedArt]);
+  }, [visual, source, videoFailed, artReady, art, failedArt, recordedPoster]);
 
   const userVideo = visual.kind === 'media' && visual.media === 'video';
   const showVideo = (!!source && !!videoUrl) || userVideo;
@@ -187,7 +189,7 @@ export function Stage(p: StageProps) {
       cb.current.onError?.("Your video couldn't be played. The file may be in a format this browser doesn't support.");
       return;
     }
-    const reason = navigator.onLine ? "The video loop couldn't be played, so you're seeing the live render." : "You're offline and this video isn't downloaded, so you're seeing the live render.";
+    const reason = recordedPoster ? 'Moving footage unavailable; showing an actual still from this recording.' : navigator.onLine ? "The video loop couldn't be played, so you're seeing the live render." : "You're offline and this video isn't downloaded, so you're seeing the live render.";
     setVideoFailed(reason);
     setVideoReady(false);
   };
@@ -202,6 +204,7 @@ export function Stage(p: StageProps) {
       aria-hidden
     >
       <canvas ref={bgRef} className={cn('absolute inset-0 h-full w-full', videoBg && 'invisible')} />
+      {recordedPoster && <img src={recordedPoster} alt="" data-testid="recorded-poster" className="absolute inset-0 h-full w-full object-cover" />}
       {artPath && <img key={artPath} ref={artRef} src={artPath} alt="" data-testid="cinematic-art" onLoad={(e) => { lastDecodedArt.current=e.currentTarget; setReadyArt(artPath); }} onError={() => setFailedArt(artPath)} data-paused={!p.playing} className={cn('absolute inset-0 h-full w-full object-cover', artReady ? 'opacity-100' : 'opacity-0', !p.reducedMotion && p.profile.id !== 'eco' && 'cinematic-drift')} />}
       {visual.kind === 'media' && visual.media === 'image' && mediaBlob && <img src={mediaBlob} alt="" className="absolute inset-0 h-full w-full object-cover" />}
       {showVideo && videoSrc && (

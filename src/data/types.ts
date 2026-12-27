@@ -91,6 +91,14 @@ export type SceneVisual =
   /** A user-imported image or video stored locally in IndexedDB. */
   | { kind: 'media'; media: 'image' | 'video'; blobId: string; fileName: string };
 
+export interface RecordedFootage {
+  author: string;
+  location: string;
+  sourceUrl: string;
+  licenseUrl: string;
+  poster: string;
+}
+
 export interface SceneDefinition {
   id: string;
   title: string;
@@ -102,6 +110,8 @@ export interface SceneDefinition {
   visual: SceneVisual;
   /** Optional pre-rendered video loops. Absent = live render only. */
   video?: VideoVariant[];
+  /** Genuine recorded footage; the poster is a still from the same recording. */
+  recordedFootage?: RecordedFootage;
   audio: {
     /** Tracks that belong to this scene, in mixer order. */
     tracks: TrackId[];
