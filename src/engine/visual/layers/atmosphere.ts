@@ -48,7 +48,7 @@ export class AtmosphereLayer implements Layer {
 
   draw(ctx: Canvas2D, f: FrameState) {
     if (!this.w || !this.h) return;
-    const { w, h, palette: p } = f;
+    const { w, h } = f;
     this.drawRays(ctx, f);
     this.drawMist(ctx, f);
     this.drawShootingStar(ctx, f);
