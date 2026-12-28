@@ -66,7 +66,7 @@ export type RecipeId =
 
 /** Provenance for an upgraded cinematic clip; legacy videos remain intact. */
 export interface VideoOrigin {
-  kind: 'artwork' | 'footage' | 'footage-composite';
+  kind: 'artwork' | 'footage' | 'footage-composite' | 'photo-composite';
   description: string;
   credit?: { author: string; sourceUrl: string; licenseLabel: string; licenseUrl: string };
   /** Normalized aperture of the precomposited window, for live weather. */

@@ -1,0 +1,6 @@
+Actual 2019 railway still by রাইফেল, catalogued on Commons as Bangladesh; cropped to landscape-only foliage and gently animated behind the original fictional AI carriage. Not recorded moving footage. Composite CC BY-SA 3.0. Separate live weather and sound.
+Author: রাইফেল / Wikimedia Commons
+Source: https://commons.wikimedia.org/wiki/File:Rail_to_Nature.jpg
+License: https://creativecommons.org/licenses/by-sa/3.0/
+No source audio used. See scripts/render-legacy-village-train.py for editing pipeline.
+Source original https://upload.wikimedia.org/wikipedia/commons/7/74/Rail_to_Nature.jpg SHA256 afdd2e6816cbed001a0a59dc60c79d1a59819c83c32e547125ab02f6b6e0a9fe; photo crop excludes identifiable occupants.

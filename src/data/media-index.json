@@ -56,7 +56,85 @@
     ]
   },
   "countryside-road-trip": {
-    "thumbnail": "/thumbs/countryside-road-trip.webp"
+    "thumbnail": "/thumbs/countryside-road-trip.webp",
+    "video": [
+      {
+        "time": "day",
+        "durationSec": 20,
+        "sources": [
+          {
+            "quality": "480p",
+            "src": "/media/scenes/countryside-road-trip/cinematic/480p.mp4",
+            "type": "video/mp4; codecs=\"avc1.64001e\"",
+            "bytes": 3249424,
+            "sha256": "b97a50b8da1a28b845a1a24b9a1e59e1cf69d03d1e4979be202e73432122c152",
+            "origin": {
+              "kind": "footage",
+              "description": "Actual daytime car journey in southern Tamil Nadu near Madurai by Shyamal, 2022. Original windshield/dashboard retained, lightly color-graded with a one-second loop dissolve; not a Bangladesh location or sunset recording. Original audio removed; independent environmental sound and adjustable live weather.",
+              "credit": {
+                "author": "Shyamal / Wikimedia Commons",
+                "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tamil_Nadu_20221222_095315.webm",
+                "licenseLabel": "CC0 1.0",
+                "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+              },
+              "window": [
+                0,
+                0,
+                1,
+                0.56
+              ]
+            }
+          },
+          {
+            "quality": "720p",
+            "src": "/media/scenes/countryside-road-trip/cinematic/720p.mp4",
+            "type": "video/mp4; codecs=\"avc1.64001f\"",
+            "bytes": 6979771,
+            "sha256": "1fd94e61345a4a948bd6bd77d4b8deac6487e8af81a7eb90b492f9bbbfa9a801",
+            "origin": {
+              "kind": "footage",
+              "description": "Actual daytime car journey in southern Tamil Nadu near Madurai by Shyamal, 2022. Original windshield/dashboard retained, lightly color-graded with a one-second loop dissolve; not a Bangladesh location or sunset recording. Original audio removed; independent environmental sound and adjustable live weather.",
+              "credit": {
+                "author": "Shyamal / Wikimedia Commons",
+                "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tamil_Nadu_20221222_095315.webm",
+                "licenseLabel": "CC0 1.0",
+                "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+              },
+              "window": [
+                0,
+                0,
+                1,
+                0.56
+              ]
+            }
+          },
+          {
+            "quality": "1080p",
+            "src": "/media/scenes/countryside-road-trip/cinematic/1080p.mp4",
+            "type": "video/mp4; codecs=\"avc1.640028\"",
+            "bytes": 9702300,
+            "sha256": "b43d3752884bd95022789dacd68496983b44c353b865a82977423bda73ea207f",
+            "origin": {
+              "kind": "footage",
+              "description": "Actual daytime car journey in southern Tamil Nadu near Madurai by Shyamal, 2022. Original windshield/dashboard retained, lightly color-graded with a one-second loop dissolve; not a Bangladesh location or sunset recording. Original audio removed; independent environmental sound and adjustable live weather.",
+              "credit": {
+                "author": "Shyamal / Wikimedia Commons",
+                "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tamil_Nadu_20221222_095315.webm",
+                "licenseLabel": "CC0 1.0",
+                "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+              },
+              "window": [
+                0,
+                0,
+                1,
+                0.56
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "motionThumbnail": "/cinematic/countryside-road-trip-motion.webp"
   },
   "coxs-bazar": {
     "thumbnail": "/thumbs/coxs-bazar.webp"
@@ -669,7 +747,62 @@
     "thumbnail": "/thumbs/underwater-world.webp"
   },
   "village-train-journey": {
-    "thumbnail": "/thumbs/village-train-journey.webp"
+    "thumbnail": "/thumbs/village-train-journey.webp",
+    "video": [
+      {
+        "time": "day",
+        "durationSec": 20,
+        "sources": [
+          {
+            "quality": "480p",
+            "src": "/media/scenes/village-train-journey/cinematic/480p.mp4",
+            "type": "video/mp4; codecs=\"avc1.64001e\"",
+            "bytes": 3553970,
+            "sha256": "898e2277446746194cc5167182920972f997817c29b9dc3815de42e88f2bb07a",
+            "origin": {
+              "kind": "photo-composite",
+              "description": "Actual 2019 railway still by রাইফেল, catalogued on Commons as Bangladesh; cropped to landscape-only foliage and gently animated behind the original fictional AI carriage. Not recorded moving footage. Composite CC BY-SA 3.0. Separate live weather and sound.",
+              "credit": {
+                "author": "রাইফেল / Wikimedia Commons",
+                "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rail_to_Nature.jpg",
+                "licenseLabel": "CC BY-SA 3.0",
+                "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+              },
+              "window": [
+                0.11,
+                0.035,
+                0.8,
+                0.86
+              ]
+            }
+          },
+          {
+            "quality": "720p",
+            "src": "/media/scenes/village-train-journey/cinematic/720p.mp4",
+            "type": "video/mp4; codecs=\"avc1.64001f\"",
+            "bytes": 7948491,
+            "sha256": "92354439ecd7000070a46b4cad26d5d927a4931a1d3eee53231d0703a84eed94",
+            "origin": {
+              "kind": "photo-composite",
+              "description": "Actual 2019 railway still by রাইফেল, catalogued on Commons as Bangladesh; cropped to landscape-only foliage and gently animated behind the original fictional AI carriage. Not recorded moving footage. Composite CC BY-SA 3.0. Separate live weather and sound.",
+              "credit": {
+                "author": "রাইফেল / Wikimedia Commons",
+                "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rail_to_Nature.jpg",
+                "licenseLabel": "CC BY-SA 3.0",
+                "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+              },
+              "window": [
+                0.11,
+                0.035,
+                0.8,
+                0.86
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "motionThumbnail": "/cinematic/village-train-journey-motion.webp"
   },
   "winter-morning": {
     "thumbnail": "/thumbs/winter-morning.webp",
