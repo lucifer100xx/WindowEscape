@@ -1,0 +1,2 @@
+Original photoreal AI rainy cafe artwork with authored glass trails, cup steam, candle light and a subtle reflection shimmer. Not recorded moving footage. Background rain is part of the art; live weather remains separately adjustable.
+Source existing original /cinematic/rainy-coffee-shop.webp; original animation only, no recorded audio. Render scripts/render-legacy-cozy-motion.py.

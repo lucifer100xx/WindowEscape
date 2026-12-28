@@ -402,7 +402,62 @@
     ]
   },
   "midnight-library": {
-    "thumbnail": "/thumbs/midnight-library.webp"
+    "thumbnail": "/thumbs/midnight-library.webp",
+    "video": [
+      {
+        "time": "night",
+        "durationSec": 20,
+        "sources": [
+          {
+            "quality": "480p",
+            "src": "/media/scenes/midnight-library/cinematic/480p.mp4",
+            "type": "video/mp4; codecs=\"avc1.64001e\"",
+            "bytes": 2897347,
+            "sha256": "bf411f54405948026fc77a5d0336a8efc78dad420e2e530c08278fdccf6cd473",
+            "origin": {
+              "kind": "footage-composite",
+              "description": "Actual 2023 nighttime rainy waterfront in Egypt by Myousry6666 (Mohamed Ahmed Yousry), cropped and color-graded from the landscape-only passage and composited through the original fictional AI library window. Real harbor reflections and rain; study interior fictional. Separate live weather and ambience, original source audio removed. Composite CC BY-SA 4.0.",
+              "window": [
+                0.29,
+                0,
+                0.42,
+                0.64
+              ],
+              "credit": {
+                "author": "Myousry6666 / Wikimedia Commons",
+                "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rainy_Night.webm",
+                "licenseLabel": "CC BY-SA 4.0",
+                "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+              }
+            }
+          },
+          {
+            "quality": "720p",
+            "src": "/media/scenes/midnight-library/cinematic/720p.mp4",
+            "type": "video/mp4; codecs=\"avc1.64001f\"",
+            "bytes": 6286422,
+            "sha256": "84a23c10d01800b85fd8425465e10dae58befd127a99283edc52ec37a6e4c72d",
+            "origin": {
+              "kind": "footage-composite",
+              "description": "Actual 2023 nighttime rainy waterfront in Egypt by Myousry6666 (Mohamed Ahmed Yousry), cropped and color-graded from the landscape-only passage and composited through the original fictional AI library window. Real harbor reflections and rain; study interior fictional. Separate live weather and ambience, original source audio removed. Composite CC BY-SA 4.0.",
+              "window": [
+                0.29,
+                0,
+                0.42,
+                0.64
+              ],
+              "credit": {
+                "author": "Myousry6666 / Wikimedia Commons",
+                "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rainy_Night.webm",
+                "licenseLabel": "CC BY-SA 4.0",
+                "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "motionThumbnail": "/cinematic/midnight-library-motion.webp"
   },
   "midnight-tokyo": {
     "thumbnail": "/thumbs/midnight-tokyo.webp",
@@ -642,7 +697,50 @@
     ]
   },
   "rainy-coffee-shop": {
-    "thumbnail": "/thumbs/rainy-coffee-shop.webp"
+    "thumbnail": "/thumbs/rainy-coffee-shop.webp",
+    "video": [
+      {
+        "time": "dusk",
+        "durationSec": 20,
+        "sources": [
+          {
+            "quality": "480p",
+            "src": "/media/scenes/rainy-coffee-shop/cinematic/480p.mp4",
+            "type": "video/mp4; codecs=\"avc1.64001e\"",
+            "bytes": 3050148,
+            "sha256": "fd72187b1de3d88526ec6f8acba515f29939ea78c5d622bba728944c10a195b4",
+            "origin": {
+              "kind": "artwork",
+              "description": "Original photoreal AI rainy cafe artwork with authored glass trails, cup steam, candle light and a subtle reflection shimmer. Not recorded moving footage. Background rain is part of the art; live weather remains separately adjustable.",
+              "window": [
+                0.11,
+                0,
+                0.74,
+                0.66
+              ]
+            }
+          },
+          {
+            "quality": "720p",
+            "src": "/media/scenes/rainy-coffee-shop/cinematic/720p.mp4",
+            "type": "video/mp4; codecs=\"avc1.64001f\"",
+            "bytes": 5909519,
+            "sha256": "40468e9c9314f6b3484fb3a2805d633d8554f3aa3bd505b8771d2f37cfadcd98",
+            "origin": {
+              "kind": "artwork",
+              "description": "Original photoreal AI rainy cafe artwork with authored glass trails, cup steam, candle light and a subtle reflection shimmer. Not recorded moving footage. Background rain is part of the art; live weather remains separately adjustable.",
+              "window": [
+                0.11,
+                0,
+                0.74,
+                0.66
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "motionThumbnail": "/cinematic/rainy-coffee-shop-motion.webp"
   },
   "rainy-train-journey": {
     "thumbnail": "/thumbs/rainy-train-journey.webp",
@@ -790,7 +888,50 @@
     "motionThumbnail": "/cinematic/rural-night-motion.webp"
   },
   "snowy-mountain-cottage": {
-    "thumbnail": "/thumbs/snowy-mountain-cottage.webp"
+    "thumbnail": "/thumbs/snowy-mountain-cottage.webp",
+    "video": [
+      {
+        "time": "day",
+        "durationSec": 20,
+        "sources": [
+          {
+            "quality": "480p",
+            "src": "/media/scenes/snowy-mountain-cottage/cinematic/480p.mp4",
+            "type": "video/mp4; codecs=\"avc1.64001e\"",
+            "bytes": 2987493,
+            "sha256": "40f1b50ca60f4a9c880fef549cc9bca2a0d48a54eac0df979a695c44f61bf704",
+            "origin": {
+              "kind": "artwork",
+              "description": "Original photoreal AI mountain cottage artwork with authored valley mist, fine snowfall, subtle candle light and cup steam. Not recorded moving footage. A small amount of snowfall is inherent in the animated scene; live weather remains separately adjustable.",
+              "window": [
+                0.08,
+                0.09,
+                0.89,
+                0.67
+              ]
+            }
+          },
+          {
+            "quality": "720p",
+            "src": "/media/scenes/snowy-mountain-cottage/cinematic/720p.mp4",
+            "type": "video/mp4; codecs=\"avc1.64001f\"",
+            "bytes": 5900262,
+            "sha256": "d18aad593a2462ba6f1152cd74c2471881ee38ac21d60a3793e32f9e0451de57",
+            "origin": {
+              "kind": "artwork",
+              "description": "Original photoreal AI mountain cottage artwork with authored valley mist, fine snowfall, subtle candle light and cup steam. Not recorded moving footage. A small amount of snowfall is inherent in the animated scene; live weather remains separately adjustable.",
+              "window": [
+                0.08,
+                0.09,
+                0.89,
+                0.67
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "motionThumbnail": "/cinematic/snowy-mountain-cottage-motion.webp"
   },
   "space-station": {
     "thumbnail": "/thumbs/space-station.webp"

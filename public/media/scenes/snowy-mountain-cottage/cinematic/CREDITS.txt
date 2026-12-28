@@ -1,0 +1,2 @@
+Original photoreal AI mountain cottage artwork with authored valley mist, fine snowfall, subtle candle light and cup steam. Not recorded moving footage. A small amount of snowfall is inherent in the animated scene; live weather remains separately adjustable.
+Source existing original /cinematic/snowy-mountain-cottage.webp; original animation only, no recorded audio. Render scripts/render-legacy-cozy-motion.py.

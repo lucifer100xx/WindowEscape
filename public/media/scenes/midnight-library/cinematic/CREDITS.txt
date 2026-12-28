@@ -1,0 +1,5 @@
+Actual 2023 nighttime rainy waterfront in Egypt by Myousry6666 (Mohamed Ahmed Yousry), cropped and color-graded from the landscape-only passage and composited through the original fictional AI library window. Real harbor reflections and rain; study interior fictional. Separate live weather and ambience, original source audio removed. Composite CC BY-SA 4.0.
+Author: Myousry6666 / Wikimedia Commons
+Source: https://commons.wikimedia.org/wiki/File:Rainy_Night.webm
+License: https://creativecommons.org/licenses/by-sa/4.0/
+Source original https://upload.wikimedia.org/wikipedia/commons/8/85/Rainy_Night.webm SHA1 d7f63a90d8cdd073e39cc0f885cae105258d8d66; silent SHA256 6db4cd8615f00258e05348b164e8b539839a19ceb68bde034bf901712ccb3f4e. Selected 6–27s, title and credits excluded from shot; required author credit displayed in app. Render scripts/render-legacy-library.py.
