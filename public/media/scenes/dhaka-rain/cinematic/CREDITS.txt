@@ -1,0 +1,8 @@
+Actual 1 May 2016 Dhaka rain-covered glass and blurred city light photograph by ASaber91, cropped and lightly color-graded with periodic optical refraction and authored moving droplets. Original fictional AI apartment window frame, curtain and plant are retained. Not actual moving camera footage or a real apartment view. Source photograph is CC BY 2.0; the photograph is attributed in the adapted composite and poster, alongside original WindowEscape foreground and motion. No embedded audio.
+Author: ASaber91 / Flickr via Wikimedia Commons
+Source: https://commons.wikimedia.org/wiki/File:Window_in_the_rain_(26729717796).jpg
+Original: https://upload.wikimedia.org/wikipedia/commons/8/8e/Window_in_the_rain_%2826729717796%29.jpg
+Source SHA256: 165729b59cd1248af71bf5adc22b701d4168bc45622c227f790f561852ad2430
+License: https://creativecommons.org/licenses/by/2.0/
+Source photo license: CC BY 2.0. No endorsement implied.
+Render: scripts/render-cox-dhaka.py. Silent H264, 20s, 24fps; 720p and 480p.

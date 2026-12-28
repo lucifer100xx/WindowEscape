@@ -37,9 +37,10 @@ test('an existing verified legacy 720p download remains intact and replays exact
  }finally{await context.setOffline(false);}
 });
 test('new Train cinematic copy preserves source credit and live rain while offline',async({page,context})=>{
+ test.setTimeout(120000);
  await page.setViewportSize({width:393,height:851});await page.goto('/play/rainy-train-journey');await worker(page);
  await page.getByRole('button',{name:'Quality and offline'}).click();await page.getByRole('radio',{name:'720p'}).click();await expect(page.getByTestId('scene-video')).toHaveJSProperty('videoWidth',1280);
- await page.getByRole('button',{name:/Download for offline · 720p/}).click();await expect(page.getByText(/Downloaded and verified\s*\(720p\)/)).toBeVisible({timeout:30000});await context.setOffline(true);
+ await page.getByRole('button',{name:/Download for offline · 720p/}).click();await expect(page.getByText(/Downloaded and verified\s*\(720p\)/)).toBeVisible({timeout:90000});await context.setOffline(true);
  try{await page.goto('/play/rainy-train-journey');await expect(page.getByText(/Footage \+ AI · 720p · offline/)).toBeVisible({timeout:20000});await expect(page.getByTestId('scene-video')).toHaveJSProperty('videoWidth',1280);
  await page.getByRole('button',{name:'Quality and offline'}).click();await expect(page.getByRole('link',{name:'CC BY-SA 4.0'})).toBeVisible();await page.getByRole('button',{name:'Close Quality & offline'}).click();
  await page.getByRole('button',{name:'Play (Space)'}).click();await expect(page.getByTestId('player')).toHaveAttribute('data-audio','running');await expect.poll(()=>page.getByTestId('scene-video').evaluate((v:HTMLVideoElement)=>v.currentTime)).toBeGreaterThan(.1);

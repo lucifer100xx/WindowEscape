@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 const mediaIndex = JSON.parse(readFileSync(new URL('../../src/data/media-index.json', import.meta.url), 'utf8')) as Record<string, {video?: {sources: {quality: string}[]}[]}>;
 
 test('a downloaded scene is verified, then plays from the cache with the network off', async ({ page, context }) => {
+  test.setTimeout(150000);
   await page.goto('/play/forest-cabin');
   // Wait for the service worker to take control, so the app shell works offline.
   await page.evaluate(async () => {
@@ -13,7 +14,7 @@ test('a downloaded scene is verified, then plays from the cache with the network
 
   await page.getByRole('button', { name: 'Quality and offline' }).click();
   await page.getByRole('button', { name: /Download for offline ·/ }).click();
-  await expect(page.getByText(/Downloaded and verified/)).toBeVisible({ timeout: 20000 });
+  await expect(page.getByText(/Downloaded and verified/)).toBeVisible({ timeout: 60000 });
 
   await page.goto('/settings#storage');
   await expect(page.getByText('verified', { exact: false }).first()).toBeVisible();

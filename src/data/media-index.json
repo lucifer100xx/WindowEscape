@@ -223,7 +223,50 @@
     "motionThumbnail": "/cinematic/countryside-road-trip-motion.webp"
   },
   "coxs-bazar": {
-    "thumbnail": "/thumbs/coxs-bazar.webp"
+    "thumbnail": "/thumbs/coxs-bazar.webp",
+    "video": [
+      {
+        "time": "dusk",
+        "durationSec": 20,
+        "sources": [
+          {
+            "quality": "480p",
+            "src": "/media/scenes/coxs-bazar/cinematic/480p.mp4",
+            "type": "video/mp4; codecs=\"avc1.64001e\"",
+            "bytes": 3021749,
+            "sha256": "a8708ba394964957c1ae82a63a523765b1f8f9870e0b2d146d1313a39b5f3567",
+            "origin": {
+              "kind": "photo-composite",
+              "description": "Actual 29 December 2024 Cox’s Bazar surf and wet beach photograph by CAPTAIN RAJU, cropped and warmly graded with authored periodic wave displacement. Original fictional AI sunset sky and distant silhouette are composited from existing art. This is simulated golden-hour motion, not recorded sunset footage. Source photo is CC0; authored sky and motion are original WindowEscape assets. No embedded audio.",
+              "credit": {
+                "author": "CAPTAIN RAJU / Wikimedia Commons",
+                "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cox%27s_Bazar_Sea_Beach_in_2024.29.jpg",
+                "licenseLabel": "CC0 1.0",
+                "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+              }
+            }
+          },
+          {
+            "quality": "720p",
+            "src": "/media/scenes/coxs-bazar/cinematic/720p.mp4",
+            "type": "video/mp4; codecs=\"avc1.64001f\"",
+            "bytes": 7051997,
+            "sha256": "49ce66c5e3fb7d92e1d31121f1c15dbcad908746c4888d236c92a1614d31ed47",
+            "origin": {
+              "kind": "photo-composite",
+              "description": "Actual 29 December 2024 Cox’s Bazar surf and wet beach photograph by CAPTAIN RAJU, cropped and warmly graded with authored periodic wave displacement. Original fictional AI sunset sky and distant silhouette are composited from existing art. This is simulated golden-hour motion, not recorded sunset footage. Source photo is CC0; authored sky and motion are original WindowEscape assets. No embedded audio.",
+              "credit": {
+                "author": "CAPTAIN RAJU / Wikimedia Commons",
+                "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cox%27s_Bazar_Sea_Beach_in_2024.29.jpg",
+                "licenseLabel": "CC0 1.0",
+                "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "motionThumbnail": "/cinematic/coxs-bazar-motion.webp"
   },
   "desert-campfire": {
     "thumbnail": "/thumbs/desert-campfire.webp",
@@ -272,7 +315,62 @@
     "motionThumbnail": "/cinematic/desert-campfire-motion.webp"
   },
   "dhaka-rain": {
-    "thumbnail": "/thumbs/dhaka-rain.webp"
+    "thumbnail": "/thumbs/dhaka-rain.webp",
+    "video": [
+      {
+        "time": "dusk",
+        "durationSec": 20,
+        "sources": [
+          {
+            "quality": "480p",
+            "src": "/media/scenes/dhaka-rain/cinematic/480p.mp4",
+            "type": "video/mp4; codecs=\"avc1.64001e\"",
+            "bytes": 3035653,
+            "sha256": "58a199a78be69df4496f008cab82a6e7950989e6e8df28d29c060d59250b852a",
+            "origin": {
+              "kind": "photo-composite",
+              "description": "Actual 1 May 2016 Dhaka rain-covered glass and blurred city light photograph by ASaber91, cropped and lightly color-graded with periodic optical refraction and authored moving droplets. Original fictional AI apartment window frame, curtain and plant are retained. Not actual moving camera footage or a real apartment view. Source photograph is CC BY 2.0; the photograph is attributed in the adapted composite and poster, alongside original WindowEscape foreground and motion. No embedded audio.",
+              "credit": {
+                "author": "ASaber91 / Flickr via Wikimedia Commons",
+                "sourceUrl": "https://commons.wikimedia.org/wiki/File:Window_in_the_rain_(26729717796).jpg",
+                "licenseLabel": "CC BY 2.0",
+                "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+              },
+              "window": [
+                0.21640625,
+                0,
+                0.70234375,
+                0.9277777777777778
+              ]
+            }
+          },
+          {
+            "quality": "720p",
+            "src": "/media/scenes/dhaka-rain/cinematic/720p.mp4",
+            "type": "video/mp4; codecs=\"avc1.64001f\"",
+            "bytes": 7082303,
+            "sha256": "562f2bdad6fde989c25c6e65f203368825b9091c5b340da7d326d57f3560975c",
+            "origin": {
+              "kind": "photo-composite",
+              "description": "Actual 1 May 2016 Dhaka rain-covered glass and blurred city light photograph by ASaber91, cropped and lightly color-graded with periodic optical refraction and authored moving droplets. Original fictional AI apartment window frame, curtain and plant are retained. Not actual moving camera footage or a real apartment view. Source photograph is CC BY 2.0; the photograph is attributed in the adapted composite and poster, alongside original WindowEscape foreground and motion. No embedded audio.",
+              "credit": {
+                "author": "ASaber91 / Flickr via Wikimedia Commons",
+                "sourceUrl": "https://commons.wikimedia.org/wiki/File:Window_in_the_rain_(26729717796).jpg",
+                "licenseLabel": "CC BY 2.0",
+                "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+              },
+              "window": [
+                0.21640625,
+                0,
+                0.70234375,
+                0.9277777777777778
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "motionThumbnail": "/cinematic/dhaka-rain-motion.webp"
   },
   "dhanmondi-rain-window": {
     "thumbnail": "/cinematic/dhanmondi-rain-window.webp",

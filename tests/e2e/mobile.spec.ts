@@ -46,3 +46,9 @@ test('compact landscape mode keeps focus and player controls reachable',async({p
   expect(box!.x+box!.width).toBeLessThanOrEqual(vp.width);
   expect(box!.y+box!.height).toBeLessThanOrEqual(vp.height);
 });
+
+test('mobile viewport decoder: all 28 scene video variants decode and seek',async({page})=>{
+ test.setTimeout(360000);
+ const {verifyAllMedia}=await import('./fixtures/verify-all-media');
+ await verifyAllMedia(page);
+});

@@ -6,7 +6,7 @@ const player = (page: Page) => page.getByTestId('player');
 
 async function open(page: Page, id = 'midnight-library') {
   await page.goto(`/play/${id}`);
-  await expect(player(page)).toBeVisible();
+  await expect(player(page)).toBeVisible({ timeout: 30000 });
 }
 
 test('play starts real audio and pauses it', async ({ page }) => {

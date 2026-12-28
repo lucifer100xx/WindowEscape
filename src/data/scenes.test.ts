@@ -41,6 +41,8 @@ describe('scene manifest', () => {
 
   it('every video file exists with the size and hash the manifest promises', () => {
     const withVideo = SCENES.filter((s) => s.video?.length);
+    expect(withVideo).toHaveLength(28);
+    for (const s of withVideo) expect(s.video?.some(v => v.time === s.time.default), s.id).toBe(true);
     for (const s of withVideo) {
       for (const v of s.video ?? []) {
         expect(s.time.supported).toContain(v.time);
