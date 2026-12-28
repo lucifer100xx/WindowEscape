@@ -350,7 +350,7 @@ export function DownloadControls({ scene }: { scene: SceneDefinition }) {
   const sources = videoFor(scene, scene.time.default);
   if (scene.visual.kind === 'media') return <p className="text-sm text-mute">Your scene lives on this device already. It works offline.</p>;
   if (!sources.length)
-    return <p className="text-sm text-mute">The live renderer and any bundled cinematic view work offline once the app is installed. Nothing to download.</p>;
+    return <p className="text-sm text-mute">Every scene is a live animated render and works offline once the app is installed. Nothing to download.</p>;
   const planned = pickSource(sources, quality, fallback);
   const playable = sources.some((s) => canPlay(s.type));
   const st = item?.status ?? 'none';

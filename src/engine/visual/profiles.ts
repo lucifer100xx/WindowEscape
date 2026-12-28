@@ -22,11 +22,13 @@ export const PROFILE_LABELS: Record<PerformanceProfile, { label: string; hint: s
 export function profileSettings(id: PerformanceProfile, dpr = typeof window !== 'undefined' ? window.devicePixelRatio || 1 : 1): ProfileSettings {
   switch (id) {
     case 'eco':
-      return { id, bgScale: 0.6, fgScale: 1, maxFps: 30, detail: 0.35, video: '480p' };
+      return { id, bgScale: 0.85, fgScale: 1.25, maxFps: 30, detail: 0.5, video: '480p' };
     case 'balanced':
-      return { id, bgScale: Math.min(dpr, 1.25), fgScale: Math.min(dpr, 1.5), maxFps: 60, detail: 0.7, video: '720p' };
+      // Supersampled upscale render: draw above CSS resolution even on
+      // 1x displays so gradients, particles and edges stay crisp.
+      return { id, bgScale: Math.min(Math.max(dpr, 1.6), 2), fgScale: Math.min(Math.max(dpr, 1.75), 2.25), maxFps: 60, detail: 0.9, video: '720p' };
     case 'cinematic':
-      return { id, bgScale: Math.min(dpr, 2), fgScale: Math.min(dpr, 2), maxFps: 60, detail: 1, video: '1080p' };
+      return { id, bgScale: Math.min(Math.max(dpr, 2), 2.5), fgScale: Math.min(Math.max(dpr, 2), 2.5), maxFps: 60, detail: 1, video: '1080p' };
   }
 }
 
@@ -44,7 +46,7 @@ export function detectProfile(h: DeviceHints): PerformanceProfile {
   const cores = h.cores ?? 4;
   const mem = h.memoryGb ?? 4;
   if (cores <= 2 || mem <= 2) return 'eco';
-  if (h.mobile) return cores >= 8 && mem >= 6 ? 'balanced' : 'eco';
+  if (h.mobile) return cores >= 6 ? 'balanced' : 'eco';
   if (cores >= 8 && mem >= 8) return 'cinematic';
   return 'balanced';
 }
@@ -66,7 +68,7 @@ export function resolveProfile(pref: PerformancePreference): PerformanceProfile 
 }
 
 /** Limit each canvas allocation on ultrawide/4K/high-DPR displays. The
- * underlying photo/video is composited independently at its own resolution. */
-export function safeCanvasScale(w:number,h:number,requested:number,maxPixels=6_000_000):number{
+ * animated scene is supersampled up to this budget, then capped. */
+export function safeCanvasScale(w:number,h:number,requested:number,maxPixels=9_000_000):number{
   return Math.min(requested,Math.sqrt(maxPixels/Math.max(1,w*h)));
 }

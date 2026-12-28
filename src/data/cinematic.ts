@@ -14,16 +14,14 @@ export interface CinematicArt {
 export const CINEMATIC_ART = index as unknown as Record<string, CinematicArt>;
 export type PlaybackQuality = 'auto' | '480p' | '720p' | '1080p' | 'live' | 'cinematic';
 
-/** An original still with gentle camera drift, not a photographic video.
- *  Never conceal a real journey stage/time change or force extra media in Eco.
+/** Still-image scenes were removed by owner request (28 Dec 2026): every
+ *  built-in scene now plays as a live animated procedural scene. These
+ *  helpers stay as a stable API for the player/panels and always decline,
+ *  so no bundled photo/still is ever shown over the animation.
  */
-export function cinematicFor(scene: SceneDefinition, time: TimeOfDay): CinematicArt | undefined {
-  const art = CINEMATIC_ART[scene.id];
-  return scene.visual.kind === 'procedural' && art?.time === time ? art : undefined;
+export function cinematicFor(_scene: SceneDefinition, _time: TimeOfDay): CinematicArt | undefined {
+  return undefined;
 }
-export function chooseCinematic(scene: SceneDefinition, time: TimeOfDay, quality: PlaybackQuality, profile: PerformanceProfile, journeyActive = false, verifiedVideo = false) {
-  const hasVideo=scene.video?.some(v=>v.time===time);
-  if(journeyActive||quality==='live'||(quality==='auto'&&(profile==='eco'||(verifiedVideo&&hasVideo))))return undefined;
-  if(quality!=='auto'&&quality!=='cinematic'&&hasVideo)return undefined;
-  return cinematicFor(scene, time);
+export function chooseCinematic(_scene: SceneDefinition, _time: TimeOfDay, _quality: PlaybackQuality, _profile: PerformanceProfile, _journeyActive = false, _verifiedVideo = false) {
+  return undefined;
 }

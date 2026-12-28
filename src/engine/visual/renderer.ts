@@ -276,7 +276,15 @@ export class EnvironmentRenderer {
       if (!this.videoBg) {
         if (!this.bgPrepared) this.prepareBg();
         const s=safeCanvasScale(this.w,this.h,this.profile.bgScale);
-        this.bgCtx.setTransform(s, 0, 0, s, 0, 0);
+        // Slow living-camera drift over the animated scene (never a still):
+        // a gentle multi-point pan inside a slight zoom, calmer when the
+        // user prefers reduced motion.
+        const zoom=1.045;
+        const driftX=Math.sin(phase(f,0.016)*Math.PI*2)*this.w*0.014*f.motion;
+        const driftY=Math.cos(phase(f,0.011)*Math.PI*2+0.8)*this.h*0.01*f.motion;
+        this.bgCtx.imageSmoothingEnabled=true;
+        this.bgCtx.imageSmoothingQuality='high';
+        this.bgCtx.setTransform(s*zoom,0,0,s*zoom,(driftX-this.w*(zoom-1)/2)*s,(driftY-this.h*(zoom-1)/2)*s);
         drawLayers(this.bgCtx, this.bgLayers, f);
       }
       if (dt > 0) this.weather.update(dt, f);
@@ -284,6 +292,8 @@ export class EnvironmentRenderer {
       const c = this.fgCtx;
       c.setTransform(1, 0, 0, 1, 0, 0);
       c.clearRect(0, 0, this.fg.width, this.fg.height);
+      c.imageSmoothingEnabled=true;
+      c.imageSmoothingQuality='high';
       c.setTransform(fs, 0, 0, fs, 0, 0);
       // The authored photo has its own frame: keep rain and glass in the
       // actual window opening rather than raining over the room furniture.

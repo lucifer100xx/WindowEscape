@@ -35,7 +35,7 @@ export class AtmosphereLayer implements Layer {
     this.w = env.w;
     this.h = env.h;
     const rand = mulberry32(this.seed ^ 0x9e3779b9);
-    const count = Math.round(Math.min(64, Math.max(14, (env.w * env.h) / 42000)) * (0.35 + env.detail * 0.65));
+    const count = Math.round(Math.min(120, Math.max(22, (env.w * env.h) / 24000)) * (0.4 + env.detail * 0.6));
     this.motes = Array.from({ length: count }, () => ({
       x: rand(),
       y: 0.12 + rand() * 0.8,
@@ -49,8 +49,10 @@ export class AtmosphereLayer implements Layer {
   draw(ctx: Canvas2D, f: FrameState) {
     if (!this.w || !this.h) return;
     const { w, h } = f;
+    this.drawAurora(ctx, f);
     this.drawRays(ctx, f);
     this.drawMist(ctx, f);
+    this.drawBirds(ctx, f);
     this.drawShootingStar(ctx, f);
     this.drawMotes(ctx, f);
     // Breathing vignette: barely-there darkening that swells and relaxes.
@@ -75,11 +77,11 @@ export class AtmosphereLayer implements Layer {
     ctx.save();
     ctx.globalCompositeOperation = 'screen';
     ctx.translate(bx, by);
-    for (let i = 0; i < 7; i++) {
-      const spread = (i / 6 - 0.5) * 1.15;
+    for (let i = 0; i < 9; i++) {
+      const spread = (i / 8 - 0.5) * 1.25;
       const ang = base + spread + sway * (0.5 + Math.abs(spread));
       const width = 0.035 + 0.05 * (1 - Math.abs(spread) * 1.4);
-      const alpha = Math.max(0, 0.05 * b.glow * pulse * (1 - Math.abs(spread) * 1.25));
+      const alpha = Math.max(0, 0.08 * b.glow * pulse * (1 - Math.abs(spread) * 1.15));
       if (alpha < 0.004) continue;
       const g = ctx.createLinearGradient(0, 0, Math.cos(ang) * diag, Math.sin(ang) * diag);
       g.addColorStop(0, rgba(b.color, alpha));
@@ -98,8 +100,8 @@ export class AtmosphereLayer implements Layer {
 
   private drawMist(ctx: Canvas2D, f: FrameState) {
     const { w, h, palette: p } = f;
-    const bands = [0.56, 0.7, 0.84];
-    const strength = (0.05 + p.light * 0.05 + f.rain * 0.06) * (0.5 + f.detail * 0.5);
+    const bands = [0.48, 0.6, 0.72, 0.85];
+    const strength = (0.07 + p.light * 0.06 + f.rain * 0.07) * (0.5 + f.detail * 0.5);
     for (let i = 0; i < bands.length; i++) {
       const drift = Math.sin((phase(f, 0.008 + i * 0.004) + i * 0.37) * Math.PI * 2);
       const cx = w * (0.5 + drift * 0.16);
@@ -115,7 +117,7 @@ export class AtmosphereLayer implements Layer {
   private drawShootingStar(ctx: Canvas2D, f: FrameState) {
     const p = f.palette;
     if (p.stars < 0.45 || p.light > 0.4) return;
-    const period = 19;
+    const period = 13;
     const total = (f.t / f.loopSec) * Math.max(1, Math.round(f.loopSec / period));
     const cycle = Math.floor(total);
     const prog = (total - cycle) / 0.035;
@@ -164,6 +166,73 @@ export class AtmosphereLayer implements Layer {
       ctx.beginPath();
       ctx.arc(x, y, m.r * 0.55, 0, Math.PI * 2);
       ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  /** Distant birds gliding across daylight/dusk skies in a loose V. */
+  private drawBirds(ctx: Canvas2D, f: FrameState) {
+    const p = f.palette;
+    if (p.light < 0.3 || f.rain > 0.45) return;
+    const { w, h } = f;
+    const travel = phase(f, 0.011);
+    const flockX = (-0.15 + travel * 1.3) * w;
+    const flockY = h * (0.16 + 0.05 * Math.sin(phase(f, 0.03) * Math.PI * 2));
+    const alpha = Math.min(0.55, p.light * 0.6) * (0.5 + f.detail * 0.5);
+    ctx.save();
+    ctx.strokeStyle = rgba(p.land, alpha);
+    ctx.lineCap = 'round';
+    const birds = 7;
+    for (let i = 0; i < birds; i++) {
+      const row = Math.ceil(i / 2);
+      const side = i === 0 ? 0 : i % 2 === 0 ? 1 : -1;
+      const bx = flockX - row * w * 0.028;
+      const by = flockY + side * row * h * 0.02 + Math.sin(phase(f, 0.9) * Math.PI * 2 + i * 1.7) * 2;
+      const wing = (5 + f.detail * 4) * (0.75 + 0.25 * Math.sin(phase(f, 1.6) * Math.PI * 2 + i * 2.1));
+      const flap = wing * (0.35 + 0.4 * Math.abs(Math.sin(phase(f, 1.6) * Math.PI * 2 + i * 2.1)));
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.moveTo(bx - wing, by - flap * 0.4);
+      ctx.lineTo(bx, by);
+      ctx.lineTo(bx + wing, by - flap * 0.4);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  /** Slow aurora ribbons on clear, starry nights. */
+  private drawAurora(ctx: Canvas2D, f: FrameState) {
+    const p = f.palette;
+    if (p.stars < 0.55 || p.light > 0.32) return;
+    const { w, h } = f;
+    const strength = (p.stars - 0.5) * (0.5 + f.detail * 0.5);
+    ctx.save();
+    ctx.globalCompositeOperation = 'screen';
+    const ribbons: { color: RGB; base: number; amp: number; rate: number; width: number }[] = [
+      { color: [86, 255, 178], base: 0.16, amp: 0.045, rate: 0.017, width: 0.09 },
+      { color: [96, 196, 255], base: 0.24, amp: 0.055, rate: 0.013, width: 0.12 },
+      { color: [196, 120, 255], base: 0.32, amp: 0.04, rate: 0.021, width: 0.08 },
+    ];
+    for (const r of ribbons) {
+      const steps = 24;
+      for (let sIdx = 0; sIdx < steps; sIdx++) {
+        const x0 = (sIdx / steps) * w;
+        const x1 = ((sIdx + 1) / steps) * w;
+        const yAt = (x: number) =>
+          h * (r.base + Math.sin((x / w) * Math.PI * 2.2 + phase(f, r.rate) * Math.PI * 2) * r.amp);
+        const fade = Math.sin((sIdx / steps) * Math.PI);
+        const g = ctx.createLinearGradient(0, yAt(x0), 0, yAt(x0) + h * r.width);
+        g.addColorStop(0, rgba(r.color, strength * 0.16 * fade));
+        g.addColorStop(1, rgba(r.color, 0));
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.moveTo(x0, yAt(x0));
+        ctx.lineTo(x1, yAt(x1));
+        ctx.lineTo(x1, yAt(x1) + h * r.width);
+        ctx.lineTo(x0, yAt(x0) + h * r.width);
+        ctx.closePath();
+        ctx.fill();
+      }
     }
     ctx.restore();
   }
