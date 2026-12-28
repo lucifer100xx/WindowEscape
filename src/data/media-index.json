@@ -1,6 +1,61 @@
 {
   "above-the-clouds": {
-    "thumbnail": "/thumbs/above-the-clouds.webp"
+    "thumbnail": "/thumbs/above-the-clouds.webp",
+    "video": [
+      {
+        "time": "day",
+        "durationSec": 20,
+        "sources": [
+          {
+            "quality": "480p",
+            "src": "/media/scenes/above-the-clouds/cinematic/480p.mp4",
+            "type": "video/mp4; codecs=\"avc1.64001e\"",
+            "bytes": 2863177,
+            "sha256": "c66810123d77935e24988bffea90d2c9f8e0ff71e4d81dceb47fe786bec8d98f",
+            "origin": {
+              "kind": "footage-composite",
+              "description": "Actual 2016 cloud and wing time-lapse by Fastily, slightly slowed, lightly graded and composited inside the original fictional AI aircraft window. Actual wing and clouds; interior is fictional. A one-second dissolve makes the loop. Separate live atmosphere and sound; source audio removed. Composite CC BY-SA 4.0.",
+              "credit": {
+                "author": "Fastily / Wikimedia Commons",
+                "sourceUrl": "https://commons.wikimedia.org/wiki/File:Clouds_from_Airplane_Window_1_2016-08-29.webm",
+                "licenseLabel": "CC BY-SA 4.0",
+                "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+              },
+              "window": [
+                0.12,
+                0,
+                0.77,
+                1
+              ]
+            }
+          },
+          {
+            "quality": "720p",
+            "src": "/media/scenes/above-the-clouds/cinematic/720p.mp4",
+            "type": "video/mp4; codecs=\"avc1.64001f\"",
+            "bytes": 6861929,
+            "sha256": "70803428b5922bf8ae9c27744496e70b73d6ebb5eff47db0024ca5b43b0abbf1",
+            "origin": {
+              "kind": "footage-composite",
+              "description": "Actual 2016 cloud and wing time-lapse by Fastily, slightly slowed, lightly graded and composited inside the original fictional AI aircraft window. Actual wing and clouds; interior is fictional. A one-second dissolve makes the loop. Separate live atmosphere and sound; source audio removed. Composite CC BY-SA 4.0.",
+              "credit": {
+                "author": "Fastily / Wikimedia Commons",
+                "sourceUrl": "https://commons.wikimedia.org/wiki/File:Clouds_from_Airplane_Window_1_2016-08-29.webm",
+                "licenseLabel": "CC BY-SA 4.0",
+                "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+              },
+              "window": [
+                0.12,
+                0,
+                0.77,
+                1
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "motionThumbnail": "/cinematic/above-the-clouds-motion.webp"
   },
   "bengal-monsoon": {
     "thumbnail": "/thumbs/bengal-monsoon.webp"
@@ -744,7 +799,67 @@
     "thumbnail": "/thumbs/sreemangal-tea-gardens.webp"
   },
   "underwater-world": {
-    "thumbnail": "/thumbs/underwater-world.webp"
+    "thumbnail": "/thumbs/underwater-world.webp",
+    "video": [
+      {
+        "time": "day",
+        "durationSec": 20,
+        "sources": [
+          {
+            "quality": "480p",
+            "src": "/media/scenes/underwater-world/cinematic/480p.mp4",
+            "type": "video/mp4; codecs=\"avc1.64001e\"",
+            "bytes": 3210283,
+            "sha256": "1665b8a0f48f2d188094ddaaa7f06ad9b1b7a959980741e65dc4b1cc4fab0f9b",
+            "origin": {
+              "kind": "footage",
+              "description": "Real coral reef and fish in the Red Sea near Sharm el-Sheikh, Egypt, filmed by Kora27 in 2025. Native 1080p recording, selected a fish-and-coral passage, slightly slowed and color-graded, with a one-second loop dissolve. Actual underwater footage, no AI animals. Independent environmental sound; source audio removed. CC BY-SA 4.0.",
+              "credit": {
+                "author": "Kora27 / Wikimedia Commons",
+                "sourceUrl": "https://commons.wikimedia.org/wiki/File:Korallenriff_und_Fische_im_Roten_Meer,_Ägypten_DSCF6589.webm",
+                "licenseLabel": "CC BY-SA 4.0",
+                "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+              }
+            }
+          },
+          {
+            "quality": "720p",
+            "src": "/media/scenes/underwater-world/cinematic/720p.mp4",
+            "type": "video/mp4; codecs=\"avc1.64001f\"",
+            "bytes": 6935494,
+            "sha256": "91a297511ebf53aee3ebfb3318c90a678c60d8908eba7a95ea75bbbf469699ab",
+            "origin": {
+              "kind": "footage",
+              "description": "Real coral reef and fish in the Red Sea near Sharm el-Sheikh, Egypt, filmed by Kora27 in 2025. Native 1080p recording, selected a fish-and-coral passage, slightly slowed and color-graded, with a one-second loop dissolve. Actual underwater footage, no AI animals. Independent environmental sound; source audio removed. CC BY-SA 4.0.",
+              "credit": {
+                "author": "Kora27 / Wikimedia Commons",
+                "sourceUrl": "https://commons.wikimedia.org/wiki/File:Korallenriff_und_Fische_im_Roten_Meer,_Ägypten_DSCF6589.webm",
+                "licenseLabel": "CC BY-SA 4.0",
+                "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+              }
+            }
+          },
+          {
+            "quality": "1080p",
+            "src": "/media/scenes/underwater-world/cinematic/1080p.mp4",
+            "type": "video/mp4; codecs=\"avc1.640028\"",
+            "bytes": 9675647,
+            "sha256": "074ae12fe5b5c62255c91ce8d08593739321e1b636a6c27cbb647b1ac3d48bfb",
+            "origin": {
+              "kind": "footage",
+              "description": "Real coral reef and fish in the Red Sea near Sharm el-Sheikh, Egypt, filmed by Kora27 in 2025. Native 1080p recording, selected a fish-and-coral passage, slightly slowed and color-graded, with a one-second loop dissolve. Actual underwater footage, no AI animals. Independent environmental sound; source audio removed. CC BY-SA 4.0.",
+              "credit": {
+                "author": "Kora27 / Wikimedia Commons",
+                "sourceUrl": "https://commons.wikimedia.org/wiki/File:Korallenriff_und_Fische_im_Roten_Meer,_Ägypten_DSCF6589.webm",
+                "licenseLabel": "CC BY-SA 4.0",
+                "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "motionThumbnail": "/cinematic/underwater-world-motion.webp"
   },
   "village-train-journey": {
     "thumbnail": "/thumbs/village-train-journey.webp",

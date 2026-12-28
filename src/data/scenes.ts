@@ -201,7 +201,7 @@ export const SCENES: SceneDefinition[] = [
     category: 'ocean',
     collection: 'classic',
     recipe: 'underwater',
-    description: 'Light falling through blue water, kelp swaying, fish drifting by.',
+    description: 'Light filtering through blue water, coral gardens and fish drifting by.',
     audio: { tracks: ['brown', 'ocean', 'music'], defaults: mix({ brown: 0.4, ocean: 0.15, music: 0.25 }) },
     time: { default: 'day', supported: ['day', 'dusk'] },
     weather: { supported: ['dust'], defaults: { dust: 0.35 } },

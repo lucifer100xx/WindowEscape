@@ -1,0 +1,5 @@
+Actual 2016 cloud and wing time-lapse by Fastily, slightly slowed, lightly graded and composited inside the original fictional AI aircraft window. Actual wing and clouds; interior is fictional. A one-second dissolve makes the loop. Separate live atmosphere and sound; source audio removed. Composite CC BY-SA 4.0.
+Author: Fastily / Wikimedia Commons
+Source: https://commons.wikimedia.org/wiki/File:Clouds_from_Airplane_Window_1_2016-08-29.webm
+License: https://creativecommons.org/licenses/by-sa/4.0/
+Source 1080p Commons transcode: https://upload.wikimedia.org/wikipedia/commons/transcoded/3/39/Clouds_from_Airplane_Window_1_2016-08-29.webm/Clouds_from_Airplane_Window_1_2016-08-29.webm.1080p.vp9.webm; silent SHA256 63d52206a535e84190138757858d587ffd316859cae3ae4a6f10fe533445764f. Render script scripts/render-legacy-clouds.py.
