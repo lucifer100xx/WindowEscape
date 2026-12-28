@@ -22,6 +22,6 @@ export type PlaybackQuality = 'auto' | '480p' | '720p' | '1080p' | 'live' | 'cin
 export function cinematicFor(_scene: SceneDefinition, _time: TimeOfDay): CinematicArt | undefined {
   return undefined;
 }
-export function chooseCinematic(_scene: SceneDefinition, _time: TimeOfDay, _quality: PlaybackQuality, _profile: PerformanceProfile, _journeyActive = false, _verifiedVideo = false) {
+export function chooseCinematic(_scene: SceneDefinition, _time: TimeOfDay, _quality: PlaybackQuality, _profile: PerformanceProfile, _journeyActive = false, _verifiedVideo = false): CinematicArt | undefined {
   return undefined;
 }
