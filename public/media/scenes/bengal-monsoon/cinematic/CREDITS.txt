@@ -1,0 +1,3 @@
+Original fictional Bengal monsoon AI artwork, animated with authored three-depth rain, roof-edge drips and concentric pond ripples. Masked foreground veranda posts and roof remain sheltered. Not a real recording or actual location claim. Existing independent sound and optional live weather remain available.
+Original WindowEscape artwork and authored effects; no outside photo or footage.
+Render: scripts/render-bengal-classics.py. Silent H264, 20s, 24fps; composite resolution 720p and 480p.

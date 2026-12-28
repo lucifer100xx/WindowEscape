@@ -58,7 +58,38 @@
     "motionThumbnail": "/cinematic/above-the-clouds-motion.webp"
   },
   "bengal-monsoon": {
-    "thumbnail": "/thumbs/bengal-monsoon.webp"
+    "thumbnail": "/thumbs/bengal-monsoon.webp",
+    "video": [
+      {
+        "time": "day",
+        "durationSec": 20,
+        "sources": [
+          {
+            "quality": "480p",
+            "src": "/media/scenes/bengal-monsoon/cinematic/480p.mp4",
+            "type": "video/mp4; codecs=\"avc1.64001e\"",
+            "bytes": 3028088,
+            "sha256": "4bcb4af489b24600409f504dc7d573ec648c098aee3f5ac12f987820476ac4a1",
+            "origin": {
+              "kind": "artwork",
+              "description": "Original fictional Bengal monsoon AI artwork, animated with authored three-depth rain, roof-edge drips and concentric pond ripples. Masked foreground veranda posts and roof remain sheltered. Not a real recording or actual location claim. Existing independent sound and optional live weather remain available."
+            }
+          },
+          {
+            "quality": "720p",
+            "src": "/media/scenes/bengal-monsoon/cinematic/720p.mp4",
+            "type": "video/mp4; codecs=\"avc1.64001f\"",
+            "bytes": 6452141,
+            "sha256": "5258399fdccbe547e2e511d050b751f9771c41923d4fd1fa2cf6f628c5ff4b8b",
+            "origin": {
+              "kind": "artwork",
+              "description": "Original fictional Bengal monsoon AI artwork, animated with authored three-depth rain, roof-edge drips and concentric pond ripples. Masked foreground veranda posts and roof remain sheltered. Not a real recording or actual location claim. Existing independent sound and optional live weather remain available."
+            }
+          }
+        ]
+      }
+    ],
+    "motionThumbnail": "/cinematic/bengal-monsoon-motion.webp"
   },
   "bengal-monsoon-veranda": {
     "thumbnail": "/cinematic/bengal-monsoon-veranda.webp",
@@ -705,7 +736,50 @@
     ]
   },
   "padma-river": {
-    "thumbnail": "/thumbs/padma-river.webp"
+    "thumbnail": "/thumbs/padma-river.webp",
+    "video": [
+      {
+        "time": "day",
+        "durationSec": 20,
+        "sources": [
+          {
+            "quality": "480p",
+            "src": "/media/scenes/padma-river/cinematic/480p.mp4",
+            "type": "video/mp4; codecs=\"avc1.64001e\"",
+            "bytes": 3020799,
+            "sha256": "40486d49b902151077ba015ed8b6053c0ffeecd9311faf9da08355d98b5a07e8",
+            "origin": {
+              "kind": "photo-composite",
+              "description": "Actual 5 June 2024 Padma River golden-hour photograph by Md. Tanvir Alam Limon. Cropped and color graded, simulated periodic water ripple and gentle viewpoint drift behind the original fictional AI boat bow. The river and distant boats are photographed; the foreground bow and motion are synthetic, not recorded moving footage. Composite CC BY-SA 4.0. No embedded audio.",
+              "credit": {
+                "author": "Md. Tanvir Alam Limon / Wikimedia Commons",
+                "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_mighty_river_Padma.jpg",
+                "licenseLabel": "CC BY-SA 4.0",
+                "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+              }
+            }
+          },
+          {
+            "quality": "720p",
+            "src": "/media/scenes/padma-river/cinematic/720p.mp4",
+            "type": "video/mp4; codecs=\"avc1.64001f\"",
+            "bytes": 7045175,
+            "sha256": "9f82650f634d61470f6c205b3863b62bed147a1084e16cbdae7798b160dc1c17",
+            "origin": {
+              "kind": "photo-composite",
+              "description": "Actual 5 June 2024 Padma River golden-hour photograph by Md. Tanvir Alam Limon. Cropped and color graded, simulated periodic water ripple and gentle viewpoint drift behind the original fictional AI boat bow. The river and distant boats are photographed; the foreground bow and motion are synthetic, not recorded moving footage. Composite CC BY-SA 4.0. No embedded audio.",
+              "credit": {
+                "author": "Md. Tanvir Alam Limon / Wikimedia Commons",
+                "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_mighty_river_Padma.jpg",
+                "licenseLabel": "CC BY-SA 4.0",
+                "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "motionThumbnail": "/cinematic/padma-river-motion.webp"
   },
   "padma-twilight": {
     "thumbnail": "/cinematic/padma-twilight.webp",
@@ -1035,7 +1109,50 @@
     "motionThumbnail": "/cinematic/space-station-motion.webp"
   },
   "sreemangal-tea-gardens": {
-    "thumbnail": "/thumbs/sreemangal-tea-gardens.webp"
+    "thumbnail": "/thumbs/sreemangal-tea-gardens.webp",
+    "video": [
+      {
+        "time": "dawn",
+        "durationSec": 20,
+        "sources": [
+          {
+            "quality": "480p",
+            "src": "/media/scenes/sreemangal-tea-gardens/cinematic/480p.mp4",
+            "type": "video/mp4; codecs=\"avc1.64001e\"",
+            "bytes": 3092988,
+            "sha256": "ac4c585774af5a2ba554d6e4b7e4c1b7257a659e619287202ba97822414eb11c",
+            "origin": {
+              "kind": "photo-composite",
+              "description": "Actual 20 August 2017 Sreemangal tea garden photograph by Mar11. Original daytime source gently cropped and graded for a simulated dawn, with slow artificial camera drift and light mist behind the fictional AI bamboo shelter. Real photographed garden, not recorded motion. Composite CC BY-SA 4.0. No embedded audio.",
+              "credit": {
+                "author": "Mar11 / Wikimedia Commons",
+                "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sreemangal_tea_garden_2017-08-20.jpg",
+                "licenseLabel": "CC BY-SA 4.0",
+                "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+              }
+            }
+          },
+          {
+            "quality": "720p",
+            "src": "/media/scenes/sreemangal-tea-gardens/cinematic/720p.mp4",
+            "type": "video/mp4; codecs=\"avc1.64001f\"",
+            "bytes": 5973715,
+            "sha256": "7d8da17f7ac84156bb13318121afa91c6c5adc5c25a1e9940f2c48611d1a01e3",
+            "origin": {
+              "kind": "photo-composite",
+              "description": "Actual 20 August 2017 Sreemangal tea garden photograph by Mar11. Original daytime source gently cropped and graded for a simulated dawn, with slow artificial camera drift and light mist behind the fictional AI bamboo shelter. Real photographed garden, not recorded motion. Composite CC BY-SA 4.0. No embedded audio.",
+              "credit": {
+                "author": "Mar11 / Wikimedia Commons",
+                "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sreemangal_tea_garden_2017-08-20.jpg",
+                "licenseLabel": "CC BY-SA 4.0",
+                "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "motionThumbnail": "/cinematic/sreemangal-tea-gardens-motion.webp"
   },
   "underwater-world": {
     "thumbnail": "/thumbs/underwater-world.webp",
