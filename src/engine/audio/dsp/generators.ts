@@ -65,27 +65,6 @@ const rain: Gen = (sr, rand) =>
     0.8,
   );
 
-// Close rain on corrugated metal: dense soft patter plus irregular
-// resonant short drops. Independent original non-musical ambience.
-const tinRain: Gen = (sr, rand) => normalize(bakeLoop(sr, 24, 2, (l, r, n) => {
-  const left = pinkSource(rand), right = pinkSource(rand);
-  const lo = [new Biquad(sr, 'bandpass', 780, 0.7), new Biquad(sr, 'bandpass', 850, 0.7)];
-  const hi = [new Biquad(sr, 'bandpass', 2750, 0.7), new Biquad(sr, 'bandpass', 3100, 0.7)];
-  const mod = smoothMod(rand, n, 8);
-  for (let i = 0; i < l.length; i++) {
-    const a = left(), b = right(), level = 0.8 + 0.18 * mod(i % n);
-    l[i] = (lo[0]!.process(a) * 0.47 + hi[0]!.process(a) * 0.32) * level;
-    r[i] = (lo[1]!.process(b) * 0.47 + hi[1]!.process(b) * 0.32) * level;
-  }
-  const drops = Math.round(l.length / sr * 72);
-  for (let k = 0; k < drops; k++) {
-    addBurst(l, r, sr, rand, Math.floor(rand() * l.length), {
-      amp: 0.025 + rand() * rand() * 0.21, decay: 0.002 + rand() * 0.009,
-      freq: 650 + rand() * 2600, q: 1.6 + rand() * 2.2, pan: rand() * 1.5 - 0.75,
-    });
-  }
-}), 0.75);
-
 const wind: Gen = (sr, rand) =>
   normalize(
     bakeLoop(sr, 20, 2, (l, r, n) => {
@@ -147,59 +126,32 @@ const fireplace: Gen = (sr, rand) =>
     0.8,
   );
 
-// Naturalistic synthesized surf: irregular swell timing, broad low rumble,
-// short foam hiss at the crest and a softer wash retreat. No recorded or musical
-// material is used; this remains an independent, offline mixer layer.
 const ocean: Gen = (sr, rand) =>
   normalize(
-    bakeLoop(sr, 36, 2, (l, r, n) => {
+    bakeLoop(sr, 27, 1.5, (l, r) => {
+      const period = 9;
       const src = [pinkSource(rand), pinkSource(rand)];
       const filt = [new Biquad(sr, 'lowpass', 800), new Biquad(sr, 'lowpass', 800)];
-      const foam = [new Biquad(sr, 'bandpass', 3600, 0.65), new Biquad(sr, 'bandpass', 4200, 0.65)];
       const rumble = brownSource(rand);
-      const rlp = new Biquad(sr, 'lowpass', 150);
-      const periods = [6.7, 8.9, 7.4, 6.1, 6.9]; // exactly 36 s total
-      const amps = [0.8, 0.95, 0.68, 0.83, 0.74];
-      const texture = smoothMod(rand, n, 13);
+      const rlp = new Biquad(sr, 'lowpass', 180);
+      const amps = [1, 0.8, 0.92];
       for (let i = 0; i < l.length; i++) {
         const t = i / sr;
-        const rb = rlp.process(rumble()) * 0.19;
+        const rb = rlp.process(rumble()) * 0.25;
         for (let ch = 0; ch < 2; ch++) {
-          let phase = (t + ch * 0.1) % 36;
-          let wave = 0;
-          while (wave < periods.length - 1 && phase >= periods[wave]!) { phase -= periods[wave]!; wave++; }
-          const u = phase / periods[wave]!;
-          const a = amps[wave]!;
-          const swell = u < 0.48 ? Math.pow(u / 0.48, 2.2) : Math.exp(-(u - 0.48) * 6.2);
-          const crest = Math.exp(-Math.pow((u - 0.52) / 0.16, 2));
-          const retreat = Math.exp(-Math.pow((u - 0.72) / 0.19, 2));
-          if (i % 64 === 0) filt[ch]!.set('lowpass', 330 + 3400 * swell * a, 0.7);
-          const slight = 0.86 + 0.14 * texture(i % n);
-          const wash = filt[ch]!.process(src[ch]!()) * (0.08 + swell * a * 0.85);
-          const hiss = foam[ch]!.process(rand() * 2 - 1) * (0.025 + a * (crest * 0.40 + retreat * 0.09));
-          (ch === 0 ? l : r)[i] = (wash + hiss) * slight + rb * (0.65 + swell * 0.45);
+          const tt = t + ch * 0.07;
+          const wave = Math.floor(tt / period);
+          const u = (tt % period) / period;
+          const env = u < 0.55 ? Math.pow(u / 0.55, 2.2) * 0.75 : 0.75 * Math.exp(-(u - 0.55) * 4.5) + 0.12 * Math.sin(Math.min(1, (u - 0.55) * 2.2) * Math.PI);
+          const a = amps[wave % 3]!;
+          if (i % 32 === 0) filt[ch]!.set('lowpass', 350 + 4200 * env * a, 0.6);
+          const v = filt[ch]!.process(src[ch]!()) * (0.1 + env * a * 1.1) + rb;
+          (ch === 0 ? l : r)[i] = v;
         }
       }
     }),
-    0.76,
+    0.85,
   );
-
-// Original, quiet riverbank texture: small irregular overlapping ripples, no surf crash or music.
-const river: Gen = (sr, rand) => normalize(bakeLoop(sr, 28, 2, (l,r,n)=>{
-  const sources=[pinkSource(rand),pinkSource(rand)];
-  const low=[new Biquad(sr,'lowpass',700),new Biquad(sr,'lowpass',770)];
-  const ripple=[new Biquad(sr,'bandpass',1250,0.72),new Biquad(sr,'bandpass',1420,0.72)];
-  const drift=smoothMod(rand,n,17);const flutter=smoothMod(rand,n,69);
-  for(let i=0;i<l.length;i++){
-    const t=i/sr;const w=0.58+0.42*drift(i%n);const lap=0.24+0.32*flutter(i%n);
-    for(let ch=0;ch<2;ch++){
-      const pulse=0.65+0.35*fastSin((t*(ch===0?1.13:1.31))+ch*0.19);
-      const bed=low[ch]!.process(sources[ch]!())*w*0.33;
-      const small=ripple[ch]!.process(rand()*2-1)*lap*pulse*0.18;
-      (ch===0?l:r)[i]=bed+small;
-    }
-  }
-}),0.66);
 
 const train: Gen = (sr, rand) =>
   normalize(
@@ -529,12 +481,10 @@ const music: Gen = (sr, rand) => {
 
 export const GENERATORS: Record<TrackId, Gen> = {
   rain,
-  'tin-rain': tinRain,
   thunder,
   wind,
   fireplace,
   ocean,
-  river,
   train,
   birds,
   crickets,

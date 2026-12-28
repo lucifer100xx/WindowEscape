@@ -1,6 +1,0 @@
-Actual daytime car journey in southern Tamil Nadu near Madurai by Shyamal, 2022. Original windshield/dashboard retained, lightly color-graded with a one-second loop dissolve; not a Bangladesh location or sunset recording. Original audio removed; independent environmental sound and adjustable live weather.
-Author: Shyamal / Wikimedia Commons
-Source: https://commons.wikimedia.org/wiki/File:Tamil_Nadu_20221222_095315.webm
-License: https://creativecommons.org/publicdomain/zero/1.0/
-No source audio used. See scripts/render-legacy-road.sh for editing pipeline.
-Source 1080p Commons transcode https://upload.wikimedia.org/wikipedia/commons/transcoded/7/7a/Tamil_Nadu_20221222_095315.webm/Tamil_Nadu_20221222_095315.webm.1080p.vp9.webm; silent source SHA256 566eabe4eab1228357056391e1de4819c78e649adcdc37827a3252ce4bc22d50.

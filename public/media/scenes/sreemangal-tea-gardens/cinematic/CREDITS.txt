@@ -1,8 +1,0 @@
-Actual 20 August 2017 Sreemangal tea garden photograph by Mar11. Original daytime source gently cropped and graded for a simulated dawn, with slow artificial camera drift and light mist behind the fictional AI bamboo shelter. Real photographed garden, not recorded motion. Composite CC BY-SA 4.0. No embedded audio.
-Author: Mar11 / Wikimedia Commons
-Source: https://commons.wikimedia.org/wiki/File:Sreemangal_tea_garden_2017-08-20.jpg
-Original: https://upload.wikimedia.org/wikipedia/commons/1/1e/Sreemangal_tea_garden_2017-08-20.jpg
-Source SHA256: 65684086ce27af650ab3862db719647b59529d55966a049fb4ca262803f19f9f
-License: https://creativecommons.org/licenses/by-sa/4.0/
-The adapted composite and poster are distributed under CC BY-SA 4.0. Original photo copyright remains with author. No endorsement implied.
-Render: scripts/render-bengal-classics.py. Silent H264, 20s, 24fps; composite resolution 720p and 480p.

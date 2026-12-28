@@ -1,8 +1,0 @@
-Actual 5 June 2024 Padma River golden-hour photograph by Md. Tanvir Alam Limon. Cropped and color graded, simulated periodic water ripple and gentle viewpoint drift behind the original fictional AI boat bow. The river and distant boats are photographed; the foreground bow and motion are synthetic, not recorded moving footage. Composite CC BY-SA 4.0. No embedded audio.
-Author: Md. Tanvir Alam Limon / Wikimedia Commons
-Source: https://commons.wikimedia.org/wiki/File:The_mighty_river_Padma.jpg
-Original: https://upload.wikimedia.org/wikipedia/commons/e/e1/The_mighty_river_Padma.jpg
-Source SHA256: 607a779b5e560b0bcfd545249a3bd4be050e9722271deec1ff87d29962e15df5
-License: https://creativecommons.org/licenses/by-sa/4.0/
-The adapted composite and poster are distributed under CC BY-SA 4.0. Original photo copyright remains with author. No endorsement implied.
-Render: scripts/render-bengal-classics.py. Silent H264, 20s, 24fps; composite resolution 720p and 480p.

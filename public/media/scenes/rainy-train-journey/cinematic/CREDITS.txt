@@ -1,5 +1,0 @@
-Rainy Train Journey — cinematic motion at 480p/720p.
-Original source footage: View from a Rigi Railways cogwheel train between Rigi Kulm and Rigi Staffel, 2026.webm, © Ddayzzz / Wikimedia Commons, 30 September 2026.
-https://commons.wikimedia.org/wiki/File:View_from_a_Rigi_Railways_cogwheel_train_between_Rigi_Kulm_and_Rigi_Staffel,_2026.webm
-CC BY-SA 4.0: https://creativecommons.org/licenses/by-sa/4.0/
-Original 4K footage; used Commons' actual 1080p transcode (silent copy SHA256 69e5c4db450066581e1c06280107e45ac9cd4bfc4cfa9f51bbf041d97957d4d3). Selected landscape-only 35–49s, crop, 1.5× time expansion, blue-hour color grade, one-second dissolve, original fictional AI carriage matte. The edited clip is CC BY-SA 4.0. Actual source was daytime footage without a claim of rain; night lighting and live rain are simulated. No source audio.

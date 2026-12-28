@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { CINEMATIC_ART, chooseCinematic } from './cinematic';
 import { SCENES } from './scenes';
 describe('cinematic art',()=>{
-  it('all twenty original built-in scenes have a distinct cinematic still',()=>{expect(Object.keys(CINEMATIC_ART)).toHaveLength(SCENES.filter(s=>!s.recordedFootage && !s.animatedArtwork).length);expect(new Set(Object.values(CINEMATIC_ART).map(a=>a.sha256)).size).toBe(SCENES.filter(s=>!s.recordedFootage && !s.animatedArtwork).length);});
+  it('all twenty original built-in scenes have a distinct cinematic still',()=>{expect(Object.keys(CINEMATIC_ART)).toHaveLength(SCENES.length);expect(new Set(Object.values(CINEMATIC_ART).map(a=>a.sha256)).size).toBe(SCENES.length);});
   for(const [id,art] of Object.entries(CINEMATIC_ART)){
     it(id+' is an actual standalone bundled image with correct manifest',()=>{
       const scene=SCENES.find(s=>s.id===id)!;

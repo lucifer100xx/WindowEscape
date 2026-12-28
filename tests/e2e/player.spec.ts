@@ -6,7 +6,7 @@ const player = (page: Page) => page.getByTestId('player');
 
 async function open(page: Page, id = 'midnight-library') {
   await page.goto(`/play/${id}`);
-  await expect(player(page)).toBeVisible({ timeout: 30000 });
+  await expect(player(page)).toBeVisible();
 }
 
 test('play starts real audio and pauses it', async ({ page }) => {
@@ -176,16 +176,4 @@ test('clock-following atmosphere is opt-in and manual choice unlinks it',async({
   await expect(toggle).toBeChecked();
   await page.getByRole('radio',{name:'Dusk'}).click();
   await expect(toggle).not.toBeChecked();
-});
-
-test('favorite add and remove survive immediate reload repeatedly',async({page})=>{
-  await open(page,'padma-river');
-  for(let i=0;i<3;i++){
-    await page.getByRole('button',{name:'Add to favorites'}).click();
-    await page.reload();
-    await expect(page.getByRole('button',{name:'Remove from favorites'})).toBeVisible();
-    await page.getByRole('button',{name:'Remove from favorites'}).click();
-    await page.reload();
-    await expect(page.getByRole('button',{name:'Add to favorites'})).toBeVisible();
-  }
 });

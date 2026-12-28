@@ -1,17 +1,16 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import type { SceneDefinition, TimeOfDay, VideoQuality, VideoSource, VideoOrigin, WeatherState } from '@/data/types';
+import type { SceneDefinition, TimeOfDay, VideoQuality, VideoSource, WeatherState } from '@/data/types';
 import { EnvironmentRenderer } from '@/engine/visual/renderer';
 import type { ProfileSettings } from '@/engine/visual/profiles';
-import { canPlay, pickSource, resolveMediaUrl } from '@/offline/downloads';
+import { pickSource, resolveMediaUrl } from '@/offline/downloads';
 import { useBlobUrl } from '@/components/SceneThumb';
 import { hashString } from '@/lib/rng';
-import { cinematicFor, chooseCinematic, type PlaybackQuality } from '@/data/cinematic';
+import { chooseCinematic, type PlaybackQuality } from '@/data/cinematic';
 import { cn } from '@/lib/cn';
 
 export interface StageSource {
-  kind: 'video' | 'live' | 'image' | 'user-video' | 'cinematic' | 'recorded-still' | 'animated-still';
+  kind: 'video' | 'live' | 'image' | 'user-video' | 'cinematic';
   quality?: string;
-  origin?: VideoOrigin;
   offline?: boolean;
   /** Set when the video loop failed and we fell back to the live renderer. */
   fallbackReason?: string;
@@ -29,7 +28,6 @@ export interface StageProps {
   journeyActive?: boolean;
   verifiedVideo?: boolean;
   verifiedQuality?: VideoQuality;
-  verifiedSourceUrl?: string;
   profile: ProfileSettings;
   reducedMotion: boolean;
   allowLightning: boolean;
@@ -71,21 +69,13 @@ export function Stage(p: StageProps) {
 
   const visual = p.scene.visual;
   const mediaBlob = useBlobUrl(visual.kind === 'media' ? visual.blobId : null);
-  const art = chooseCinematic(p.scene, p.time, p.quality, p.profile.id, p.journeyActive,p.verifiedVideo,!!videoFailed||p.reducedMotion);
-  const recordedPoster = p.scene.recordedFootage?.poster;
-  const animatedPoster = p.scene.animatedArtwork?.poster;
-  const fallbackPoster = recordedPoster ?? animatedPoster;
+  const art = chooseCinematic(p.scene, p.time, p.quality, p.profile.id, p.journeyActive,p.verifiedVideo);
   const artPath = art && art.src !== failedArt ? art.src : undefined;
   const artReady = !!artPath && readyArt === artPath;
   const sources = useMemo(() => videoFor(p.scene, p.time), [p.scene, p.time]);
   const source = useMemo(
-    () => {
-      if(p.quality==='live'||p.quality==='cinematic'||p.journeyActive||artPath||videoFailed)return null;
-      const keepSaved=p.quality==='auto'||!navigator.onLine;
-      const saved=keepSaved&&p.verifiedSourceUrl?sources.find(s=>new URL(s.src,location.origin).href===p.verifiedSourceUrl&&canPlay(s.type)):undefined;
-      return saved??pickSource(sources,keepSaved&&p.verifiedQuality?p.verifiedQuality:p.quality,p.profile.video);
-    },
-    [sources, p.quality, p.profile.video, p.journeyActive, p.verifiedQuality,p.verifiedSourceUrl, artPath, videoFailed],
+    () => (p.quality === 'live' || p.quality === 'cinematic' || p.journeyActive || artPath || videoFailed ? null : pickSource(sources, (p.quality === 'auto' || !navigator.onLine) && p.verifiedQuality ? p.verifiedQuality : p.quality, p.profile.video)),
+    [sources, p.quality, p.profile.video, p.journeyActive, p.verifiedQuality, artPath, videoFailed],
   );
 
   // Renderer lifecycle.
@@ -109,9 +99,7 @@ export function Stage(p: StageProps) {
   }, []);
 
   // Scene / time / scenery, with a crossfade from a snapshot of the old frame.
-  const enhanced=source?.origin;
-  const sceneKey = [p.scene.id,p.time,p.scenery ?? '',artReady ? artPath : enhanced ? source?.src : 'live'].join('|');
-  useEffect(()=>{setVideoFailed(null);},[p.scene.id,p.time,p.quality,p.journeyActive]);
+  const sceneKey = [p.scene.id,p.time,p.scenery ?? '',artReady ? artPath : 'live'].join('|');
   const lastKey = useRef<string | null>(null);
   useEffect(() => {
     const r = rendererRef.current;
@@ -129,12 +117,13 @@ export function Stage(p: StageProps) {
       );
     }
     lastKey.current = sceneKey;
+    setVideoFailed(null);
     r.setScene({
-      recipe: visual.kind === 'procedural' && !artReady && !fallbackPoster && !enhanced ? visual.recipe : null,
+      recipe: visual.kind === 'procedural' && !artReady ? visual.recipe : null,
       time: p.time,
       scenery: p.scenery,
       seed: hashString(p.scene.id),
-      photoWindow: artReady && art?.window ? {width:art.width,height:art.height,rect:art.window} : enhanced?.window ? {width:1280,height:720,rect:enhanced.window} : undefined,
+      photoWindow: artReady && art?.window ? {width:art.width,height:art.height,rect:art.window} : undefined,
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [sceneKey]);
@@ -155,7 +144,7 @@ export function Stage(p: StageProps) {
       }
       url = res.offline ? res.url : null;
       setVideoUrl(res.url);
-      cb.current.onSource?.({ kind: 'video', quality: source.quality, origin: source.origin, offline: res.offline });
+      cb.current.onSource?.({ kind: 'video', quality: source.quality, offline: res.offline });
     });
     return () => {
       alive = false;
@@ -167,10 +156,8 @@ export function Stage(p: StageProps) {
   useEffect(() => {
     if (visual.kind === 'media') cb.current.onSource?.({ kind: visual.media === 'video' ? 'user-video' : 'image' });
     else if (artReady) cb.current.onSource?.({ kind: 'cinematic' });
-    else if (!source && animatedPoster) cb.current.onSource?.({ kind: 'animated-still', fallbackReason: videoFailed ?? (cb.current.scene.animatedArtwork?.photoCredit ? 'Photographic still; moving loop unavailable or unselected.' : 'Original artwork; moving rain loop unavailable or unselected.') });
-    else if (!source && recordedPoster) cb.current.onSource?.({ kind: 'recorded-still', fallbackReason: videoFailed ?? (cb.current.scene.recordedFootage?.composition ? 'Composite still; moving footage is unavailable or unselected.' : 'Actual recorded frame; moving footage is unavailable or unselected.') });
     else if (!source) cb.current.onSource?.({ kind: 'live', fallbackReason: videoFailed ?? (art && failedArt === art.src ? 'Cinematic artwork unavailable, showing the original live scene.' : undefined) });
-  }, [visual, source, videoFailed, artReady, art, failedArt, recordedPoster, animatedPoster]);
+  }, [visual, source, videoFailed, artReady, art, failedArt]);
 
   const userVideo = visual.kind === 'media' && visual.media === 'video';
   const showVideo = (!!source && !!videoUrl) || userVideo;
@@ -200,7 +187,7 @@ export function Stage(p: StageProps) {
       cb.current.onError?.("Your video couldn't be played. The file may be in a format this browser doesn't support.");
       return;
     }
-    const reason = animatedPoster ? (p.scene.animatedArtwork?.photoCredit ? 'Moving loop unavailable; showing the photograph.' : 'Moving rain loop unavailable; showing its original artwork.') : recordedPoster ? (p.scene.recordedFootage?.composition ? 'Moving footage unavailable; showing the composite still.' : 'Moving footage unavailable; showing an actual still from this recording.') : navigator.onLine ? "The video loop couldn't be played, so you're seeing the live render." : "You're offline and this video isn't downloaded, so you're seeing the live render.";
+    const reason = navigator.onLine ? "The video loop couldn't be played, so you're seeing the live render." : "You're offline and this video isn't downloaded, so you're seeing the live render.";
     setVideoFailed(reason);
     setVideoReady(false);
   };
@@ -215,9 +202,6 @@ export function Stage(p: StageProps) {
       aria-hidden
     >
       <canvas ref={bgRef} className={cn('absolute inset-0 h-full w-full', videoBg && 'invisible')} />
-      {animatedPoster && <img src={animatedPoster} alt="" data-testid="animated-poster" className="absolute inset-0 h-full w-full object-cover" />}
-      {recordedPoster && <img src={recordedPoster} alt="" data-testid="recorded-poster" className="absolute inset-0 h-full w-full object-cover" />}
-      {enhanced && !videoReady && cinematicFor(p.scene,p.time) && <img src={cinematicFor(p.scene,p.time)!.src} alt="" className="absolute inset-0 h-full w-full object-cover" />}
       {artPath && <img key={artPath} ref={artRef} src={artPath} alt="" data-testid="cinematic-art" onLoad={(e) => { lastDecodedArt.current=e.currentTarget; setReadyArt(artPath); }} onError={() => setFailedArt(artPath)} data-paused={!p.playing} className={cn('absolute inset-0 h-full w-full object-cover', artReady ? 'opacity-100' : 'opacity-0', !p.reducedMotion && p.profile.id !== 'eco' && 'cinematic-drift')} />}
       {visual.kind === 'media' && visual.media === 'image' && mediaBlob && <img src={mediaBlob} alt="" className="absolute inset-0 h-full w-full object-cover" />}
       {showVideo && videoSrc && (

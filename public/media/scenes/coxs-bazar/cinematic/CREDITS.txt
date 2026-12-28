@@ -1,8 +1,0 @@
-Actual 29 December 2024 Cox’s Bazar surf and wet beach photograph by CAPTAIN RAJU, cropped and warmly graded with authored periodic wave displacement. Original fictional AI sunset sky and distant silhouette are composited from existing art. This is simulated golden-hour motion, not recorded sunset footage. Source photo is CC0; authored sky and motion are original WindowEscape assets. No embedded audio.
-Author: CAPTAIN RAJU / Wikimedia Commons
-Source: https://commons.wikimedia.org/wiki/File:Cox%27s_Bazar_Sea_Beach_in_2024.29.jpg
-Original: https://upload.wikimedia.org/wikipedia/commons/5/5e/Cox%27s_Bazar_Sea_Beach_in_2024.29.jpg
-Source SHA256: 7c34426879ee66268d4ec58faae92060f6b075427151a99c201092fb090638a1
-License: https://creativecommons.org/publicdomain/zero/1.0/
-Source photo license: CC0 1.0. No endorsement implied.
-Render: scripts/render-cox-dhaka.py. Silent H264, 20s, 24fps; 720p and 480p.

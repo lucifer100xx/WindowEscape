@@ -1,4 +1,3 @@
-import { videoLabel } from '@/data/cinematic';
 import { cinematicFor } from '@/data/cinematic';
 import { useState, type ReactNode } from 'react';
 import { Link } from 'react-router';
@@ -368,7 +367,6 @@ export function DownloadControls({ scene }: { scene: SceneDefinition }) {
           </Button>
         </div>
       )}
-      {st==='complete'&&item?.sourceUrl&&sources.some(s=>s.origin)&&sources.some(s=>new URL(s.src,location.origin).href===item.sourceUrl&&!s.origin)&&<p className="text-xs text-mute">Your original verified loop is preserved. Remove this copy and download the cinematic motion when you want to upgrade it.</p>}
       {(st === 'downloading' || st === 'verifying' || st === 'paused') && (
         <div>
           <div className="mb-1.5 flex justify-between text-[12.5px] text-mute">
@@ -419,14 +417,10 @@ export function QualityPanel({ scene, source, onClose }: { scene: SceneDefinitio
   const sources = videoFor(scene, time);
   const art = cinematicFor(scene,time);
   const qualities = [...new Set(sources.map((s) => s.quality))];
-  const motionQualities=[...new Set(sources.filter(s=>s.origin).map(s=>s.quality))].sort((a,b)=>parseInt(a)-parseInt(b));
-  const legacyOnlyQualities=[...new Set(sources.filter(s=>!s.origin&&!motionQualities.includes(s.quality)).map(s=>s.quality))];
   const sourceText = !source
     ? '—'
     : source.kind === 'video'
-      ? `${videoLabel(scene,source.origin)}, ${source.quality}${source.offline ? ' (offline copy)' : ''}`
-      : source.kind === 'animated-still' ? (scene.animatedArtwork?.photoCredit ? 'Photographic still' : 'Original artwork (still)')
-      : source.kind === 'recorded-still' ? (scene.recordedFootage?.composition ? 'Composite still (frame from the edited loop)' : 'Recorded still (actual frame from the recording)')
+      ? `Video loop, ${source.quality}${source.offline ? ' (offline copy)' : ''}`
       : source.kind === 'cinematic'
         ? 'Cinematic view (original still with live atmosphere)'
       : source.kind === 'live'
@@ -438,10 +432,6 @@ export function QualityPanel({ scene, source, onClose }: { scene: SceneDefinitio
     <PanelShell id="panel-quality" title="Quality & offline" onClose={onClose}>
       <Group title="Now showing">
         <p className="text-sm">{sourceText}</p>
-        {source?.kind==='video'&&source.origin&&<p className="mt-2 text-xs leading-snug text-mute">{source.origin.description} {source.origin.credit&&<><a className="underline" href={source.origin.credit.sourceUrl} target="_blank" rel="noreferrer">{source.origin.credit.author}</a> · <a className="underline" href={source.origin.credit.licenseUrl} target="_blank" rel="noreferrer">{source.origin.credit.licenseLabel}</a>.</>}</p>}
-        {motionQualities.length>0&&<p className="mt-2 text-xs text-mute">Cinematic motion is available at {motionQualities.join(', ')}. {legacyOnlyQualities.length>0 && `The original ${legacyOnlyQualities.join(', ')} loop remains available. `}The original still and live renderer are still available.</p>}
-        {scene.animatedArtwork && <p className="mt-2 text-xs leading-snug text-mute">{scene.animatedArtwork.description} {scene.animatedArtwork.photoCredit && <><a className="underline" href={scene.animatedArtwork.photoCredit.sourceUrl} target="_blank" rel="noreferrer">{scene.animatedArtwork.photoCredit.author}</a> · <a className="underline" href={scene.animatedArtwork.photoCredit.licenseUrl} target="_blank" rel="noreferrer">{scene.animatedArtwork.photoCredit.licenseLabel}</a>.</>}</p>}
-        {scene.recordedFootage && <p className="mt-2 text-xs leading-snug text-mute">Actual footage: {scene.recordedFootage.location}. <a className="underline" href={scene.recordedFootage.sourceUrl} target="_blank" rel="noreferrer">{scene.recordedFootage.author}</a> · <a className="underline" href={scene.recordedFootage.licenseUrl} target="_blank" rel="noreferrer">{scene.recordedFootage.licenseLabel}</a>. {scene.recordedFootage.editDescription} {scene.recordedFootage.ambientDescription}</p>}
         {source?.fallbackReason && <p className="mt-1 text-[12.5px] text-amber">{source.fallbackReason}</p>}
       </Group>
       {scene.visual.kind === 'procedural' && (sources.length > 0 || art) && (
@@ -450,7 +440,7 @@ export function QualityPanel({ scene, source, onClose }: { scene: SceneDefinitio
             label="Playback quality"
             value={quality}
             onChange={setQuality}
-            options={[{ value: 'auto', label: 'Auto' }, ...qualities.map((q) => ({ value: q, label: q })), ...(art ? [{ value: 'cinematic' as const, label: 'Cinematic view' }] : []), { value: 'live', label: scene.recordedFootage ? (scene.recordedFootage.composition ? 'Composite still' : 'Recorded still') : scene.animatedArtwork ? (scene.animatedArtwork.photoCredit ? 'Photographic still' : 'Artwork still') : 'Live render' }]}
+            options={[{ value: 'auto', label: 'Auto' }, ...qualities.map((q) => ({ value: q, label: q })), ...(art ? [{ value: 'cinematic' as const, label: 'Cinematic view' }] : []), { value: 'live', label: 'Live render' }]}
           />
         </Group>
       )}

@@ -1,4 +1,3 @@
-import { videoLabel } from '@/data/cinematic';
 import {usePlaylist} from '@/store/playlist';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, Navigate, useNavigate, useParams } from 'react-router';
@@ -294,7 +293,6 @@ function Player({ sceneId }: { sceneId: string }) {
           quality={p.quality}
           journeyActive={p.journey.active && p.mode === 'journey'}
           verifiedVideo={dl?.status === 'complete'}
-          verifiedSourceUrl={dl?.status === 'complete' ? dl.sourceUrl : undefined}
           verifiedQuality={dl?.status === 'complete' && VIDEO_QUALITIES.includes(dl.quality as VideoQuality) ? dl.quality as VideoQuality : undefined}
           profile={profile}
           reducedMotion={reducedMotion}
@@ -353,7 +351,7 @@ function Player({ sceneId }: { sceneId: string }) {
           <div className="min-w-0 flex-1">
             <h1 className="truncate font-display text-xl md:text-2xl">{scene.title}</h1>
             <p className="truncate text-[12.5px] text-dim">
-              {source?.kind === 'video' ? `${videoLabel(scene,source.origin)} · ${source.quality}${source.offline ? ' · offline' : ''}` : source?.kind === 'animated-still' ? (scene.animatedArtwork?.photoCredit ? 'Photographic still · motion unavailable' : 'Original artwork · motion unavailable') : source?.kind === 'recorded-still' ? (scene.recordedFootage?.composition ? 'Composite still · motion unavailable' : 'Recorded still · motion unavailable') : source?.kind === 'cinematic' ? 'Cinematic view · animated still' : source?.kind === 'live' ? 'Live render' : source?.kind === 'image' ? 'Your image' : source?.kind === 'user-video' ? 'Your video' : ''}
+              {source?.kind === 'video' ? `Video loop · ${source.quality}${source.offline ? ' · offline' : ''}` : source?.kind === 'cinematic' ? 'Cinematic view · animated still' : source?.kind === 'live' ? 'Live render' : source?.kind === 'image' ? 'Your image' : source?.kind === 'user-video' ? 'Your video' : ''}
               {journeyStage && p.mode === 'journey' ? ` · ${journeyStage.label}` : ''}
             </p>
           </div>

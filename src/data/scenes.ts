@@ -17,8 +17,8 @@ const ORIGINAL = {
   attribution: 'WindowEscape contributors',
 } as const;
 
-type MediaIndex = Record<string, { thumbnail?: string; motionThumbnail?: string; video?: VideoVariant[] }>;
-const media = mediaIndex as unknown as MediaIndex;
+type MediaIndex = Record<string, { thumbnail?: string; video?: VideoVariant[] }>;
+const media = mediaIndex as MediaIndex;
 
 type SceneSeed = Omit<SceneDefinition, 'thumbnail' | 'video' | 'license' | 'visual'> & {
   recipe: RecipeId;
@@ -30,14 +30,9 @@ function scene(seed: SceneSeed): SceneDefinition {
   const def: SceneDefinition = {
     ...rest,
     visual: { kind: 'procedural', recipe },
-    thumbnail: seed.recordedFootage?.poster ?? seed.animatedArtwork?.poster ?? entry?.motionThumbnail ?? CINEMATIC_ART[seed.id]?.thumbnail ?? entry?.thumbnail ?? `/thumbs/${seed.id}.webp`,
+    thumbnail: CINEMATIC_ART[seed.id]?.thumbnail ?? entry?.thumbnail ?? `/thumbs/${seed.id}.webp`,
     license: { ...ORIGINAL, ...(CINEMATIC_ART[seed.id] ? { visuals: 'Original WindowEscape cinematic concept artwork and procedural fallback.' } : {}) },
   };
-  if (seed.recordedFootage) def.license = { visuals: `${seed.recordedFootage.composition ? "Camera footage + AI foreground" : "Real camera footage"}, ${seed.recordedFootage.licenseLabel}; ${seed.recordedFootage.editDescription}`, audio: seed.recordedFootage.ambientDescription, attribution: seed.recordedFootage.author };
-  if (seed.animatedArtwork) {
-    const credit = seed.animatedArtwork.photoCredit;
-    def.license = { visuals: credit ? `Animated photograph, ${credit.licenseLabel}; artificial motion applied, derivative under the same license.` : 'Original AI-generated photoreal artwork, with authored rain animation (not camera footage).', audio: ORIGINAL.audio, attribution: credit?.author ?? ORIGINAL.attribution };
-  }
   if (entry?.video?.length) def.video = entry.video;
   return def;
 }
@@ -101,19 +96,6 @@ export const SCENES: SceneDefinition[] = [
     time: { default: 'dusk', supported: ['dawn', 'day', 'dusk', 'night'] },
     weather: { supported: ['fog', 'rain'], defaults: { fog: 0.15 } },
     tags: ['ocean', 'beach', 'waves', 'sunset'],
-  }),
-  scene({
-    id: 'flic-en-flac-shore',
-    title: 'Flic-en-Flac Shore',
-    category: 'ocean',
-    collection: 'classic',
-    recipe: 'ocean-retreat',
-    description: 'Real waves drifting onto the shores of Flic-en-Flac, Mauritius, in daylight.',
-    recordedFootage: { author: 'Benoît Prieur', location: 'Flic-en-Flac, Mauritius', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Vagues_%C3%A0_la_plage_de_Flic-en-Flac.webm', licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/', licenseLabel: 'CC0 1.0', editDescription: 'Edited loop; original audio removed.', ambientDescription: 'Independent synthesized surf and wind; source audio removed.', poster: '/cinematic/flic-en-flac-poster.webp' },
-    audio: { tracks: ['ocean', 'wind'], defaults: mix({ ocean: 0.48, wind: 0.12 }) },
-    time: { default: 'day', supported: ['day'] },
-    weather: { supported: [], defaults: {} },
-    tags: ['ocean', 'beach', 'waves', 'real footage', 'mauritius'],
   }),
   scene({
     id: 'snowy-mountain-cottage',
@@ -201,7 +183,7 @@ export const SCENES: SceneDefinition[] = [
     category: 'ocean',
     collection: 'classic',
     recipe: 'underwater',
-    description: 'Light filtering through blue water, coral gardens and fish drifting by.',
+    description: 'Light falling through blue water, kelp swaying, fish drifting by.',
     audio: { tracks: ['brown', 'ocean', 'music'], defaults: mix({ brown: 0.4, ocean: 0.15, music: 0.25 }) },
     time: { default: 'day', supported: ['day', 'dusk'] },
     weather: { supported: ['dust'], defaults: { dust: 0.35 } },
@@ -213,9 +195,9 @@ export const SCENES: SceneDefinition[] = [
     category: 'travel',
     collection: 'classic',
     recipe: 'road-trip',
-    description: 'A quiet drive past trees, open fields and distant hills.',
+    description: 'An empty two-lane road through farmland, nowhere to be.',
     audio: { tracks: ['brown', 'wind', 'rain', 'music'], defaults: mix({ brown: 0.35, wind: 0.25, music: 0.25 }) },
-    time: { default: 'day', supported: ['dawn', 'day', 'dusk', 'night'] },
+    time: { default: 'dusk', supported: ['dawn', 'day', 'dusk', 'night'] },
     weather: { supported: ['rain', 'fog', 'condensation'], defaults: {} },
     journey: {
       vehicle: 'car',
@@ -242,38 +224,12 @@ export const SCENES: SceneDefinition[] = [
     tags: ['bengal', 'monsoon', 'rain', 'village', 'tin roof'],
   }),
   scene({
-    id: 'bengal-monsoon-veranda',
-    title: 'Monsoon Veranda · Bengal',
-    category: 'bengal',
-    collection: 'bengal',
-    recipe: 'bengal-monsoon',
-    description: 'A shelter beneath a weathered tin roof, with falling rain, lush village greenery and ripples in the courtyard. Original animated artwork.',
-    animatedArtwork: { poster: '/cinematic/bengal-monsoon-veranda.webp', description: 'Original AI-generated photoreal scene of a fictional Bangladeshi veranda, with authored falling rain, eave drips and puddle ripples. This is animated artwork, not real camera footage.' },
-    audio: { tracks: ['tin-rain', 'rain', 'wind', 'birds'], defaults: mix({ 'tin-rain': 0.55, rain: 0.26, wind: 0.10, birds: 0.04 }) },
-    time: { default: 'day', supported: ['day'] },
-    weather: { supported: [], defaults: {} },
-    tags: ['bengal', 'bangladesh', 'monsoon', 'rain', 'village', 'tin roof', 'animated artwork'],
-  }),
-  scene({
-    id: 'bengal-pond-window',
-    title: 'Village Pond · Bengal',
-    category: 'bengal',
-    collection: 'bengal',
-    recipe: 'bengal-monsoon',
-    description: 'Real white ducks glide across a green Bangladeshi pond, framed by an original weathered wooden window and banana leaf.',
-    recordedFootage: { composition: 'ai-foreground', author: 'Tanvir Rahat', location: 'Bangladesh', sourceUrl: 'https://commons.wikimedia.org/wiki/File:White_ducks_swim_in_the_pond,_Bangladesh.webm', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/', licenseLabel: 'CC BY-SA 4.0', editDescription: 'Real duck and water movement with a fictional AI-generated wooden window foreground. Cropped, color-adjusted, resized and briefly dissolved for looping. Composite clips and poster licensed CC BY-SA 4.0; no native 1080p claim.', ambientDescription: 'Independent synthesized river ripples, forest and birds; source audio removed.', poster: '/cinematic/bengal-pond-window.webp' },
-    audio: { tracks: ['river', 'birds', 'forest', 'wind'], defaults: mix({ river: 0.34, birds: 0.16, forest: 0.16, wind: 0.07 }) },
-    time: { default: 'day', supported: ['day'] },
-    weather: { supported: [], defaults: {} },
-    tags: ['bengal', 'bangladesh', 'village', 'pond', 'ducks', 'real footage', 'ai foreground'],
-  }),
-  scene({
     id: 'village-train-journey',
     title: 'Village Train Journey',
     category: 'bengal',
     collection: 'bengal',
     recipe: 'village-train',
-    description: 'Green banana leaves, countryside trees and fields beyond the open train window.',
+    description: 'Green paddy fields, palms and village ponds rolling past the open window.',
     audio: { tracks: ['train', 'wind', 'birds', 'music'], defaults: mix({ train: 0.55, wind: 0.3, birds: 0.2 }) },
     time: { default: 'day', supported: ['dawn', 'day', 'dusk'] },
     weather: { supported: ['rain', 'fog'], defaults: {} },
@@ -308,32 +264,6 @@ export const SCENES: SceneDefinition[] = [
     tags: ['bengal', 'river', 'boat', 'journey'],
   }),
   scene({
-    id: 'padma-rajshahi-riverbank',
-    title: 'Padma Riverbank · Rajshahi',
-    category: 'bengal',
-    collection: 'bengal',
-    recipe: 'padma-river',
-    description: 'A genuine overcast panorama of the broad Padma riverbank near Rajshahi, Bangladesh.',
-    recordedFootage: { author: 'Roshu Bangal', location: 'Padma River, Rajshahi, Bangladesh', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Padma_River-Bangladesh.webm', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/', licenseLabel: 'CC BY-SA 4.0', editDescription: 'Trimmed panorama, one-second crossfade, resized delivery variants and actual-frame poster; derivatives licensed CC BY-SA 4.0. Original audio removed.', ambientDescription: 'Independent synthesized river ripples, soft wind and birds; not the source recording.', poster: '/cinematic/padma-rajshahi-poster.webp' },
-    audio: { tracks: ['river', 'wind', 'birds'], defaults: mix({ river: 0.5, wind: 0.13, birds: 0.07 }) },
-    time: { default: 'day', supported: ['day'] },
-    weather: { supported: [], defaults: {} },
-    tags: ['bengal', 'bangladesh', 'rajshahi', 'river', 'real footage', 'panorama'],
-  }),
-  scene({
-    id: 'padma-twilight',
-    title: 'Padma Twilight · Rajbari',
-    category: 'bengal',
-    collection: 'bengal',
-    recipe: 'padma-river',
-    description: 'A silhouetted wooden boat and boatman beneath a vivid red-and-gold Padma twilight, with softly animated river reflections.',
-    animatedArtwork: { poster: '/cinematic/padma-twilight.webp', description: 'Genuine 2016 still photograph of the Padma in Rajbari, Bangladesh; original boat and sky retained, artificial cyclic motion applied only to the lower water. Not recorded moving footage. Edited photograph and derived video licensed CC BY-SA 4.0.', photoCredit: { author: 'Nazmulasha', sourceUrl: 'https://commons.wikimedia.org/wiki/File:The_Twilight_moment-_Great_Padma_River.jpg', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/', licenseLabel: 'CC BY-SA 4.0' } },
-    audio: { tracks: ['river', 'wind', 'forest'], defaults: mix({ river: 0.48, wind: 0.14, forest: 0.06 }) },
-    time: { default: 'dusk', supported: ['dusk'] },
-    weather: { supported: [], defaults: {} },
-    tags: ['bengal', 'bangladesh', 'rajbari', 'padma', 'river', 'boat', 'sunset', 'animated photo'],
-  }),
-  scene({
     id: 'sreemangal-tea-gardens',
     title: 'Sreemangal',
     category: 'bengal',
@@ -346,42 +276,16 @@ export const SCENES: SceneDefinition[] = [
     tags: ['bengal', 'tea', 'hills', 'mist', 'nature'],
   }),
   scene({
-    id: 'lovachora-tea-garden',
-    title: 'Lovachora Tea Garden · Sylhet',
-    category: 'bengal',
-    collection: 'bengal',
-    recipe: 'sreemangal',
-    description: 'A bamboo fence, tall shade trees and rolling tea plantations in Lovachora, Sylhet, seen through a slow animated photographic panorama.',
-    animatedArtwork: { poster: '/cinematic/lovachora-tea-garden.webp', description: 'Genuine still photograph of Lovachora, Sylhet, Bangladesh. Cropped, resized and animated with a slow artificial camera drift; not recorded moving footage. Edited photograph and derived video are licensed CC BY-SA 4.0.', photoCredit: { author: 'Shahriar Islam', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Lovachora_Tea_Garden.jpg', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/', licenseLabel: 'CC BY-SA 4.0' } },
-    audio: { tracks: ['birds', 'forest', 'wind'], defaults: mix({ birds: 0.14, forest: 0.23, wind: 0.15 }) },
-    time: { default: 'day', supported: ['day'] },
-    weather: { supported: [], defaults: {} },
-    tags: ['bengal', 'bangladesh', 'sylhet', 'lovachora', 'tea', 'nature', 'animated photo'],
-  }),
-  scene({
     id: 'coxs-bazar',
     title: "Cox's Bazar",
     category: 'bengal',
     collection: 'bengal',
     recipe: 'coxs-bazar',
-    description: 'Photographed Cox’s Bazar surf and wet sand beneath a fictional golden sunset sky, with gentle animated wave motion.',
+    description: 'The long beach at sunset, fishing boats resting on the tide line.',
     audio: { tracks: ['ocean', 'wind', 'birds'], defaults: mix({ ocean: 0.65, wind: 0.25 }) },
     time: { default: 'dusk', supported: ['day', 'dusk', 'night'] },
     weather: { supported: ['fog'], defaults: {} },
     tags: ['bengal', 'beach', 'sunset', 'ocean'],
-  }),
-  scene({
-    id: 'kochikhali-sundarbans',
-    title: 'Kochikhali · Sundarbans',
-    category: 'bengal',
-    collection: 'bengal',
-    recipe: 'padma-river',
-    description: 'A real boat-side panorama of Bangladesh’s mangrove roots, green canopy, exposed tidal mudflats and quiet river channel at Kochikhali.',
-    recordedFootage: { author: 'Yahya / Wikimedia Commons', location: 'Kochikhali, Sundarbans, Bangladesh', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Kochikhali_point,_Sundarbans.webm', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/', licenseLabel: 'CC BY-SA 4.0', editDescription: 'Selected landscape-only passage of the real recording; cropped lens edges, lightly graded, slowed camera motion and blended loop transition. 720p and 480p derived from cropped footage, licensed CC BY-SA 4.0.', ambientDescription: 'Independent synthesized river, forest, birds and wind; original source audio removed.', poster: '/cinematic/kochikhali-sundarbans.webp' },
-    audio: { tracks: ['river', 'forest', 'birds', 'wind'], defaults: mix({ river: 0.42, forest: 0.24, birds: 0.12, wind: 0.11 }) },
-    time: { default: 'day', supported: ['day'] },
-    weather: { supported: [], defaults: {} },
-    tags: ['bengal', 'bangladesh', 'sundarbans', 'mangrove', 'river', 'nature', 'real footage'],
   }),
   scene({
     id: 'winter-morning',
@@ -389,7 +293,7 @@ export const SCENES: SceneDefinition[] = [
     category: 'bengal',
     collection: 'bengal',
     recipe: 'winter-morning',
-    description: 'Fog over dew-covered fields, date palms fading into a pale sun.',
+    description: 'Fog over mustard fields, date palms fading into a pale sun.',
     audio: { tracks: ['birds', 'wind', 'forest'], defaults: mix({ birds: 0.3, wind: 0.15, forest: 0.15 }) },
     time: { default: 'dawn', supported: ['dawn', 'day'] },
     weather: { supported: ['fog', 'dust'], defaults: { fog: 0.7 } },
@@ -413,26 +317,12 @@ export const SCENES: SceneDefinition[] = [
     category: 'bengal',
     collection: 'bengal',
     recipe: 'dhaka-rain',
-    description: 'Real Dhaka rain-covered glass and blurred city lights inside a fictional warm apartment window, with gently moving droplets.',
+    description: 'Evening rain over a busy street, rickshaw lights glinting in the wet.',
     audio: { tracks: ['rain', 'city', 'thunder', 'music'], defaults: mix({ rain: 0.6, city: 0.35 }) },
     time: { default: 'dusk', supported: ['dusk', 'night'] },
     weather: { supported: ['rain', 'lightning', 'condensation', 'fog'], defaults: { rain: 0.7, condensation: 0.4 } },
     tags: ['bengal', 'city', 'rain', 'evening'],
   }),
-  scene({
-    id: 'dhanmondi-rain-window',
-    title: 'Dhanmondi Rain Window · Dhaka',
-    category: 'bengal',
-    collection: 'bengal',
-    recipe: 'dhaka-rain',
-    description: 'A real Dhaka rooftop after monsoon rain, viewed through an imaginary apartment window with a clay plant pot and animated rain on the glass.',
-    animatedArtwork: { poster: '/cinematic/dhanmondi-rain-window.webp', description: 'Genuine 2014 Dhanmondi rooftop photograph by Ibrahim Husain Meraj, cropped and color-graded; original AI-generated apartment window and authored moving rain and glass droplets. Fictional composite view, not recorded moving footage. Derived video and poster licensed CC BY-SA 3.0.', photoCredit: { author: 'Ibrahim Husain Meraj', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Buildings_and_roof_after_rain_in_Dhanmondi,_Dhaka.JPG', licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/', licenseLabel: 'CC BY-SA 3.0' } },
-    audio: { tracks: ['rain', 'city', 'wind'], defaults: mix({ rain: 0.58, city: 0.12, wind: 0.08 }) },
-    time: { default: 'day', supported: ['day'] },
-    weather: { supported: [], defaults: {} },
-    tags: ['bengal', 'bangladesh', 'dhaka', 'dhanmondi', 'monsoon', 'rain', 'city', 'animated photo', 'ai foreground'],
-  }),
-
 ];
 
 export const CATEGORIES: { id: CategoryId; label: string }[] = [
@@ -478,7 +368,7 @@ export const CURATED: CuratedCollection[] = [
     id: 'slow-journeys',
     title: 'Slow journeys',
     blurb: 'Somewhere to be, no hurry getting there.',
-    sceneIds: ['rainy-train-journey', 'village-train-journey', 'padma-river', 'padma-rajshahi-riverbank', 'countryside-road-trip', 'above-the-clouds'],
+    sceneIds: ['rainy-train-journey', 'village-train-journey', 'padma-river', 'countryside-road-trip', 'above-the-clouds'],
   },
   {
     id: 'falling-asleep',

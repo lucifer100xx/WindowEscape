@@ -16,12 +16,10 @@ export type WeatherKind = (typeof WEATHER_KINDS)[number];
 
 export const TRACK_IDS = [
   'rain',
-  'tin-rain',
   'thunder',
   'wind',
   'fireplace',
   'ocean',
-  'river',
   'train',
   'birds',
   'crickets',
@@ -64,17 +62,7 @@ export type RecipeId =
   | 'rural-night'
   | 'dhaka-rain';
 
-/** Provenance for an upgraded cinematic clip; legacy videos remain intact. */
-export interface VideoOrigin {
-  kind: 'artwork' | 'footage' | 'footage-composite' | 'photo-composite';
-  description: string;
-  credit?: { author: string; sourceUrl: string; licenseLabel: string; licenseUrl: string };
-  /** Normalized aperture of the precomposited window, for live weather. */
-  window?: [number,number,number,number];
-}
-
 export interface VideoSource {
-  origin?: VideoOrigin;
   quality: VideoQuality;
   /** Path under /media, served same-origin. */
   src: string;
@@ -103,19 +91,6 @@ export type SceneVisual =
   /** A user-imported image or video stored locally in IndexedDB. */
   | { kind: 'media'; media: 'image' | 'video'; blobId: string; fileName: string };
 
-export interface RecordedFootage {
-  /** Real video with an independently generated foreground layered over it. */
-  composition?: "ai-foreground";
-  author: string;
-  location: string;
-  sourceUrl: string;
-  licenseUrl: string;
-  licenseLabel: string;
-  editDescription: string;
-  ambientDescription: string;
-  poster: string;
-}
-
 export interface SceneDefinition {
   id: string;
   title: string;
@@ -127,10 +102,6 @@ export interface SceneDefinition {
   visual: SceneVisual;
   /** Optional pre-rendered video loops. Absent = live render only. */
   video?: VideoVariant[];
-  /** Genuine recorded footage, optionally composited with an original foreground. */
-  recordedFootage?: RecordedFootage;
-  /** Original synthetic animated image, never represented as camera footage. */
-  animatedArtwork?: { poster: string; description: string; photoCredit?: Pick<RecordedFootage, "author" | "sourceUrl" | "licenseUrl" | "licenseLabel"> };
   audio: {
     /** Tracks that belong to this scene, in mixer order. */
     tracks: TrackId[];

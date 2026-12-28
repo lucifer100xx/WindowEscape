@@ -1,5 +1,0 @@
-Real coral reef and fish in the Red Sea near Sharm el-Sheikh, Egypt, filmed by Kora27 in 2025. Native 1080p recording, selected a fish-and-coral passage, slightly slowed and color-graded, with a one-second loop dissolve. Actual underwater footage, no AI animals. Independent environmental sound; source audio removed. CC BY-SA 4.0.
-Author: Kora27 / Wikimedia Commons
-Source: https://commons.wikimedia.org/wiki/File:Korallenriff_und_Fische_im_Roten_Meer,_Ägypten_DSCF6589.webm
-License: https://creativecommons.org/licenses/by-sa/4.0/
-Source 1080p Commons transcode https://upload.wikimedia.org/wikipedia/commons/transcoded/e/ec/Korallenriff_und_Fische_im_Roten_Meer%2C_%C3%84gypten_DSCF6589.webm/Korallenriff_und_Fische_im_Roten_Meer%2C_%C3%84gypten_DSCF6589.webm.1080p.vp9.webm; silent SHA256 363d6a8c21af20f0cc366d3c8a5c9ad6aad2180ca951efc73bffd6a4534705b9. Render script scripts/render-legacy-underwater.sh.
