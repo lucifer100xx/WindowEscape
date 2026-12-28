@@ -179,15 +179,48 @@ input[type='range'].we-range:disabled {
 @keyframes we-fade-in {
   from {
     opacity: 0;
-    transform: translateY(4px);
+    transform: translateY(10px) scale(0.985);
+    filter: blur(6px);
+  }
+  60% {
+    filter: blur(0);
   }
   to {
     opacity: 1;
     transform: none;
+    filter: none;
   }
 }
 .animate-in {
-  animation: we-fade-in 0.35s var(--ease-out-soft) both;
+  animation: we-fade-in 0.55s var(--ease-out-soft) both;
+}
+
+/* Tactile, springy controls everywhere without touching layout. */
+button {
+  transition:
+    transform 0.28s var(--ease-out-soft),
+    background-color 0.28s ease,
+    color 0.28s ease,
+    border-color 0.28s ease,
+    opacity 0.28s ease,
+    box-shadow 0.28s ease;
+}
+button:active {
+  transform: scale(0.96);
+}
+.stage-glass {
+  transition:
+    background-color 0.4s ease,
+    border-color 0.4s ease,
+    box-shadow 0.4s ease;
+}
+input[type='range'].we-range::-webkit-slider-thumb {
+  transition: transform 0.25s var(--ease-out-soft), box-shadow 0.25s ease;
+}
+input[type='range'].we-range:hover::-webkit-slider-thumb,
+input[type='range'].we-range:active::-webkit-slider-thumb {
+  transform: scale(1.25);
+  box-shadow: 0 2px 10px rgb(0 0 0 / 0.45);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -213,9 +246,16 @@ input[type='range'].we-range:disabled {
   }
 }
 
-/* Cinematic artwork remains still when paused; all drift is subtle and opt-out. */
-@keyframes window-drift { 0%,100% { transform: scale(1.025) translate3d(0,0,0); } 50% { transform: scale(1.07) translate3d(-0.5%,0.15%,0); } }
-.cinematic-drift { animation: window-drift 32s ease-in-out infinite; will-change: transform; }
+/* Cinematic artwork remains still when paused; all drift is subtle and opt-out.
+   A slow multi-point Ken Burns path (push-in, pan, settle, breathe back)
+   reads as a living window instead of a mechanical zoom loop. */
+@keyframes window-drift {
+  0%, 100% { transform: scale(1.03) translate3d(0.4%, 0.2%, 0); }
+  28% { transform: scale(1.075) translate3d(-0.45%, -0.1%, 0); }
+  55% { transform: scale(1.09) translate3d(-0.7%, 0.25%, 0); }
+  78% { transform: scale(1.055) translate3d(0.1%, 0.4%, 0); }
+}
+.cinematic-drift { animation: window-drift 54s cubic-bezier(0.37, 0, 0.25, 1) infinite; will-change: transform; }
 .cinematic-drift[data-paused="true"] { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) { .cinematic-drift { animation: none !important; transform: none; } }
 [data-motion="reduce"] .cinematic-drift { animation: none !important; transform: none; }

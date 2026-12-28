@@ -6,6 +6,7 @@ import { profileSettings, safeCanvasScale, type ProfileSettings } from './profil
 import type { Canvas2D, FrameState, Layer, Palette, PrepareEnv } from './types';
 import { EMPTY_WEATHER, WeatherRenderer } from './weather';
 import { FrameLayer, type GlassRect } from './layers/frame';
+import { AtmosphereLayer } from './layers/atmosphere';
 
 export interface SceneSpec {
   /** null for user media scenes: only weather overlays are drawn. */
@@ -50,6 +51,7 @@ export class EnvironmentRenderer {
   private pal: Palette | null = null;
   private bgLayers: Layer[] = [];
   private fgLayers: Layer[] = [];
+  private atmosphere: AtmosphereLayer | null = null;
   private bgPrepared = false;
   private weather = new WeatherRenderer();
   private weatherState: WeatherState = { ...EMPTY_WEATHER };
@@ -123,6 +125,7 @@ export class EnvironmentRenderer {
       this.fg.width = Math.round(this.w * fgS);
       this.fg.height = Math.round(this.h * fgS);
       this.fgLayers.forEach((l) => l.prepare(this.env(fgS)));
+      this.atmosphere?.prepare(this.env(fgS));
       this.weather.resize(this.w, this.h, fgS, this.profile.detail);
       this.weather.setGlass(this.glass());
       this.bgPrepared = false;
@@ -167,10 +170,12 @@ export class EnvironmentRenderer {
       this.pal = recipe.palette(spec.time);
       this.bgLayers = recipe.background(spec);
       this.fgLayers = recipe.foreground(spec);
+      this.atmosphere = new AtmosphereLayer(spec.seed);
     } else {
       this.pal = BASE_PALETTES[spec.time];
       this.bgLayers = [];
       this.fgLayers = [];
+      this.atmosphere = null;
     }
     this.prepareAll();
   }
@@ -288,6 +293,9 @@ export class EnvironmentRenderer {
       this.weather.drawOutside(c, f);
       this.weather.drawGlass(c, f);
       c.restore();
+      // Cinematic atmosphere (rays/mist/motes) sits over the scenery but
+      // under the window frame; video backgrounds keep their own motion.
+      if (!this.videoBg) this.atmosphere?.draw(c, f);
       drawLayers(c, this.fgLayers, f);
       this.weather.drawInside(c, f);
     } catch (err) {
@@ -324,6 +332,8 @@ export class EnvironmentRenderer {
   private disposeLayers() {
     this.bgLayers.forEach((l) => l.dispose?.());
     this.fgLayers.forEach((l) => l.dispose?.());
+    this.atmosphere?.dispose();
+    this.atmosphere = null;
     this.bgLayers = [];
     this.fgLayers = [];
   }
@@ -398,6 +408,10 @@ export function renderStill(
     for (let i = 0; i < 40; i++) weather.update(1 / 30, f);
     weather.drawOutside(ctx, f);
     weather.drawGlass(ctx, f);
+    const atmosphere = new AtmosphereLayer(spec.seed);
+    atmosphere.prepare(env);
+    atmosphere.draw(ctx, f);
+    atmosphere.dispose();
     drawLayers(ctx, fg, f);
     weather.drawInside(ctx, f);
     weather.dispose();
