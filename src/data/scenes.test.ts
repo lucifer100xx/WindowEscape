@@ -51,7 +51,17 @@ describe('scene manifest', () => {
           expect(createHash('sha256').update(readFileSync(file)).digest('hex')).toBe(src.sha256);
           if(src.origin){
             expect(src.origin.description.length).toBeGreaterThan(20);
-            if(src.origin.kind!=='artwork')expect(src.origin.credit?.licenseUrl).toMatch(/^https:\/\/creativecommons.org\//);
+            if(src.origin.kind!=='artwork'){
+              const credit=src.origin.credit;
+              expect(credit?.author).toBeTruthy();expect(credit?.sourceUrl).toMatch(/^https:\/\//);
+              if(credit?.licenseLabel==='Public domain (NASA, US)'){
+                expect(credit.licenseUrl).toBe('https://www.nasa.gov/nasa-brand-center/images-and-media/');
+                expect(credit.author).toContain('NASA Johnson Space Center');
+              }else if(credit?.licenseLabel==='Public domain (author dedication)'){
+                expect(credit.licenseUrl).toBe('https://commons.wikimedia.org/wiki/File:Fire.ogv#Licensing');
+                expect(credit.sourceUrl).toBe('https://commons.wikimedia.org/wiki/File:Fire.ogv');
+              }else expect(credit?.licenseUrl).toMatch(/^https:\/\/creativecommons.org\//);
+            }
             if(src.origin.window){
               const [x,y,w,h]=src.origin.window;
               expect(Math.min(x,y,w,h)).toBeGreaterThanOrEqual(0);

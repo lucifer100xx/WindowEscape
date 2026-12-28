@@ -1,0 +1,5 @@
+Actual 25 May 2025 ISS astronaut time-lapse of sunlit Earth, rotated 180 degrees, cropped, gently slowed and graded behind the original fictional AI observation deck. Video courtesy of the Earth Science and Remote Sensing Unit, NASA Johnson Space Center. Actual Earth, not a real spacecraft interior; no NASA endorsement or source audio. Source U.S. public domain; original artwork separate.
+Author: NASA Johnson Space Center / Earth Science and Remote Sensing Unit
+Source: https://commons.wikimedia.org/wiki/File:ISS073-E-217037-219253-20250525-Day_-_2025-05-25_ISS073_2217_Day.webm
+License: https://www.nasa.gov/nasa-brand-center/images-and-media/
+Original NASA source: https://eol.jsc.nasa.gov/BeyondThePhotography/CrewEarthObservationsVideos/AutomaticallyGenerated/ISS073-E-217037-219253-20250525-Day.mp4 ; silent SHA256 44bb1626db415f626bf4f3a77dfda1037389b85b9e81e74d9b6a0f9451441ec6. Original 1200x800; 42–56 s crop and orientation corrected, 1.5x slow + 1 s dissolve; 720p composite, no native 1080p claim. Required NASA credit and provenance. Render scripts/render-legacy-space.py.

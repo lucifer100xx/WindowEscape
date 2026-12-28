@@ -1,0 +1,5 @@
+Actual campfire flames filmed by Cary Bass in 2007, brightness-keyed and composited onto the original fictional AI desert scene. Real flame motion, authored sand light and sparks, fictional dunes and stars; not a real desert location. Source dedicated to public domain by author; source audio removed. Live atmosphere separate.
+Author: Cary Bass / Wikimedia Commons
+Source: https://commons.wikimedia.org/wiki/File:Fire.ogv
+License: https://commons.wikimedia.org/wiki/File:Fire.ogv#Licensing
+Original https://upload.wikimedia.org/wikipedia/commons/8/8f/Fire.ogv SHA1 6ec195e5d68b22ee2bd6bab42cf56690702dc260 ; silent SHA256 bd15b7a8cb6afcb1c5db7cc3539c8e3557ea18cef57a4c964577fcfb9b380fb8. Source 480x640, cropped real flame reduced to 154x190; 0.1–9.1s slow and dissolve, brightness key motion + authored sparks, no source audio. Render scripts/render-legacy-campfire.py.

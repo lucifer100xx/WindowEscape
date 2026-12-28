@@ -195,7 +195,50 @@
     "thumbnail": "/thumbs/coxs-bazar.webp"
   },
   "desert-campfire": {
-    "thumbnail": "/thumbs/desert-campfire.webp"
+    "thumbnail": "/thumbs/desert-campfire.webp",
+    "video": [
+      {
+        "time": "night",
+        "durationSec": 20,
+        "sources": [
+          {
+            "quality": "480p",
+            "src": "/media/scenes/desert-campfire/cinematic/480p.mp4",
+            "type": "video/mp4; codecs=\"avc1.64001e\"",
+            "bytes": 2810306,
+            "sha256": "e7e27a70e57de13bf44c9032700d94af7d81ba5849235aa15274983ccc655feb",
+            "origin": {
+              "kind": "footage-composite",
+              "description": "Actual campfire flames filmed by Cary Bass in 2007, brightness-keyed and composited onto the original fictional AI desert scene. Real flame motion, authored sand light and sparks, fictional dunes and stars; not a real desert location. Source dedicated to public domain by author; source audio removed. Live atmosphere separate.",
+              "credit": {
+                "author": "Cary Bass / Wikimedia Commons",
+                "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fire.ogv",
+                "licenseLabel": "Public domain (author dedication)",
+                "licenseUrl": "https://commons.wikimedia.org/wiki/File:Fire.ogv#Licensing"
+              }
+            }
+          },
+          {
+            "quality": "720p",
+            "src": "/media/scenes/desert-campfire/cinematic/720p.mp4",
+            "type": "video/mp4; codecs=\"avc1.64001f\"",
+            "bytes": 6227772,
+            "sha256": "6082731c3496bbfc2cf141ab51d7ae717ca41a2217f1c79c0eddb7b7e67b8183",
+            "origin": {
+              "kind": "footage-composite",
+              "description": "Actual campfire flames filmed by Cary Bass in 2007, brightness-keyed and composited onto the original fictional AI desert scene. Real flame motion, authored sand light and sparks, fictional dunes and stars; not a real desert location. Source dedicated to public domain by author; source audio removed. Live atmosphere separate.",
+              "credit": {
+                "author": "Cary Bass / Wikimedia Commons",
+                "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fire.ogv",
+                "licenseLabel": "Public domain (author dedication)",
+                "licenseUrl": "https://commons.wikimedia.org/wiki/File:Fire.ogv#Licensing"
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "motionThumbnail": "/cinematic/desert-campfire-motion.webp"
   },
   "dhaka-rain": {
     "thumbnail": "/thumbs/dhaka-rain.webp"
@@ -934,7 +977,62 @@
     "motionThumbnail": "/cinematic/snowy-mountain-cottage-motion.webp"
   },
   "space-station": {
-    "thumbnail": "/thumbs/space-station.webp"
+    "thumbnail": "/thumbs/space-station.webp",
+    "video": [
+      {
+        "time": "night",
+        "durationSec": 20,
+        "sources": [
+          {
+            "quality": "480p",
+            "src": "/media/scenes/space-station/cinematic/480p.mp4",
+            "type": "video/mp4; codecs=\"avc1.64001e\"",
+            "bytes": 3132988,
+            "sha256": "4cad4e54e13e5d6442914cd6f874a39f9569c2be1b1726037a32755dfc526452",
+            "origin": {
+              "kind": "footage-composite",
+              "description": "Actual 25 May 2025 ISS astronaut time-lapse of sunlit Earth, rotated 180 degrees, cropped, gently slowed and graded behind the original fictional AI observation deck. Video courtesy of the Earth Science and Remote Sensing Unit, NASA Johnson Space Center. Actual Earth, not a real spacecraft interior; no NASA endorsement or source audio. Source U.S. public domain; original artwork separate.",
+              "credit": {
+                "author": "NASA Johnson Space Center / Earth Science and Remote Sensing Unit",
+                "sourceUrl": "https://commons.wikimedia.org/wiki/File:ISS073-E-217037-219253-20250525-Day_-_2025-05-25_ISS073_2217_Day.webm",
+                "licenseLabel": "Public domain (NASA, US)",
+                "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+              },
+              "window": [
+                0.073,
+                0.079,
+                0.855,
+                0.768
+              ]
+            }
+          },
+          {
+            "quality": "720p",
+            "src": "/media/scenes/space-station/cinematic/720p.mp4",
+            "type": "video/mp4; codecs=\"avc1.64001f\"",
+            "bytes": 7168662,
+            "sha256": "b2d307d8cc0c09727abaaa138d4b83df2e77bd037cf04a9461ef43e9db932c69",
+            "origin": {
+              "kind": "footage-composite",
+              "description": "Actual 25 May 2025 ISS astronaut time-lapse of sunlit Earth, rotated 180 degrees, cropped, gently slowed and graded behind the original fictional AI observation deck. Video courtesy of the Earth Science and Remote Sensing Unit, NASA Johnson Space Center. Actual Earth, not a real spacecraft interior; no NASA endorsement or source audio. Source U.S. public domain; original artwork separate.",
+              "credit": {
+                "author": "NASA Johnson Space Center / Earth Science and Remote Sensing Unit",
+                "sourceUrl": "https://commons.wikimedia.org/wiki/File:ISS073-E-217037-219253-20250525-Day_-_2025-05-25_ISS073_2217_Day.webm",
+                "licenseLabel": "Public domain (NASA, US)",
+                "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+              },
+              "window": [
+                0.073,
+                0.079,
+                0.855,
+                0.768
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "motionThumbnail": "/cinematic/space-station-motion.webp"
   },
   "sreemangal-tea-gardens": {
     "thumbnail": "/thumbs/sreemangal-tea-gardens.webp"
