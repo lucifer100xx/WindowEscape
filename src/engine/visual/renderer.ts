@@ -277,11 +277,11 @@ export class EnvironmentRenderer {
         if (!this.bgPrepared) this.prepareBg();
         const s=safeCanvasScale(this.w,this.h,this.profile.bgScale);
         // Slow living-camera drift over the animated scene (never a still):
-        // a gentle multi-point pan inside a slight zoom, calmer when the
-        // user prefers reduced motion.
-        const zoom=1.045;
-        const driftX=Math.sin(phase(f,0.016)*Math.PI*2)*this.w*0.014*f.motion;
-        const driftY=Math.cos(phase(f,0.011)*Math.PI*2+0.8)*this.h*0.01*f.motion;
+        // a breathing zoom with a gentle multi-sine pan — like sitting by
+        // the window and slowly looking around. Calmer under reduced motion.
+        const zoom=1.055+Math.sin(phase(f,0.009)*Math.PI*2)*0.012*f.motion;
+        const driftX=(Math.sin(phase(f,0.01)*Math.PI*2)*0.011+Math.sin(phase(f,0.0043)*Math.PI*2+1.7)*0.006)*this.w*f.motion;
+        const driftY=(Math.cos(phase(f,0.0075)*Math.PI*2+0.8)*0.008+Math.sin(phase(f,0.0037)*Math.PI*2+0.4)*0.004)*this.h*f.motion;
         this.bgCtx.imageSmoothingEnabled=true;
         this.bgCtx.imageSmoothingQuality='high';
         this.bgCtx.setTransform(s*zoom,0,0,s*zoom,(driftX-this.w*(zoom-1)/2)*s,(driftY-this.h*(zoom-1)/2)*s);

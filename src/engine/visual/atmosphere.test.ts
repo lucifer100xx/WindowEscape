@@ -31,6 +31,8 @@ function mockCtx() {
     restore: () => calls.push('restore'),
     translate: () => calls.push('translate'),
     scale: () => calls.push('scale'),
+    rotate: () => calls.push('rotate'),
+    ellipse: () => calls.push('ellipse'),
     fillRect: () => calls.push('fillRect'),
     beginPath: () => calls.push('beginPath'),
     moveTo: () => calls.push('moveTo'),

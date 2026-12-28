@@ -68,7 +68,9 @@ describe('performance profiles', () => {
     expect(detectProfile({ cores: 2, memoryGb: 8 })).toBe('eco');
     expect(detectProfile({ cores: 4, memoryGb: 8 })).toBe('balanced');
     expect(detectProfile({ cores: 12, memoryGb: 16 })).toBe('cinematic');
-    expect(detectProfile({ mobile: true, cores: 8, memoryGb: 4 })).toBe('eco');
+    expect(detectProfile({ mobile: true, cores: 8, memoryGb: 4 })).toBe('balanced');
+    expect(detectProfile({ mobile: true, cores: 8, memoryGb: 8 })).toBe('cinematic');
+    expect(detectProfile({ mobile: true, cores: 4, memoryGb: 4 })).toBe('eco');
   });
 });
 
