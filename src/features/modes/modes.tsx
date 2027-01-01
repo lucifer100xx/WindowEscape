@@ -144,6 +144,7 @@ function TodayStats() {
 function FocusSettings() {
   const config = useFocus((s) => s.config);
   const setConfig = useFocus((s) => s.setConfig);
+  const timerStatus=useFocus(s=>s.timer.status);
   const field = (key: 'work' | 'short' | 'long' | 'rounds', label: string, max: number) => (
     <label className="flex flex-col gap-1 text-[12px] text-dim">
       {label}
@@ -152,6 +153,7 @@ function FocusSettings() {
         min={1}
         max={max}
         value={config[key]}
+        disabled={timerStatus!=='idle'}
         onChange={(e) => {
           const v = Math.max(1, Math.min(max, Math.round(Number(e.target.value) || 1)));
           setConfig({ [key]: v });
@@ -163,6 +165,9 @@ function FocusSettings() {
   );
   return (
     <div className="grid grid-cols-4 gap-2">
+      <div className="col-span-4 flex flex-wrap gap-2">
+        {([{label:'Quick 15/3',work:15,short:3,long:10},{label:'Classic 25/5',work:25,short:5,long:15},{label:'Deep 50/10',work:50,short:10,long:20}]).map(({label,...preset})=><Button key={label} size="sm" variant="ghost" disabled={timerStatus!=='idle'} onClick={()=>setConfig(preset)}>{label}</Button>)}
+      </div>
       {field('work', 'Focus min', 180)}
       {field('short', 'Break', 60)}
       {field('long', 'Long', 90)}
@@ -187,11 +192,13 @@ function FocusSettings() {
 
 export function FocusOverlay({ visible }: { visible: boolean }) {
   const [settings, setSettings] = useState(false);
+  const [minimal,setMinimal]=useState(false);
   return (
     <div className="pointer-events-none absolute inset-x-0 bottom-24 top-24 z-10 flex items-start p-3 md:p-8 md:pt-4">
       <div className={cn(card, 'pointer-events-auto max-h-full w-full max-w-sm overflow-y-auto overscroll-contain transition-opacity duration-500', !visible && 'opacity-80')}>
         <FocusTimerWidget large />
-        <div className={cn('mt-5 grid transition-all duration-500', visible ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0')}>
+        {visible&&<Button size="sm" variant="ghost" className="mt-3" onClick={()=>setMinimal(v=>!v)}>{minimal?'Show focus tools':'Minimal timer'}</Button>}
+        <div className={cn('mt-5 grid transition-all duration-500', visible&&!minimal ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0')} inert={!visible||minimal}>
           <div className="overflow-hidden">
             <div className="border-t border-white/10 pt-4">
               <TaskList />

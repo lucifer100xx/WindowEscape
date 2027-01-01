@@ -6,7 +6,7 @@ import { SkyLayer } from './layers/sky';
 import { FieldLayer, RidgeLayer } from './layers/terrain';
 import { TreeLayer } from './layers/trees';
 import { WaterLayer } from './layers/water';
-import { BokehLayer, CityLayer } from './layers/city';
+import { BokehLayer, CityLayer, RickshawLayer } from './layers/city';
 import { BoatLayer, FireLayer, MistBandLayer, ParticleLayer, PlanetLayer, RoadLayer, UnderwaterLayer } from './layers/features';
 import { FrameLayer } from './layers/frame';
 
@@ -229,9 +229,9 @@ export const RECIPES: Record<RecipeId, Recipe> = {
       new SkyLayer({ horizon: 0.55, clouds: 0.85, drift: 8, seed }),
       new TreeLayer({ kinds: ['round', 'palm', 'bamboo'], base: 0.6, height: 0.13, density: 2.5, depth: 0.6, seed: seed + 1 }),
       new WaterLayer({ kind: 'pond', top: 0.63, bottom: 0.8, seed: seed + 2, flow: 2 }),
-      new TreeLayer({ kinds: ['palm'], base: 0.66, height: 0.34, density: 0.22, depth: 0.32, seed: seed + 3, ground: false }),
+      new TreeLayer({ kinds: ['palm'], base: 0.66, height: 0.34, density: 0.22, depth: 0.32, seed: seed + 3, ground: false, sway:true }),
       new FieldLayer({ kind: 'grass', top: 0.79, bottom: 1, seed: seed + 4 }),
-      new TreeLayer({ kinds: ['banana'], base: 0.9, height: 0.32, density: 0.35, depth: 0.12, seed: seed + 5, ground: false }),
+      new TreeLayer({ kinds: ['banana'], base: 0.9, height: 0.32, density: 0.35, depth: 0.12, seed: seed + 5, ground: false, sway:true }),
     ],
     foreground: () => [new FrameLayer({ style: 'veranda' })],
   },
@@ -274,7 +274,7 @@ export const RECIPES: Record<RecipeId, Recipe> = {
         new RidgeLayer({ kind: 'hill', base: 0.56, amp: 0.16, depth: 0.55, seed: seed + 2, color: tea, stripes: { ...rows, spacing: 7, width: 2 } }),
         new MistBandLayer({ y: 0.58, height: 0.16, alpha: 0.6, seed: seed + 3 }),
         new RidgeLayer({ kind: 'hill', base: 0.74, amp: 0.2, depth: 0.25, seed: seed + 4, color: tea, stripes: rows }),
-        new TreeLayer({ kinds: ['shade'], base: 0.76, height: 0.3, density: 0.5, depth: 0.28, seed: seed + 5, ground: false }),
+        new TreeLayer({ kinds: ['shade'], base: 0.76, height: 0.3, density: 0.5, depth: 0.28, seed: seed + 5, ground: false, sway:true }),
         new RidgeLayer({ kind: 'hill', base: 0.96, amp: 0.14, depth: 0.05, seed: seed + 6, color: tea, stripes: { ...rows, spacing: 18, width: 5 } }),
       ];
     },
@@ -306,7 +306,7 @@ export const RECIPES: Record<RecipeId, Recipe> = {
       new FieldLayer({ kind: 'mustard', top: 0.6, bottom: 1, seed: seed + 2 }),
       new TreeLayer({ kinds: ['round'], base: 0.66, height: 0.16, density: 0.4, depth: 0.65, seed: seed + 3, ground: false }),
       new MistBandLayer({ y: 0.63, height: 0.2, alpha: 0.7, seed: seed + 4 }),
-      new TreeLayer({ kinds: ['datepalm'], base: 0.74, height: 0.3, density: 0.3, depth: 0.42, seed: seed + 5, ground: false }),
+      new TreeLayer({ kinds: ['datepalm'], base: 0.74, height: 0.3, density: 0.3, depth: 0.42, seed: seed + 5, ground: false, sway:true }),
     ],
     foreground: () => [],
   },
@@ -342,6 +342,7 @@ export const RECIPES: Record<RecipeId, Recipe> = {
         reflect: true,
         seed: seed + 4,
       }),
+      new RickshawLayer(),
     ],
     foreground: () => [new FrameLayer({ style: 'apartment', wall: hex('#26221f'), grille: true, glow: { x: 0.1, y: 1, color: hex('#ffd59a'), strength: 0.25 } })],
   },

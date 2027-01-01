@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { CATEGORY_IDS, TIMES_OF_DAY, TRACK_IDS, WEATHER_KINDS } from '@/data/types';
+import { CATEGORY_IDS, TIMES_OF_DAY, TRACK_IDS, WEATHER_KINDS, WINDOW_LOOKS, CURTAIN_LOOKS, ROOM_LIGHTS } from '@/data/types';
 import type { SceneDefinition } from '@/data/types';
 
 /**
@@ -45,6 +45,9 @@ const scenePreset = z.object({
   time: z.enum(TIMES_OF_DAY),
   brightness: z.number().min(0.2).max(1.3),
   warmth: z.number().min(-1).max(1),
+  windowLook:z.enum(WINDOW_LOOKS).optional(),
+  curtainLook:z.enum(CURTAIN_LOOKS).optional(),
+  roomLight:z.enum(ROOM_LIGHTS).optional(),
   createdAt: z.number(),
 });
 

@@ -12,7 +12,6 @@ async function open(page: Page, id = 'midnight-library') {
 test('play starts real audio and pauses it', async ({ page }) => {
   await open(page);
   await page.getByRole('button', {name:'Quality and offline'}).click();
-  await page.getByRole('radio', {name:'Live render'}).click();
   await expect(player(page)).toHaveAttribute('data-source', 'live');
   await page.getByRole('button', {name:'Close Quality & offline'}).click();
   await page.getByRole('button', { name: 'Play (Space)' }).click();
@@ -23,6 +22,9 @@ test('play starts real audio and pauses it', async ({ page }) => {
 
 test('keyboard shortcuts work, and are ignored while typing', async ({ page }) => {
   await open(page);
+  await page.getByRole('button',{name:'Quality and offline'}).click();
+  await page.getByRole('radiogroup',{name:'Performance profile'}).getByRole('radio',{name:'Eco'}).click();
+  await page.getByRole('button',{name:'Close Quality & offline'}).click();
   await page.getByRole('button', { name: 'Play (Space)' }).click();
   await page.mouse.move(400, 300);
 
@@ -41,6 +43,7 @@ test('keyboard shortcuts work, and are ignored while typing', async ({ page }) =
   await expect(player(page)).toHaveAttribute('data-controls', 'shown');
 
   // Typing a mix name must not toggle playback or mute.
+  await page.mouse.move(550,600);
   await page.getByRole('button', { name: 'Sound mixer' }).click();
   await page.getByPlaceholder('Name this mix').fill('m m  h');
   await expect(page.getByRole('button', { name: 'Pause (Space)' })).toBeVisible();
@@ -101,14 +104,13 @@ test('lightning is off by default and only offered where the scene supports it',
   await expect(panel.getByLabel('Snow')).toHaveCount(0);
 });
 
-test('video scenes play their pre-rendered loop', async ({ page }) => {
-  await open(page, 'forest-cabin');
+test('forest cabin retains its live animated foreground',async({page})=>{
+  await open(page,'forest-cabin');
   await page.getByRole('button',{name:'Quality and offline'}).click();
-  await page.getByRole('radio',{name:'720p'}).click();
-  await expect(player(page)).toHaveAttribute('data-source', 'video');
-  await expect(page.getByTestId('scene-video')).toHaveJSProperty('readyState', 4, { timeout: 15000 }).catch(async () => {
-    expect(await page.getByTestId('scene-video').evaluate((v: HTMLVideoElement) => v.readyState)).toBeGreaterThanOrEqual(2);
-  });
+  await page.getByRole('radio',{name:'Live render'}).click();
+  await expect(player(page)).toHaveAttribute('data-source','live');
+  await expect(page.getByTestId('stage-foreground')).toBeVisible();
+  await expect(page.getByTestId('scene-video')).toHaveCount(0);
 });
 
 test('focus timer counts down on the wall clock and logs a session', async ({ page }) => {
@@ -138,15 +140,11 @@ test('player has no serious accessibility violations', async ({ page }) => {
   expect(await seriousViolations(page)).toEqual([]);
 });
 
-test('cinematic scene decodes and the original renderer is still available', async ({page})=>{
+test('original animated artwork stays live with no cinematic still', async ({page})=>{
   await open(page,'padma-river');
-  await page.getByRole('button',{name:'Quality and offline'}).click();
-  await page.getByRole('radio',{name:'Cinematic view'}).click();
-  await expect(player(page)).toHaveAttribute('data-source','cinematic');
-  await expect(page.getByTestId('cinematic-art')).toHaveJSProperty('naturalWidth',1672);
-  await expect(page.getByTestId('cinematic-art')).toHaveAttribute('data-paused','true');
-  await page.getByRole('radio',{name:'Live render'}).click();
   await expect(player(page)).toHaveAttribute('data-source','live');
+  await expect(page.getByTestId('cinematic-art')).toHaveCount(0);
+  await expect(page.getByTestId('stage-foreground')).toBeVisible();
 });
 
 test('paused journey setup has no overlapping play overlay and Depart starts playback',async({page})=>{
@@ -158,14 +156,25 @@ test('paused journey setup has no overlapping play overlay and Depart starts pla
   await expect(page.getByRole('button',{name:'Pause (Space)'})).toBeVisible();
 });
 
-test('all twenty cinematic assets decode in the real production browser',async({page})=>{
-  const index=JSON.parse(readFileSync(new URL('../../src/data/cinematic-index.json',import.meta.url),'utf8')) as Record<string,{src:string;width:number;height:number}>;
+test('animated-only production catalog contains no cinematic stills',async({page})=>{
+  const index=JSON.parse(readFileSync(new URL('../../src/data/cinematic-index.json',import.meta.url),'utf8')) as Record<string,unknown>;
+  expect(Object.keys(index)).toHaveLength(0);
   await page.goto('/');
-  const decoded=await page.evaluate(async(items)=>Promise.all(items.map(async({src,width,height})=>{
-    const img=new Image();img.src=src;await img.decode();
-    return img.naturalWidth===width&&img.naturalHeight===height;
-  })),Object.values(index));
-  expect(decoded).toHaveLength(20);expect(decoded.every(Boolean)).toBe(true);
+  await expect(page.getByTestId('cinematic-art')).toHaveCount(0);
+});
+
+test('living weather presets and manual override work in the paused player',async({page})=>{
+  await open(page,'padma-river');
+  await page.getByRole('button',{name:'Weather and light'}).click();
+  const panel=page.getByRole('dialog',{name:'Atmosphere'});
+  await panel.getByRole('button',{name:'Rain shower'}).click();
+  await expect(panel.getByLabel('Rain',{exact:true})).toHaveValue('0.72');
+  await panel.getByLabel('Let weather evolve').check();
+  await expect(panel.getByLabel('Let weather evolve')).toBeChecked();
+  await panel.getByLabel('Fog & mist',{exact:true}).fill('0.4');
+  await expect(panel.getByLabel('Let weather evolve')).not.toBeChecked();
+  await panel.getByRole('button',{name:'Soft mist'}).click();
+  await expect(panel.getByLabel('Fog & mist',{exact:true})).toHaveValue('0.58');
 });
 
 test('clock-following atmosphere is opt-in and manual choice unlinks it',async({page})=>{
@@ -176,4 +185,35 @@ test('clock-following atmosphere is opt-in and manual choice unlinks it',async({
   await expect(toggle).toBeChecked();
   await page.getByRole('radio',{name:'Dusk'}).click();
   await expect(toggle).not.toBeChecked();
+});
+
+test('personal window design persists in a named scene preset', async ({page})=>{
+  await open(page,'padma-river');
+  await page.getByRole('button',{name:'Weather and light'}).click();
+  const panel=page.getByRole('dialog',{name:'Atmosphere'});
+  await panel.getByRole('radiogroup',{name:'Window frame'}).getByRole('radio',{name:'Wood'}).click();
+  await panel.getByRole('radiogroup',{name:'Curtains'}).getByRole('radio',{name:'Drapes'}).click();
+  await panel.getByRole('radiogroup',{name:'Room lighting'}).getByRole('radio',{name:'Warm'}).click();
+  await expect(page.locator('[data-window-look="wood"]')).toHaveAttribute('data-curtain-look','drapes');
+  await panel.getByLabel('Window preset name').fill('Rainy reading nook');
+  await panel.getByRole('button',{name:'Save this setup as a preset'}).click();
+  await expect(panel.getByRole('button',{name:'Saved to Collection'})).toBeVisible();
+  await page.goto('/collection');
+  await page.getByRole('tab',{name:'Presets'}).click();
+  const preset=page.getByRole('listitem').filter({hasText:'Rainy reading nook'});
+  await preset.getByRole('button',{name:'Open'}).click();
+  await expect(page.locator('[data-window-look="wood"]')).toHaveAttribute('data-room-light','warm');
+});
+
+test('sleep timer fades and leaves a dimmed window until restored', async ({page})=>{
+  await page.clock.install();
+  await open(page,'padma-river');
+  await page.getByRole('navigation',{name:'Modes'}).getByRole('button',{name:'Sleep'}).click();
+  await page.getByRole('radiogroup',{name:'Sleep timer length'}).getByRole('radio',{name:'10m'}).click();
+  await page.getByRole('button',{name:'Start sleep timer'}).click();
+  await expect(page.getByRole('button',{name:'Pause (Space)'})).toBeVisible();
+  await page.clock.fastForward(601000);
+  await expect(page.getByText('Sleep timer finished.',{exact:false})).toBeVisible();
+  await page.getByRole('button',{name:'Restore brightness'}).click();
+  await expect(page.getByRole('button',{name:'Restore brightness'})).toHaveCount(0);
 });

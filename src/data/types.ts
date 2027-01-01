@@ -29,12 +29,24 @@ export const TRACK_IDS = [
   'white',
   'brown',
   'music',
+  'river',
+  'roof-rain',
+  'frogs',
 ] as const;
 export type TrackId = (typeof TRACK_IDS)[number];
 
 export const VIDEO_QUALITIES = ['480p', '720p', '1080p'] as const;
 export type VideoQuality = (typeof VIDEO_QUALITIES)[number];
 export type QualityPreference = 'auto' | VideoQuality;
+
+export const WINDOW_LOOKS = ['original','open','wood','modern','arched'] as const;
+export type WindowLook = (typeof WINDOW_LOOKS)[number];
+export const CURTAIN_LOOKS = ['original','hidden','drapes'] as const;
+export type CurtainLook = (typeof CURTAIN_LOOKS)[number];
+export const ROOM_LIGHTS = ['original','off','warm','cool'] as const;
+export type RoomLight = (typeof ROOM_LIGHTS)[number];
+export interface WindowDesign { windowLook: WindowLook; curtainLook: CurtainLook; roomLight: RoomLight }
+export const ORIGINAL_WINDOW: WindowDesign = {windowLook:'original',curtainLook:'original',roomLight:'original'};
 
 export type CollectionId = 'classic' | 'bengal' | 'custom';
 export type JourneyVehicle = 'train' | 'car' | 'plane' | 'boat';

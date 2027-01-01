@@ -54,6 +54,14 @@ describe('scene manifest', () => {
     }
   });
 
+  it('Bangladesh collection contains all eight Bengal experiences, with Bengali search keywords', () => {
+    const c=CURATED.find(c=>c.id==='bangladesh-windows')!;
+    expect(c.sceneIds).toHaveLength(8);
+    for(const id of c.sceneIds){
+      expect(SCENES.find(s=>s.id===id)?.collection).toBe('bengal');
+      expect(SCENES.find(s=>s.id===id)?.tags).toContain('বাংলাদেশ');
+    }
+  });
   it('every category and curated collection has scenes', () => {
     for (const c of CATEGORIES) expect(SCENES.some((s) => sceneCategories(s).includes(c.id)), c.id).toBe(true);
     for (const c of CURATED) for (const id of c.sceneIds) expect(SCENES.some((s) => s.id === id), id).toBe(true);

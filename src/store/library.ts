@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
-import type { AppMode, MixLevels, TimeOfDay, WeatherState } from '@/data/types';
+import type { AppMode, MixLevels, TimeOfDay, WeatherState, WindowDesign } from '@/data/types';
 import { storage, uid } from './persist';
 
 export interface SessionEntry {
@@ -18,7 +18,7 @@ export interface SoundPreset {
   createdAt: number;
 }
 
-export interface ScenePreset {
+export interface ScenePreset extends Partial<WindowDesign> {
   id: string;
   name: string;
   sceneId: string;

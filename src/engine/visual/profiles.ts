@@ -40,11 +40,12 @@ export interface DeviceHints {
   saveData?: boolean;
   mobile?: boolean;
   dpr?: number;
+  lowBattery?:boolean;
 }
 
 /** Pick a profile from what the browser tells us about the device. */
 export function detectProfile(h: DeviceHints): PerformanceProfile {
-  if (h.saveData) return 'eco';
+  if (h.saveData || h.lowBattery) return 'eco';
   const cores = h.cores ?? 4;
   const mem = h.memoryGb ?? 4;
   if (cores <= 2 || mem <= 2) return 'eco';
@@ -73,4 +74,27 @@ export function resolveProfile(pref: PerformancePreference): PerformanceProfile 
  * animated scene is supersampled up to this budget, then capped. */
 export function safeCanvasScale(w:number,h:number,requested:number,maxPixels=12_000_000):number{
   return Math.min(requested,Math.sqrt(maxPixels/Math.max(1,w*h)));
+}
+
+/** Frame-cost hysteresis. A slow auto-profile gets a gentler 30 fps cap;
+ * recovery requires sustained headroom, avoiding rapid oscillation. */
+export class AdaptiveFrameBudget {
+  private slow=0;
+  private fast=0;
+  private capped=false;
+  private excessive=0;
+  reset(){this.slow=0;this.fast=0;this.capped=false;this.excessive=0;}
+  get lowerResolution(){return this.excessive>=12;}
+  observe(renderMs:number){
+    if(!Number.isFinite(renderMs)||renderMs<0)return;
+    this.excessive=renderMs>34?this.excessive+1:Math.max(0,this.excessive-1);
+    if(!this.capped){
+      this.slow=renderMs>15?this.slow+1:Math.max(0,this.slow-2);
+      if(this.slow>=30){this.capped=true;this.fast=0;}
+    }else{
+      this.fast=renderMs<10?this.fast+1:0;
+      if(this.fast>=180)this.reset();
+    }
+  }
+  limit(maxFps:number){return this.capped?Math.min(30,maxFps):maxFps;}
 }

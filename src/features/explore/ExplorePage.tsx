@@ -153,7 +153,7 @@ export function ExplorePage() {
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search rain, train, ocean, Bengal…"
+            placeholder="Search rain, train, ocean, Bengal, পদ্মা…"
             aria-label="Search scenes"
             className="h-11 w-full rounded-full bg-surface pl-11 pr-10 text-sm text-text placeholder:text-mute focus:outline-none focus-visible:ring-2 focus-visible:ring-amber"
           />

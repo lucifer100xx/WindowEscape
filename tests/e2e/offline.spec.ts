@@ -3,60 +3,40 @@ import { readFileSync } from 'node:fs';
 
 const mediaIndex = JSON.parse(readFileSync(new URL('../../src/data/media-index.json', import.meta.url), 'utf8')) as Record<string, {video?: {sources: {quality: string}[]}[]}>;
 
-test('a downloaded scene is verified, then plays from the cache with the network off', async ({ page, context }) => {
-  await page.goto('/play/forest-cabin');
-  // Wait for the service worker to take control, so the app shell works offline.
-  await page.evaluate(async () => {
-    await navigator.serviceWorker.ready;
-    if (!navigator.serviceWorker.controller) await new Promise((r) => navigator.serviceWorker.addEventListener('controllerchange', r, { once: true }));
-  });
-
-  await page.getByRole('button', { name: 'Quality and offline' }).click();
-  await page.getByRole('button', { name: /Download for offline ·/ }).click();
-  await expect(page.getByText(/Downloaded and verified/)).toBeVisible({ timeout: 20000 });
-
-  await page.goto('/settings#storage');
-  await expect(page.getByText('verified', { exact: false }).first()).toBeVisible();
-
-  await context.setOffline(true);
-  await page.goto('/play/forest-cabin');
-  await expect(page.getByTestId('player')).toHaveAttribute('data-source', 'video');
-  await expect(page.getByText(/Video loop · \d+p · offline/)).toBeVisible();
-  const ready = await page.getByTestId('scene-video').evaluate(
-    (v: HTMLVideoElement) => new Promise<number>((r) => (v.readyState >= 2 ? r(v.readyState) : v.addEventListener('loadeddata', () => r(v.readyState), { once: true }))),
-  );
-  expect(ready).toBeGreaterThanOrEqual(2);
-
-  // A scene that isn't downloaded falls back to the live render rather than breaking.
-  await page.goto('/play/midnight-tokyo');
-  await page.getByRole('button',{name:'Quality and offline'}).click();
-  await page.getByRole('radio',{name:'720p'}).click();
-  await expect(page.getByTestId('player')).toHaveAttribute('data-source', 'live', { timeout: 15000 });
-  await context.setOffline(false);
-});
-
-test('removing a download clears it everywhere', async ({ page }) => {
-  await page.goto('/play/ocean-retreat');
-  await page.getByRole('button', { name: 'Quality and offline' }).click();
-  await page.getByRole('button', { name: /Download for offline ·/ }).click();
-  await expect(page.getByText(/Downloaded and verified/)).toBeVisible({ timeout: 20000 });
-  await page.getByRole('dialog').getByRole('button', { name: 'Remove' }).click();
-  await expect(page.getByRole('button', { name: /Download for offline ·/ })).toBeVisible();
-  const cached = await page.evaluate(async () => (await (await caches.open('we-media-v1')).keys()).length);
-  expect(cached).toBe(0);
-});
-
-test('bundled cinematic view is available offline and original fallback remains selectable',async({page,context})=>{
+test('all Bangladesh live windows can open offline after the shell is cached',async({page,context})=>{
   await page.goto('/play/padma-river');
   await page.evaluate(async()=>{await navigator.serviceWorker.ready;if(!navigator.serviceWorker.controller)await new Promise(r=>navigator.serviceWorker.addEventListener('controllerchange',r,{once:true}));});
   await context.setOffline(true);
-  try {
-    await page.goto('/play/padma-river');
-    await page.getByRole('button',{name:'Quality and offline'}).click();
-    await page.getByRole('radio',{name:'Cinematic view'}).click();
-    await expect(page.getByTestId('player')).toHaveAttribute('data-source','cinematic');
-    await expect(page.getByTestId('cinematic-art')).toHaveJSProperty('naturalWidth',1672);
-  } finally {await context.setOffline(false);}
+  try{
+    for(const id of ['bengal-monsoon','padma-river','sreemangal-tea-gardens','dhaka-rain','winter-morning','village-train-journey','rural-night','coxs-bazar']){
+      await page.goto('/play/'+id);
+      await expect(page.getByTestId('player')).toHaveAttribute('data-source','live');
+      await expect(page.getByTestId('stage-foreground')).toBeVisible();
+    }
+    await page.goto('/');
+    const decoded=await page.evaluate(async()=>Promise.all(['padma-river','dhaka-rain','winter-morning','forest-cabin'].map(async id=>{
+      const image=new Image();image.src='/thumbs/'+id+'.webp';await image.decode();return image.naturalWidth>0;
+    })));
+    expect(decoded.every(Boolean)).toBe(true);
+  }finally{await context.setOffline(false);}
+});
+
+test('a verified standard-quality video download can be removed',async({page,context})=>{
+  await page.goto('/play/ocean-retreat');
+  await page.evaluate(async()=>{await navigator.serviceWorker.ready;if(!navigator.serviceWorker.controller)await new Promise(r=>navigator.serviceWorker.addEventListener('controllerchange',r,{once:true}));});
+  await page.getByRole('button',{name:'Quality and offline'}).click();
+  await page.getByRole('radio',{name:'480p'}).click();
+  await page.getByRole('button',{name:/Download for offline · 480p/}).click();
+  await expect(page.getByText(/Downloaded and verified/)).toBeVisible({timeout:20000});
+  await context.setOffline(true);
+  try{
+    await page.goto('/play/ocean-retreat');
+    await expect(page.getByText(/Video loop · 480p · offline/)).toBeVisible({timeout:20000});
+  }finally{await context.setOffline(false);}
+  await page.getByRole('button',{name:'Quality and offline'}).click();
+  await page.getByRole('dialog').getByRole('button',{name:'Remove'}).click();
+  await expect(page.getByRole('button',{name:/Download for offline ·/})).toBeVisible();
+  expect(await page.evaluate(async()=>(await(await caches.open('we-media-v1')).keys()).length)).toBe(0);
 });
 
 // Every scene with a genuine native HD asset gets the same online decode

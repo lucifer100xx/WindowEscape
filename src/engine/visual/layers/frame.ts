@@ -1,3 +1,4 @@
+import type { WindowDesign } from '@/data/types';
 import { hex, mix, rgba, scale, type RGB } from '@/lib/color';
 import { mulberry32 } from '@/lib/rng';
 import { makeSurface, phase, radialGlow, releaseSurface } from '../canvas';
@@ -84,6 +85,15 @@ export class FrameLayer implements Layer {
   private floorY = 0;
 
   constructor(private o: FrameOptions) {}
+
+  /** Return an independent unprepared frame, preserving the artist's defaults. */
+  customized(design:WindowDesign):FrameLayer {
+    const o={...this.o};
+    if(design.curtainLook!=='original')o.curtains=design.curtainLook==='drapes';
+    if(design.roomLight==='off')o.glow=undefined;
+    if(design.roomLight==='warm'||design.roomLight==='cool')o.glow={x:.1,y:.95,color:hex(design.roomLight==='warm'?'#ffd59a':'#a4d8ff'),strength:.5};
+    return new FrameLayer(o);
+  }
 
   prepare(env: PrepareEnv) {
     this.dispose();
@@ -386,10 +396,15 @@ export class FrameLayer implements Layer {
       for (let i = 0; i <= 6; i++) cg.addColorStop(i / 6, rgba(scale(cloth, i % 2 ? 0.7 : 1.05)));
       ctx.fillStyle = cg;
       ctx.beginPath();
-      ctx.moveTo(x0, g.y - 30);
-      ctx.lineTo(x0 + cw, g.y - 30);
-      ctx.quadraticCurveTo(x0 + cw * (side < 0 ? 0.6 : 0.4), g.y + g.h * 0.6, x0 + cw * (side < 0 ? 0.8 : 0.2), h);
-      ctx.lineTo(x0 + (side < 0 ? 0 : cw), h);
+      const outer=side<0?x0:x0+cw;
+      const inner=(fraction:number)=>outer+(side<0?1:-1)*cw*fraction;
+      const tieY=g.y+g.h*.65;
+      ctx.moveTo(outer,g.y-30);
+      ctx.lineTo(inner(1),g.y-30);
+      // Tied-back opening: curve inward at the tie, then relax at the hem.
+      ctx.bezierCurveTo(inner(.94),g.y+g.h*.23,inner(.48),tieY-20,inner(.49),tieY);
+      ctx.bezierCurveTo(inner(.47),tieY+40,inner(.65),h-25,inner(.74),h);
+      ctx.lineTo(outer,h);
       ctx.closePath();
       ctx.fill();
     }

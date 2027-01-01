@@ -1,3 +1,4 @@
+import {livingMood, weatherMoods} from '@/engine/visual/living';
 import {clockAtmosphere} from '@/lib/platform';
 import {useLocation,useNavigate} from 'react-router';
 import {usePlaylist} from '@/store/playlist';
@@ -48,7 +49,14 @@ function useAudioSync() {
       if (s.master !== prev.master) audioEngine.setMaster(s.master);
       if (s.muted !== prev.muted) audioEngine.setMuted(s.muted);
       if (s.playing !== prev.playing) {
-        if (s.playing) audioEngine.applyMix(s.levels, 0.01);
+        if (s.playing) {
+          if(useSleep.getState().finishedDim)useSleep.getState().cancel();
+          const sleep=useSleep.getState();
+          const left=(sleep.endsAt??0)-Date.now();
+          if(sleep.endsAt&&left<=sleep.fadeMinutes*60_000&&left>0)audioEngine.sleepFade(left/1000);
+          else audioEngine.cancelSleepFade();
+          audioEngine.applyMix(s.levels, 0.01);
+        }
         void audioEngine.setPlaying(s.playing);
       }
       prev = s;
@@ -123,8 +131,9 @@ function useSessionLog() {
 function useSleepRunner() {
   useEffect(() => {
     let fading = false;
+    let fadeEnd:number|null=null;
     const id = window.setInterval(() => {
-      const { endsAt, fadeMinutes, stopAtEnd, cancel } = useSleep.getState();
+      const { endsAt, fadeMinutes, stopAtEnd, finish } = useSleep.getState();
       if (!endsAt) {
         if (fading) {
           audioEngine.cancelSleepFade();
@@ -133,16 +142,18 @@ function useSleepRunner() {
         return;
       }
       const left = endsAt - Date.now();
-      if (!fading && left <= fadeMinutes * 60_000) {
+      if ((!fading || fadeEnd!==endsAt) && left <= fadeMinutes * 60_000) {
         fading = true;
+        fadeEnd=endsAt;
         audioEngine.sleepFade(Math.max(1, left / 1000));
       }
       if (left <= 0) {
-        cancel();
+        finish();
         fading = false;
+        fadeEnd=null;
         if (stopAtEnd) {
           usePlayer.getState().setPlaying(false);
-          window.setTimeout(() => audioEngine.cancelSleepFade(), 1200);
+          window.setTimeout(() => {if(!useSleep.getState().endsAt)audioEngine.cancelSleepFade();}, 1200);
         } else {
           audioEngine.cancelSleepFade();
         }
@@ -212,6 +223,7 @@ function usePlaylistRunner(){
   const playing=usePlayer(s=>s.playing),active=usePlaylist(s=>s.active);
   const navigate=useNavigate(),location=useLocation();
   const route=useRef(location.pathname);route.current=location.pathname;
+  const navigateRef=useRef(navigate);navigateRef.current=navigate;
   useEffect(()=>{
     if(!playing||!active)return;
     let last=Date.now();
@@ -220,11 +232,11 @@ function usePlaylistRunner(){
       if(!q.active)return;
       if(p.sceneId!==q.items[q.index]?.sceneId){q.stop();return;}
       const now=Date.now(),next=q.tick((now-last)/1000);last=now;
-      if(next){if(!loadSceneById(next)){q.stop();return;}if(route.current.startsWith('/play'))navigate('/play/'+next,{replace:true});}
+      if(next){if(!loadSceneById(next)){q.stop();return;}if(route.current.startsWith('/play'))navigateRef.current('/play/'+next,{replace:true});}
       else if(!usePlaylist.getState().active){p.setPlaying(false);toast('Your playlist is complete.','success');}
     },1000);
     return()=>window.clearInterval(timer);
-  },[playing,active,navigate]);
+  },[playing,active]);
 }
 function useClockAtmosphere(){
   const id=usePlayer(s=>s.sceneId),enabled=usePlayer(s=>s.autoTime),journey=usePlayer(s=>s.journey.active);
@@ -239,6 +251,29 @@ function useClockAtmosphere(){
   },[id,enabled,journey]);
 }
 
+/** Optional, entirely simulated weather cycle; changes only while playing. */
+function useLivingWeather(){
+  const sceneId=usePlayer(s=>s.sceneId),enabled=usePlayer(s=>s.livingWeather),playing=usePlayer(s=>s.playing);
+  useEffect(()=>{
+    if(!enabled||!playing)return;
+    const scene=getScene(sceneId);
+    if(!scene||weatherMoods(scene).length<2)return;
+    const started=Date.now();
+    const update=()=>{
+      const store=usePlayer.getState();
+      if(store.sceneId!==sceneId||!store.livingWeather||!store.playing)return;
+      const mood=livingMood(scene,Date.now()-started);
+      if(mood===lastMood)return;
+      store.applyWeatherMood(scene,mood,true);
+      lastMood=mood;
+    };
+    let lastMood=livingMood(scene,0);
+    // Start from the weather the user chose; advance at the next mood boundary.
+    const timer=window.setInterval(update,10_000);
+    return()=>window.clearInterval(timer);
+  },[sceneId,enabled,playing]);
+}
+
 export function useAppRuntime() {
   useThemeSync();
   useAudioSync();
@@ -247,5 +282,6 @@ export function useAppRuntime() {
   useFocusRunner();
   usePlaylistRunner();
   useClockAtmosphere();
+  useLivingWeather();
   usePlatformIntegration();
 }

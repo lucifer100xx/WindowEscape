@@ -1,9 +1,11 @@
+import { weatherMoods, MOOD_LABELS } from '@/engine/visual/living';
 import { cinematicFor } from '@/data/cinematic';
+import {startPlayback} from '@/app/playback';
 import { useState, type ReactNode } from 'react';
 import { Link } from 'react-router';
 import { Check, Download, Pause, RotateCcw, Trash2, Volume2, VolumeX, X, Play as PlayIcon, Save } from 'lucide-react';
 import type { SceneDefinition, TimeOfDay, TrackId, WeatherKind } from '@/data/types';
-import { TRACK_IDS } from '@/data/types';
+import { TRACK_IDS, WINDOW_LOOKS, CURTAIN_LOOKS, ROOM_LIGHTS, ORIGINAL_WINDOW } from '@/data/types';
 import { TRACK_LABELS } from '@/engine/audio/tracks';
 import { sceneMixDefaults, sceneTrackIds } from '@/data/registry';
 import { usePlayer } from '@/store/player';
@@ -115,11 +117,15 @@ export function SoundPanel({ scene, onClose }: { scene: SceneDefinition; onClose
             ['Study',{rain:.25,brown:.35,fan:.15}],
             ['Relax',{ocean:.4,wind:.2,birds:.15}],
             ['Sleep',{rain:.35,brown:.2,crickets:.15}],
+            ['River',{river:.48,wind:.22,birds:.12}],
+            ['Monsoon',{rain:.35,'roof-rain':.42,wind:.16}],
+            ['Village night',{frogs:.24,crickets:.36,forest:.12}],
           ] as const).map(([name,mix])=><Button key={name} size="sm" variant="ghost" onClick={()=>setLevels(mix)}>{name}</Button>)}
         </div>
         {scene.weather.supported.includes('rain') && <label className="mt-4 flex items-center gap-2 text-sm"><input type="checkbox" checked={linkedRain} onChange={e=>setLinkedRain(e.target.checked)} className="accent-[#d6a256]" /> Link rain sound to weather intensity</label>}
       </Group>
       <Group title="Saved mixes">
+        <p className="mb-2 text-[12.5px] text-mute">Each sound is mixed independently with smooth volume transitions. New mixes stay on this device.</p>
         <form
           className="flex gap-2"
           onSubmit={(e) => {
@@ -175,6 +181,8 @@ const TIME_LABELS: Record<TimeOfDay, string> = { dawn: 'Dawn', day: 'Day', dusk:
 export function AtmospherePanel({ scene, source, reducedMotion, onClose }: { scene: SceneDefinition; source: StageSource | null; reducedMotion: boolean; onClose: () => void }) {
   const weather = usePlayer((s) => s.weather);
   const time = usePlayer((s) => s.time);
+  const livingWeather = usePlayer(s=>s.livingWeather);
+  const moods=weatherMoods(scene);
   const autoTime=usePlayer(s=>s.autoTime);
   const setAutoTime=usePlayer(s=>s.setAutoTime);
   const brightness = usePlayer((s) => s.brightness);
@@ -183,6 +191,11 @@ export function AtmospherePanel({ scene, source, reducedMotion, onClose }: { sce
   const allowLightning = useSettings((s) => s.allowLightning);
   const addScenePreset = useLibrary((s) => s.addScenePreset);
   const [saved, setSaved] = useState(false);
+  const [presetName,setPresetName]=useState('');
+  const windowLook=usePlayer(s=>s.windowLook);
+  const curtainLook=usePlayer(s=>s.curtainLook);
+  const roomLight=usePlayer(s=>s.roomLight);
+  const setWindowDesign=usePlayer(s=>s.setWindowDesign);
   const supported = scene.weather.supported;
   const hasVideoForOtherTimes = scene.video?.length && scene.time.supported.some((t) => !videoFor(scene, t).length);
 
@@ -199,6 +212,13 @@ export function AtmospherePanel({ scene, source, reducedMotion, onClose }: { sce
           ) : null}
         </Group>
       )}
+      <Group title="Living weather">
+        {moods.length > 1 ? <>
+          <div className="flex flex-wrap gap-2">{moods.map(m=><Button key={m} size="sm" variant="ghost" onClick={()=>usePlayer.getState().applyWeatherMood(scene,m)}>{MOOD_LABELS[m]}</Button>)}</div>
+          <label className="mt-3 flex items-center gap-2 text-sm"><input type="checkbox" checked={livingWeather} onChange={e=>usePlayer.getState().setLivingWeather(e.target.checked)} className="accent-[#d6a256]" /> Let weather evolve</label>
+          <p className="mt-2 text-[12.5px] leading-snug text-mute">Simulated weather changes gently every few minutes while playing. Manual weather changes stop the cycle; lightning is always manual.</p>
+        </> : <p className="text-sm text-mute">This scene keeps its original atmosphere.</p>}
+      </Group>
       <Group title="Weather & effects">
         {supported.length === 0 && <p className="text-sm text-mute">This scene has no weather effects.</p>}
         {supported
@@ -241,14 +261,25 @@ export function AtmospherePanel({ scene, source, reducedMotion, onClose }: { sce
           format={(v) => (Math.abs(v) < 0.05 ? 'Neutral' : v > 0 ? 'Warm' : 'Cool')}
         />
       </Group>
+      <Group title="Your window" aside={<button type="button" className="text-sm text-dim" onClick={()=>setWindowDesign(ORIGINAL_WINDOW)}>Reset window</button>}>
+        <Segmented label="Window frame" value={windowLook} onChange={windowLook=>setWindowDesign({windowLook})} options={WINDOW_LOOKS.map(value=>({value,label:{original:'Original',open:'Open',wood:'Wood',modern:'Modern',arched:'Arched'}[value]}))}/>
+        {windowLook!=='open'&&<>
+          <p className="mt-3 mb-1 text-sm text-dim">Curtains</p>
+          <Segmented label="Curtains" value={curtainLook} onChange={curtainLook=>setWindowDesign({curtainLook})} options={CURTAIN_LOOKS.map(value=>({value,label:{original:'Original',hidden:'Hidden',drapes:'Drapes'}[value]}))}/>
+          <p className="mt-3 mb-1 text-sm text-dim">Room lighting</p>
+          <Segmented label="Room lighting" value={roomLight} onChange={roomLight=>setWindowDesign({roomLight})} options={ROOM_LIGHTS.map(value=>({value,label:{original:'Original',off:'Off',warm:'Warm',cool:'Cool'}[value]}))}/>
+          <p className="mt-2 text-[12.5px] text-mute">Choose a frame to add curtains and room light to an open landscape.</p>
+        </>}
+      </Group>
       <Group title="Presets">
+        <input value={presetName} onChange={e=>{setPresetName(e.target.value);setSaved(false)}} placeholder="Name your window" aria-label="Window preset name" maxLength={60} className="mb-2 w-full rounded-full bg-white/10 px-4 py-2 text-sm"/>
         <Button
           size="sm"
           variant="ghost"
           onClick={() => {
             const s = usePlayer.getState();
             addScenePreset({
-              name: `${scene.title} · ${TIME_LABELS[s.time]}`,
+              name: presetName || `${scene.title} · ${TIME_LABELS[s.time]}`,
               sceneId: scene.id,
               levels: s.levels,
               master: s.master,
@@ -256,6 +287,7 @@ export function AtmospherePanel({ scene, source, reducedMotion, onClose }: { sce
               time: s.time,
               brightness: s.brightness,
               warmth: s.warmth,
+              windowLook:s.windowLook,curtainLook:s.curtainLook,roomLight:s.roomLight,
             });
             setSaved(true);
           }}
@@ -275,6 +307,7 @@ export function SleepTimerControls({ compact }: { compact?: boolean }) {
   const active = !!s.endsAt;
   return (
     <div className="flex flex-col gap-3">
+      {s.finishedDim && <div className="rounded-xl bg-white/5 p-3 text-sm"><p>Sleep timer finished. Your window stays dim until you return.</p><Button className="mt-2" size="sm" variant="ghost" onClick={s.cancel}>Restore brightness</Button></div>}
       {active ? (
         <div className="flex items-center justify-between gap-4">
           <div>
@@ -295,7 +328,7 @@ export function SleepTimerControls({ compact }: { compact?: boolean }) {
             label="Sleep timer length"
             value={String(s.minutes)}
             onChange={(v) => s.configure({ minutes: Number(v) })}
-            options={[15, 30, 45, 60, 90].map((m) => ({ value: String(m), label: `${m}m` }))}
+            options={[10, 15, 30, 45, 60, 90, 120].map((m) => ({ value: String(m), label: `${m}m` }))}
           />
           {!compact && (
             <>
@@ -304,7 +337,7 @@ export function SleepTimerControls({ compact }: { compact?: boolean }) {
               <Toggle label="Dim the screen gradually" checked={s.dim} onChange={(v) => s.configure({ dim: v })} />
             </>
           )}
-          <Button variant="primary" onClick={s.start}>
+          <Button variant="primary" onClick={()=>{s.start();if(!usePlayer.getState().playing)startPlayback();}}>
             Start sleep timer
           </Button>
         </>
@@ -456,7 +489,7 @@ export function QualityPanel({ scene, source, onClose }: { scene: SceneDefinitio
             { value: 'cinematic', label: 'Cinematic' },
           ]}
         />
-        <p className="mt-2 text-[12.5px] leading-snug text-mute">{perf === 'auto' ? 'Chosen for this device automatically.' : PROFILE_LABELS[perf].hint}</p>
+        <p className="mt-2 text-[12.5px] leading-snug text-mute">{perf === 'auto' ? 'Adapts to device capability, low battery and slow frames.' : PROFILE_LABELS[perf].hint}</p>
       </Group>
       <Group title="Offline">
         <DownloadControls scene={scene} />

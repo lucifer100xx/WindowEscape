@@ -15,6 +15,9 @@ export const TRACK_LABELS: Record<TrackId, string> = {
   white: 'White noise',
   brown: 'Brown noise',
   music: 'Music',
+  river: 'River water',
+  'roof-rain': 'Tin-roof rain',
+  frogs: 'Pond frogs',
 };
 
 /** Perceived loudness trim per stem so equal slider positions sound balanced. */
@@ -33,4 +36,7 @@ export const TRACK_TRIM: Record<TrackId, number> = {
   white: 0.35,
   brown: 0.7,
   music: 0.6,
+  river: .7,
+  'roof-rain': .65,
+  frogs: .5,
 };

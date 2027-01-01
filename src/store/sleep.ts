@@ -10,9 +10,11 @@ interface SleepState {
   dim: boolean;
   endsAt: number | null;
   startedAt: number | null;
+  finishedDim: boolean;
   configure: (p: Partial<Pick<SleepState, 'minutes' | 'fadeMinutes' | 'stopAtEnd' | 'dim'>>) => void;
   start: () => void;
   cancel: () => void;
+  finish: () => void;
 }
 
 export const useSleep = create<SleepState>()(
@@ -24,9 +26,15 @@ export const useSleep = create<SleepState>()(
       dim: true,
       endsAt: null,
       startedAt: null,
-      configure: (p) => set(p),
-      start: () => set({ startedAt: Date.now(), endsAt: Date.now() + get().minutes * 60_000 }),
-      cancel: () => set({ endsAt: null, startedAt: null }),
+      finishedDim:false,
+      configure: (p) => set(s=>{
+        const next={...s,...p};
+        const minutes=Math.max(5,Math.min(180, next.minutes));
+        return {...p,minutes,fadeMinutes:Math.max(1,Math.min(20,minutes,next.fadeMinutes))};
+      }),
+      start: () => {const now=Date.now();set({ startedAt: now, endsAt: now + get().minutes * 60_000,finishedDim:false });},
+      cancel: () => set({ endsAt: null, startedAt: null,finishedDim:false }),
+      finish: () => set(s=>({endsAt:null,startedAt:null,finishedDim:s.dim&&s.stopAtEnd})),
     }),
     { name: 'we-sleep', storage, version: 1, partialize: (s) => ({ minutes: s.minutes, fadeMinutes: s.fadeMinutes, stopAtEnd: s.stopAtEnd, dim: s.dim }) },
   ),

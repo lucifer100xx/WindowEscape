@@ -128,6 +128,23 @@ export class WaterLayer implements Layer {
       ctx.stroke();
     }
 
+    // Tiny expanding impact rings turn smooth ponds and rivers into living
+    // rain surfaces. Deterministic phases preserve loop seams.
+    if (f.rain > .01 && this.o.kind !== 'ocean') {
+      const limit = Math.min(this.ripples.length, Math.ceil(72 * f.detail));
+      ctx.beginPath();
+      for (let i=0; i<limit; i++) {
+        const r=this.ripples[i]!;
+        const age=(phase(f,.65+r.rate)+r.off)%1;
+        const x=r.x*this.w, y=this.y0+r.y*hh;
+        const rx=(.7+age*(5+r.y*13))*f.rain;
+        ctx.moveTo(x+rx,y);
+        ctx.ellipse(x,y,rx,rx*(.22+r.y*.18),0,0,Math.PI*2);
+      }
+      ctx.strokeStyle=rgba(light,.24*f.rain*(.45+p.light*.55));
+      ctx.lineWidth=.8;
+      ctx.stroke();
+    }
     // Breaking waves rolling towards the viewer.
     const waves = this.o.waves ?? 0;
     if (waves > 0) {

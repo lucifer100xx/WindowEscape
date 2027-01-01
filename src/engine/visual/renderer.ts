@@ -1,9 +1,11 @@
-import type { RecipeId, TimeOfDay, WeatherState } from '@/data/types';
+import { hex } from '@/lib/color';
+import { ORIGINAL_WINDOW, type WindowDesign, type RecipeId, type TimeOfDay, type WeatherState } from '@/data/types';
 import { phase } from './canvas';
 import { BASE_PALETTES } from './palettes';
 import { getRecipe } from './recipes';
-import { profileSettings, safeCanvasScale, type ProfileSettings } from './profiles';
+import { AdaptiveFrameBudget, profileSettings, safeCanvasScale, type ProfileSettings } from './profiles';
 import type { Canvas2D, FrameState, Layer, Palette, PrepareEnv } from './types';
+import { blendWeather } from './living';
 import { EMPTY_WEATHER, WeatherRenderer } from './weather';
 import { FrameLayer, type GlassRect } from './layers/frame';
 import { AtmosphereLayer } from './layers/atmosphere';
@@ -14,6 +16,7 @@ export interface SceneSpec {
   time: TimeOfDay;
   scenery?: string;
   seed: number;
+  design?: WindowDesign;
   photoWindow?: {width:number;height:number;rect:[number,number,number,number]};
 }
 
@@ -25,6 +28,7 @@ export interface RendererOptions {
   fg: HTMLCanvasElement;
   profile?: ProfileSettings;
   reducedMotion?: boolean;
+  adaptive?:boolean;
 }
 
 function flickerAt(f: FrameState): number {
@@ -46,6 +50,7 @@ export class EnvironmentRenderer {
   private bgCtx: CanvasRenderingContext2D;
   private fgCtx: CanvasRenderingContext2D;
   private profile: ProfileSettings;
+  private requestedProfile:ProfileSettings;
   private reduced: boolean;
   private spec: SceneSpec | null = null;
   private pal: Palette | null = null;
@@ -55,6 +60,7 @@ export class EnvironmentRenderer {
   private bgPrepared = false;
   private weather = new WeatherRenderer();
   private weatherState: WeatherState = { ...EMPTY_WEATHER };
+  private weatherTarget: WeatherState = { ...EMPTY_WEATHER };
   private videoBg = false;
   private playing = false;
   private speed = 1;
@@ -62,6 +68,9 @@ export class EnvironmentRenderer {
   private w = 0;
   private h = 0;
   private raf = 0;
+  private started=false;
+  private adaptive=false;
+  private frameBudget=new AdaptiveFrameBudget();
   private last = 0;
   private lastDraw = 0;
   private dirty = true;
@@ -70,7 +79,9 @@ export class EnvironmentRenderer {
   private disposed = false;
   private onVisibility = () => {
     this.last = performance.now();
-    this.dirty = true;
+    if(document.hidden){
+      cancelAnimationFrame(this.raf);this.raf=0;
+    }else this.markDirty();
   };
   /** Called when lightning strikes, so the sound engine can answer with thunder. */
   onLightning?: (power: number) => void;
@@ -86,7 +97,9 @@ export class EnvironmentRenderer {
     this.bgCtx = bgCtx;
     this.fgCtx = fgCtx;
     this.profile = opts.profile ?? profileSettings('balanced');
+    this.requestedProfile=this.profile;
     this.reduced = !!opts.reducedMotion;
+    this.adaptive=!!opts.adaptive;
     this.weather.onStrike = (p) => this.onLightning?.(p);
     this.weather.lightningAllowed = !this.reduced;
     const parent = this.fg.parentElement;
@@ -130,7 +143,7 @@ export class EnvironmentRenderer {
       this.weather.setGlass(this.glass());
       this.bgPrepared = false;
       if (!this.videoBg) this.prepareBg();
-      this.dirty = true;
+      this.markDirty();
     } catch (err) {
       this.onError?.(err);
     }
@@ -161,7 +174,7 @@ export class EnvironmentRenderer {
 
   setScene(spec: SceneSpec) {
     const same =
-      this.spec && this.spec.recipe === spec.recipe && this.spec.time === spec.time && this.spec.scenery === spec.scenery && this.spec.seed === spec.seed;
+      this.spec && this.spec.recipe === spec.recipe && this.spec.time === spec.time && this.spec.scenery === spec.scenery && this.spec.seed === spec.seed && JSON.stringify(this.spec.design)===JSON.stringify(spec.design) && JSON.stringify(this.spec.photoWindow)===JSON.stringify(spec.photoWindow);
     if (same) return;
     this.disposeLayers();
     this.spec = spec;
@@ -177,13 +190,24 @@ export class EnvironmentRenderer {
       this.fgLayers = [];
       this.atmosphere = null;
     }
+    const design=spec.design??ORIGINAL_WINDOW;
+    if(design.windowLook!=='original'){
+      this.fgLayers=this.fgLayers.filter(l=>!(l instanceof FrameLayer));
+      if(design.windowLook!=='open'){
+        const style=design.windowLook==='wood'?'cabin':design.windowLook==='modern'?'apartment':'arched';
+        this.fgLayers.push(new FrameLayer({style,wall:hex(style==='apartment'?'#324249':'#6e5038')}).customized(design));
+      }
+    }else if(design.curtainLook!=='original'||design.roomLight!=='original'){
+      this.fgLayers=this.fgLayers.map(l=>l instanceof FrameLayer?l.customized(design):l);
+    }
     this.prepareAll();
   }
 
   setWeather(state: WeatherState) {
-    this.weatherState = { ...state };
-    this.weather.set(state);
-    this.dirty = true;
+    this.weatherTarget = { ...state };
+    if (!this.playing || this.reduced) this.weatherState = { ...state };
+    this.weather.set(this.weatherState);
+    this.markDirty();
   }
 
   setVideoBackground(on: boolean) {
@@ -197,58 +221,84 @@ export class EnvironmentRenderer {
     } else if (this.spec) {
       this.prepareBg();
     }
-    this.dirty = true;
+    this.markDirty();
   }
 
   setPlaying(p: boolean) {
     this.playing = p;
     this.last = performance.now();
-    this.dirty = true;
+    this.markDirty();
   }
 
   setSpeed(s: number) {
     this.speed = s;
+    this.markDirty();
   }
 
   setProfile(p: ProfileSettings) {
+    if(this.requestedProfile===p)return;
+    this.requestedProfile=p;
     this.profile = p;
+    this.frameBudget.reset();
     this.prepareAll();
   }
 
   setReducedMotion(r: boolean) {
     this.reduced = r;
     this.weather.lightningAllowed = !r;
-    this.dirty = true;
+    this.markDirty();
   }
 
   /** Strike lightning immediately (used by tests and the thunder button). */
   strike() {
     this.weather.strike(1);
+    this.markDirty();
   }
 
+  setAdaptive(enabled:boolean){
+    this.adaptive=enabled;this.frameBudget.reset();
+    if(!enabled&&this.profile!==this.requestedProfile){this.profile=this.requestedProfile;this.prepareAll();}
+    this.markDirty();
+  }
+
+  private markDirty(){this.dirty=true;this.requestFrame();}
+  private requestFrame(){
+    if(this.started&&!this.disposed&&!this.raf&&!document.hidden)this.raf=requestAnimationFrame(this.tick);
+  }
+  private tick=(now:number)=>{
+    this.raf=0;
+    if(this.disposed||!this.started||document.hidden)return;
+    const fps=this.adaptive?this.frameBudget.limit(this.profile.maxFps):this.profile.maxFps;
+    if(now-this.lastDraw<1000/fps-2){this.requestFrame();return;}
+    const dt=Math.min(.25,Math.max(0,(now-this.last)/1000));
+    this.last=now;
+    if(!this.playing&&!this.dirty)return;
+    if(this.videoBg&&!this.fgLayers.length&&!Object.values(this.weatherState).some(v=>v>.01)&&!Object.values(this.weatherTarget).some(v=>v>.01)&&!this.dirty)return;
+    this.lastDraw=now;
+    if(this.playing)this.t+=dt;
+    const began=performance.now();
+    this.frame(this.playing?dt:0);
+    this.dirty=false;
+    if(this.adaptive&&this.playing&&this.profile.maxFps>30){
+      this.frameBudget.observe(performance.now()-began);
+      // Real software-rendering stalls need a lower pixel budget, not merely
+      // a 30fps cap. Downshift each tier at most once until profile changes.
+      if(this.frameBudget.lowerResolution&&this.profile.id!=='eco'){
+        this.profile=profileSettings(this.profile.id==='cinematic'?'balanced':'eco');
+        this.frameBudget.reset();
+        this.prepareAll();
+      }
+    }
+    if(this.playing)this.requestFrame();
+  };
+
   start() {
-    if (this.raf) return;
-    this.last = performance.now();
-    const loop = (now: number) => {
-      if (this.disposed) return;
-      this.raf = requestAnimationFrame(loop);
-      const minGap = 1000 / this.profile.maxFps - 2;
-      if (now - this.lastDraw < minGap) return;
-      const dt = Math.min(0.25, (now - this.last) / 1000);
-      this.last = now;
-      if (!this.playing && !this.dirty) return;
-      if(this.videoBg&&!this.fgLayers.length&&!Object.values(this.weatherState).some(v=>v>0.01)&&!this.dirty)return;
-      this.lastDraw = now;
-      if (this.playing) this.t += dt;
-      this.frame(this.playing ? dt : 0);
-      this.dirty = false;
-    };
-    this.raf = requestAnimationFrame(loop);
+    if(this.started)return;
+    this.started=true;this.last=performance.now();this.requestFrame();
   }
 
   stop() {
-    cancelAnimationFrame(this.raf);
-    this.raf = 0;
+    this.started=false;cancelAnimationFrame(this.raf);this.raf=0;
   }
 
   frameState(dt: number): FrameState {
@@ -272,6 +322,8 @@ export class EnvironmentRenderer {
   private frame(dt: number) {
     if (!this.pal || !this.spec) return;
     try {
+      this.weatherState = dt > 0 && !this.reduced ? blendWeather(this.weatherState,this.weatherTarget,dt) : {...this.weatherTarget};
+      this.weather.set(this.weatherState);
       const f = this.frameState(dt);
       if (!this.videoBg) {
         if (!this.bgPrepared) this.prepareBg();
@@ -287,7 +339,7 @@ export class EnvironmentRenderer {
         this.bgCtx.setTransform(s*zoom,0,0,s*zoom,(driftX-this.w*(zoom-1)/2)*s,(driftY-this.h*(zoom-1)/2)*s);
         drawLayers(this.bgCtx, this.bgLayers, f);
       }
-      if (dt > 0) this.weather.update(dt, f);
+      this.weather.update(dt, f);
       const fs=safeCanvasScale(this.w,this.h,this.profile.fgScale);
       const c = this.fgCtx;
       c.setTransform(1, 0, 0, 1, 0, 0);

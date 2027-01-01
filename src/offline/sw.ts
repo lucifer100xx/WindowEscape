@@ -7,7 +7,7 @@ import { clientsClaim } from 'workbox-core';
 
 declare const self: ServiceWorkerGlobalScope & { __WB_MANIFEST: (string | { url: string; revision: string | null })[] };
 
-// App shell: HTML, JS, CSS, fonts and icons. Scene media is never precached.
+// App shell and original previews: HTML, JS, CSS, fonts, icons, small thumbnails. Large media is never precached.
 precacheAndRoute(self.__WB_MANIFEST);
 cleanupOutdatedCaches();
 clientsClaim();

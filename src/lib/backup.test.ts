@@ -49,3 +49,11 @@ describe('scene config export', () => {
     expect(() => sceneToConfig({ ...s, visual: { kind: 'procedural', recipe: 'forest-cabin' } })).toThrow();
   });
 });
+
+it('round-trips personalized window appearance and accepts old presets without appearance fields',()=>{
+  const preset={id:'1',name:'My river',sceneId:'padma-river',levels:{},master:.8,weather:{rain:0,snow:0,fog:0,lightning:0,condensation:0,dust:0},time:'day',brightness:1,warmth:0,createdAt:1};
+  const data={kind:BACKUP_KIND,version:1,exportedAt:1,settings:{},library:{favorites:[],soundPresets:[],scenePresets:[preset,{...preset,id:'2',windowLook:'wood',curtainLook:'drapes',roomLight:'warm'}]}};
+  const parsed=parseJson(JSON.stringify(data),backupSchema,'backup');
+  expect(parsed.library.scenePresets[0]?.windowLook).toBeUndefined();
+  expect(parsed.library.scenePresets[1]).toMatchObject({windowLook:'wood',curtainLook:'drapes',roomLight:'warm'});
+});

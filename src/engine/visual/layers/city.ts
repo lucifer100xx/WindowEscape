@@ -248,3 +248,45 @@ export class BokehLayer implements Layer {
     this.sprites = [];
   }
 }
+
+/** A quiet, original hand-drawn Dhaka street silhouette: two passing cycle
+ * rickshaws with painted hoods, wheel rotation and wet-street reflections. */
+export class RickshawLayer implements Layer {
+  prepare(_env:PrepareEnv) {}
+  draw(ctx:Canvas2D,f:FrameState) {
+    const {w,h,palette:p}=f;
+    const size=Math.min(w*.15,h*.12);
+    for(let i=0;i<2;i++){
+      const age=(phase(f,.012+i*.008)+i*.48)%1;
+      const direction=i===0?1:-1;
+      const x=(direction===1?age:1-age)*(w+size*3)-size*1.5;
+      const y=h*(.80+i*.045),s=size*(.75+i*.24);
+      ctx.save();
+      ctx.translate(x,y);
+      ctx.scale(direction*s,s);
+      ctx.fillStyle=rgba(hex(i===0?'#789e78':'#b9715a'),.16*f.rain);
+      ctx.beginPath();ctx.ellipse(.05,.13,.5,.08,0,0,Math.PI*2);ctx.fill();
+      ctx.strokeStyle=rgba(mix(p.land,hex('#252b2b'),.4),.95);
+      ctx.lineWidth=.035;
+      for(const wx of [-.35,.34]){
+        ctx.beginPath();ctx.arc(wx,0,.17,0,Math.PI*2);ctx.stroke();
+        for(let k=0;k<5;k++){
+          const a=phase(f,1.1)*Math.PI*2+k*Math.PI/5;
+          ctx.beginPath();ctx.moveTo(wx-.16*Math.cos(a),-.16*Math.sin(a));ctx.lineTo(wx+.16*Math.cos(a),.16*Math.sin(a));ctx.stroke();
+        }
+      }
+      ctx.beginPath();ctx.moveTo(-.35,0);ctx.lineTo(-.1,-.34);ctx.lineTo(.34,0);ctx.lineTo(-.35,0);ctx.stroke();
+      ctx.fillStyle=rgba(hex('#3c6b4c'),.88);ctx.fillRect(-.48,-.31,.37,.23);
+      ctx.fillStyle=rgba(hex(i===0?'#ab765e':'#85946b'),.92);
+      ctx.beginPath();ctx.moveTo(-.51,-.31);ctx.quadraticCurveTo(-.52,-.79,-.08,-.63);ctx.lineTo(-.06,-.32);ctx.closePath();ctx.fill();
+      ctx.strokeStyle=rgba(hex('#d9b98b'),.7);ctx.lineWidth=.015;
+      ctx.beginPath();ctx.moveTo(-.46,-.43);ctx.quadraticCurveTo(-.29,-.64,-.1,-.49);ctx.stroke();
+      ctx.fillStyle=rgba(mix(p.land,hex('#b69777'),.35),.95);
+      ctx.beginPath();ctx.arc(.15,-.61,.08,0,Math.PI*2);ctx.fill();
+      ctx.strokeStyle=rgba(hex('#5b7169'),.9);ctx.lineWidth=.09;ctx.lineCap='round';
+      ctx.beginPath();ctx.moveTo(.14,-.48);ctx.lineTo(.11,-.3);ctx.lineTo(.29,-.02);ctx.stroke();
+      ctx.lineWidth=.035;ctx.beginPath();ctx.moveTo(.15,-.48);ctx.lineTo(.31,-.39);ctx.lineTo(.37,-.3);ctx.stroke();
+      ctx.restore();
+    }
+  }
+}

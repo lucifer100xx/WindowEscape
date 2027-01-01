@@ -479,6 +479,42 @@ const music: Gen = (sr, rand) => {
   );
 };
 
+/** Quiet lapping rather than surf: low current plus soft irregular water taps. */
+const river: Gen = (sr,rand) => normalize(bakeLoop(sr,18,2,(l,r,n)=>{
+  const a=pinkSource(rand),b=pinkSource(rand),body=brownSource(rand);
+  const al=new Biquad(sr,'lowpass',1600),br=new Biquad(sr,'lowpass',1750),low=new Biquad(sr,'lowpass',180);
+  const sw=smoothMod(rand,n,5);
+  for(let i=0;i<l.length;i++){
+    const gain=.34+.18*sw(i%n),base=low.process(body())*.42;
+    l[i]=al.process(a())*gain+base;r[i]=br.process(b())*gain+base;
+  }
+  for(let i=0;i<95;i++)addBurst(l,r,sr,rand,Math.floor(rand()*l.length),{
+    amp:.04+rand()*.065,decay:.012+rand()*.025,freq:420+rand()*900,q:.6,pan:rand()*2-1
+  });
+}),.68);
+
+/** Short non-tonal impacts on a metal veranda roof. */
+const roofRain: Gen = (sr,rand) => normalize(bakeLoop(sr,16,1.5,(l,r,n)=>{
+  const a=pinkSource(rand),b=pinkSource(rand);
+  const al=new Biquad(sr,'bandpass',950,.7),br=new Biquad(sr,'bandpass',1100,.8),sw=smoothMod(rand,n,6);
+  for(let i=0;i<l.length;i++){
+    const gain=.14+.06*sw(i%n);l[i]=al.process(a())*gain;r[i]=br.process(b())*gain;
+  }
+  for(let i=0;i<900;i++)addBurst(l,r,sr,rand,Math.floor(rand()*l.length),{
+    amp:.06+rand()*.14,decay:.003+rand()*.011,freq:1200+rand()*2400,q:1.5+rand()*2,pan:rand()*2-1
+  });
+}),.68);
+
+/** Sparse animal-like croaks: modulated noise pulses, not a melody. */
+const frogs: Gen = (sr,rand) => normalize(bakeLoop(sr,24,2,(l,r)=>{
+  for(let i=0;i<22;i++){
+    const begin=Math.floor(rand()*l.length),count=1+Math.floor(rand()*3),pan=rand()*1.6-.8;
+    for(let c=0;c<count;c++){
+      addBurst(l,r,sr,rand,begin+Math.floor(c*sr*.22),{amp:.12+rand()*.1,decay:.065+rand()*.04,freq:320+rand()*220,q:5,pan});
+    }
+  }
+}),.58);
+
 export const GENERATORS: Record<TrackId, Gen> = {
   rain,
   thunder,
@@ -494,6 +530,9 @@ export const GENERATORS: Record<TrackId, Gen> = {
   white,
   brown,
   music,
+  river,
+  'roof-rain':roofRain,
+  frogs,
 };
 
 /** Bake a track deterministically. */

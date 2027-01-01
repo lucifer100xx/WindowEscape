@@ -1,6 +1,6 @@
 # WindowEscape
 
-*Your window to somewhere else.* Cinematic virtual windows, ambient sound, weather, journeys and focus tools, all running in your browser. No accounts, no tracking, no uploads.
+*Your window to somewhere else.* Cinematic virtual windows, ambient sound, weather, journeys and focus tools, all running in your browser. No accounts or required media uploads. Your scenes, ambient sound generation, weather settings, presets and timers stay on-device. The site separately includes the existing ZeroStudio Stats page tracker.
 
 ## Run it
 
@@ -30,6 +30,15 @@ npm run preview      # serve dist/ locally on :4173
 
 - Serve `index.html` for unknown paths (SPA fallback), so `/play/…` links work.
 - Keep HTTP range requests enabled for `/media/` (most hosts do), so downloads can resume.
+
+## Living Window update (January 2027)
+- The original animated artwork remains the visual source. Choose a scene, then Weather and light for supported time-of-day choices, simulated weather moods or optional evolving weather. Manual weather changes stop the weather cycle.
+- Explore Bengal groups all eight existing Bangladesh settings; Bengali keywords such as পদ্মা or ঢাকা find them quickly.
+- Sound mixer includes original river water, tin-roof rain and pond frog ambience, plus independently controlled existing tracks.
+- Weather and light → Your window offers frame styles, drapes and room lighting; save a named preset for later replay.
+- Focus mode has fast Pomodoro schedules and a minimal timer; sleep mode starts playback and holds a dim screen when the timer finishes.
+- Automatic quality reacts to available device/battery/data-saving hints and sustained costly rendering, reducing resolution on prolonged severe frame cost. Manual Eco/Balanced/Cinematic profiles remain available.
+- Once the installable PWA shell is cached, all live scenes and original thumbnails work offline. Existing optional procedural video downloads remain available where the catalog includes them.
 
 ## Media
 

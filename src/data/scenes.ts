@@ -218,10 +218,10 @@ export const SCENES: SceneDefinition[] = [
     collection: 'bengal',
     recipe: 'bengal-monsoon',
     description: 'Monsoon rain drumming on a tin roof, banana leaves bending by the pond.',
-    audio: { tracks: ['rain', 'thunder', 'wind', 'birds'], defaults: mix({ rain: 0.7, wind: 0.2, thunder: 0.15 }) },
+    audio: { tracks: ['rain', 'roof-rain', 'thunder', 'wind', 'birds', 'frogs'], defaults: mix({ rain: 0.45, 'roof-rain': .4, wind: 0.2, thunder: 0.15 }) },
     time: { default: 'day', supported: ['day', 'dusk'] },
     weather: { supported: ['rain', 'fog', 'lightning'], defaults: { rain: 0.85, fog: 0.25 } },
-    tags: ['bengal', 'monsoon', 'rain', 'village', 'tin roof'],
+    tags: ['bengal', 'monsoon', 'rain', 'village', 'tin roof', 'বাংলাদেশ', 'গ্রাম', 'বর্ষা', 'বৃষ্টি'],
   }),
   scene({
     id: 'village-train-journey',
@@ -241,7 +241,7 @@ export const SCENES: SceneDefinition[] = [
         { at: 0.8, label: 'Evening light', time: 'dusk', scenery: 'paddy' },
       ],
     },
-    tags: ['bengal', 'train', 'paddy', 'journey', 'village'],
+    tags: ['bengal', 'train', 'paddy', 'journey', 'village', 'বাংলাদেশ', 'ট্রেন', 'ধানক্ষেত'],
   }),
   scene({
     id: 'padma-river',
@@ -250,7 +250,7 @@ export const SCENES: SceneDefinition[] = [
     collection: 'bengal',
     recipe: 'padma-river',
     description: 'A slow boat on a wide river, sails on the horizon, the far bank a thin green line.',
-    audio: { tracks: ['ocean', 'wind', 'birds', 'music'], defaults: mix({ ocean: 0.3, wind: 0.3, birds: 0.15 }) },
+    audio: { tracks: ['river', 'wind', 'birds', 'music'], defaults: mix({ river: 0.45, wind: 0.3, birds: 0.15 }) },
     time: { default: 'day', supported: ['dawn', 'day', 'dusk'] },
     weather: { supported: ['fog', 'rain'], defaults: { fog: 0.15 } },
     journey: {
@@ -261,7 +261,7 @@ export const SCENES: SceneDefinition[] = [
         { at: 0.8, label: 'Sunset crossing', time: 'dusk' },
       ],
     },
-    tags: ['bengal', 'river', 'boat', 'journey'],
+    tags: ['bengal', 'river', 'boat', 'journey', 'বাংলাদেশ', 'পদ্মা', 'নদী', 'নৌকা'],
   }),
   scene({
     id: 'sreemangal-tea-gardens',
@@ -273,7 +273,7 @@ export const SCENES: SceneDefinition[] = [
     audio: { tracks: ['birds', 'forest', 'wind', 'rain'], defaults: mix({ birds: 0.35, forest: 0.3, wind: 0.15 }) },
     time: { default: 'dawn', supported: ['dawn', 'day', 'dusk'] },
     weather: { supported: ['fog', 'rain'], defaults: { fog: 0.45 } },
-    tags: ['bengal', 'tea', 'hills', 'mist', 'nature'],
+    tags: ['bengal', 'tea', 'hills', 'mist', 'nature', 'বাংলাদেশ', 'শ্রীমঙ্গল', 'চা বাগান', 'পাহাড়'],
   }),
   scene({
     id: 'coxs-bazar',
@@ -285,7 +285,7 @@ export const SCENES: SceneDefinition[] = [
     audio: { tracks: ['ocean', 'wind', 'birds'], defaults: mix({ ocean: 0.65, wind: 0.25 }) },
     time: { default: 'dusk', supported: ['day', 'dusk', 'night'] },
     weather: { supported: ['fog'], defaults: {} },
-    tags: ['bengal', 'beach', 'sunset', 'ocean'],
+    tags: ['bengal', 'beach', 'sunset', 'ocean', 'বাংলাদেশ', 'কক্সবাজার', 'সমুদ্র'],
   }),
   scene({
     id: 'winter-morning',
@@ -297,7 +297,7 @@ export const SCENES: SceneDefinition[] = [
     audio: { tracks: ['birds', 'wind', 'forest'], defaults: mix({ birds: 0.3, wind: 0.15, forest: 0.15 }) },
     time: { default: 'dawn', supported: ['dawn', 'day'] },
     weather: { supported: ['fog', 'dust'], defaults: { fog: 0.7 } },
-    tags: ['bengal', 'winter', 'fog', 'mustard', 'morning'],
+    tags: ['bengal', 'winter', 'fog', 'mustard', 'morning', 'বাংলাদেশ', 'শীত', 'কুয়াশা', 'সরিষা'],
   }),
   scene({
     id: 'rural-night',
@@ -306,10 +306,10 @@ export const SCENES: SceneDefinition[] = [
     collection: 'bengal',
     recipe: 'rural-night',
     description: 'Crickets, fireflies over the pond, a lantern still lit in the next hut.',
-    audio: { tracks: ['crickets', 'wind', 'forest'], defaults: mix({ crickets: 0.55, wind: 0.15, forest: 0.15 }) },
+    audio: { tracks: ['crickets', 'frogs', 'wind', 'forest'], defaults: mix({ crickets: 0.45, frogs:.2, wind: 0.15, forest: 0.15 }) },
     time: { default: 'night', supported: ['dusk', 'night'] },
     weather: { supported: ['fog', 'rain'], defaults: { fog: 0.15 } },
-    tags: ['bengal', 'night', 'village', 'crickets', 'sleep'],
+    tags: ['bengal', 'night', 'village', 'crickets', 'sleep', 'বাংলাদেশ', 'গ্রাম', 'রাত', 'জোনাকি'],
   }),
   scene({
     id: 'dhaka-rain',
@@ -321,7 +321,7 @@ export const SCENES: SceneDefinition[] = [
     audio: { tracks: ['rain', 'city', 'thunder', 'music'], defaults: mix({ rain: 0.6, city: 0.35 }) },
     time: { default: 'dusk', supported: ['dusk', 'night'] },
     weather: { supported: ['rain', 'lightning', 'condensation', 'fog'], defaults: { rain: 0.7, condensation: 0.4 } },
-    tags: ['bengal', 'city', 'rain', 'evening'],
+    tags: ['bengal', 'city', 'rain', 'evening', 'বাংলাদেশ', 'ঢাকা', 'রিকশা', 'বৃষ্টি'],
   }),
 ];
 
@@ -358,6 +358,12 @@ export interface CuratedCollection {
 }
 
 export const CURATED: CuratedCollection[] = [
+  {
+    id: 'bangladesh-windows',
+    title: 'বাংলার জানালা · Bangladesh',
+    blurb: 'Eight animated windows into familiar landscapes.',
+    sceneIds: ['bengal-monsoon','padma-river','sreemangal-tea-gardens','dhaka-rain','winter-morning','village-train-journey','rural-night','coxs-bazar'],
+  },
   {
     id: 'deep-focus',
     title: 'Deep focus',

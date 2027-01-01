@@ -46,3 +46,19 @@ test('compact landscape mode keeps focus and player controls reachable',async({p
   expect(box!.x+box!.width).toBeLessThanOrEqual(vp.width);
   expect(box!.y+box!.height).toBeLessThanOrEqual(vp.height);
 });
+
+test('mobile: new weather and personal window controls remain accessible',async({page})=>{
+  await page.goto('/play/bengal-monsoon');
+  await page.getByRole('button',{name:'Weather and light'}).click();
+  const panel=page.getByRole('dialog',{name:'Atmosphere'});
+  await panel.getByRole('button',{name:'Rain shower'}).click();
+  await expect(panel.getByLabel('Rain',{exact:true})).toHaveValue('0.85');
+  await panel.getByRole('radiogroup',{name:'Window frame'}).getByRole('radio',{name:'Wood'}).click();
+  await panel.getByRole('radiogroup',{name:'Curtains'}).getByRole('radio',{name:'Drapes'}).click();
+  await expect(page.locator('[data-window-look="wood"]')).toHaveAttribute('data-curtain-look','drapes');
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
+  await panel.getByRole('button',{name:'Close Atmosphere'}).click();
+  await page.getByRole('button',{name:'Sound mixer'}).click();
+  const sound=page.getByRole('dialog',{name:'Sound'});
+  await expect(sound.getByLabel('Tin-roof rain')).toBeVisible();
+});

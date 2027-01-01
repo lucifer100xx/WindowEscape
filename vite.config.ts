@@ -36,11 +36,10 @@ export default defineConfig({
         ],
       },
       injectManifest: {
-        // The app shell only. Scene media and thumbnails are never precached:
-        // Video media is downloaded on request; animated scenes render live.
-        // Thumbnails are cached at runtime.
-        globPatterns: ['**/*.{js,css,html,woff2,svg}', 'icons/*.png'],
-        globIgnores: ['media/**', 'cinematic/**', 'thumbs/**', 'render.html', 'assets/render-*'],
+        // Shell + small, original animated scene previews. Large media and old
+        // cinematic variants are not precached; every live scene works offline.
+        globPatterns: ['**/*.{js,css,html,woff2,svg}', 'icons/*.png','thumbs/*.webp'],
+        globIgnores: ['media/**', 'cinematic/**', 'thumbs/*-cinematic.webp', 'render.html', 'assets/render-*'],
         maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
       },
       devOptions: { enabled: false },

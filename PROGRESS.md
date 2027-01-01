@@ -1,6 +1,6 @@
 # Progress
 
-Last updated: 2026-12-18
+Last updated: 2027-01-01
 
 ## Status
 
@@ -52,3 +52,31 @@ Phases 0–6 are done and verified: typecheck, production build, 65 unit tests a
 ## Native HD extension (27 Dec)
 Forest Cabin now has two new original native 1920×1080 codec variants, 24fps/480 frames/20s, with measured subtle motion and low loop-boundary differences. Old 480p/720p and Rainy Train 1080p assets are not modified. Added prepared-background export caching, bounded CPU encoder settings, verified master resume, actual MP4 codec identification and native media regression scripts. The cinematic photo mode remains a separate original still with live effects, not a claim of filmed video. Remaining HD motion loops: Midnight Tokyo and Ocean Retreat. See docs/V2-CINEMATIC.md for source evidence and exact hashes.
 Verification: 94/94 unit tests across 11 files; production build including PWA; native Forest Cabin four-frame cached/uncached pixel equivalence; independent 1080p decoder/codec/hash validation for both new files; actual Chromium desktop explicit 1080p selection, 1920×1080/20-second playback, SHA-verified download and offline replay passed. Full mobile/Firefox/Safari sweep not rerun at this checkpoint.
+
+## 2027-01-01 — Living Window (phase 1)
+- Preserves the restored procedural/animated main branch (05c8744); no photographic backgrounds added.
+- Scene-aware calmer, mist, rain and snow presets (only supported effects are shown); optional simulated three-minute weather moods during playback; manual overrides stop automatic weather and never auto-enable lightning.
+- Weather intensities interpolate smoothly while playing. Paused weather controls update the static frame immediately. Existing local-time selector remains available for supported times.
+- Replaced two stale cinematic-still browser checks with checks for the owner-requested animated-only catalog.
+
+## 2027-01-01 — Bangladesh collection (phase 2)
+The eight existing animated Bengal scenes are now highlighted together as বাংলার জানালা with Bengali and English discovery keywords; original IDs and saved favorites remain intact. Rain impact rings on pond/river surfaces, rooted sway in monsoon banana/palm and tea-garden/winter trees, plus animated original illustrated cycle rickshaws on Dhaka's wet street enhance the existing scenes. No footage or external media added.
+
+## 2027-01-01 — Ambient mixer (phase 3)
+Three original non-musical sound effects synthesized locally: soft river current/lapping, tin-roof rain impacts, sparse pond-frog croaks. Separate slider levels, existing independent mixer, and River/Monsoon/Village night quick mixes; default levels tailored to Padma, Bengal Monsoon and Rural Night. No new music or copyrighted recordings added. Existing generated-sound loop continuity tests cover new tracks automatically.
+
+## 2027-01-01 — Personal Window (phase 4)
+Original, open, wood, modern and arched window views; independent drapes/room lighting; names for saved scene presets, with appearance included in local preferences and backwards-compatible backup. Opening a saved preset restores exact atmosphere, sound and window design and disables automatic weather/time override. Existing favorites and custom media remain.
+
+## 2027-01-01 — Focus & Sleep (phase 5)
+Pomodoro quick schedules and minimal focus display. Sleep timer starts playback from its own user gesture, more duration choices, fade length clamped to session, and final dim state held after stopping until explicit restore/resume. Light changes interpolate; existing app-wide wall-clock timers and fullscreen are preserved.
+
+## 2027-01-01 — Adaptive rendering and offline (phase 6)
+Auto mode reacts to accessible low-battery/save-data hints and reduces FPS after sustained expensive frames, with a slow recovery to avoid oscillation; sustained severe frame costs also lower the automatic resolution tier. Explicit graphics presets remain manual. Canvas animation no longer keeps scheduling after a paused frame or when the tab is hidden; changes and visibility resume safely. Precache the small original thumbnails with the PWA shell so all animated windows and previews can open offline without video downloads. Legacy cinematic-still test assumptions were replaced with live-animation coverage. Existing original video playback, verified downloads and checksum downloader tests are retained.
+
+### Final verification (2027-01-01)
+- TypeScript typecheck: passed. Vitest: 90/90 across 14 files. Production PWA build: passed; 47 precache entries (~1007 KiB, including original thumbnails).
+- Chromium full run 35/39 passed; repaired legacy/stale expectations, lazy thumbnail decode and playlist route timer; first retry 8/9, then exact latest build 4/4 including playlist, offline Bengal, personal preset and mobile controls. All 40 distinct browser scenarios passed across the full and targeted reruns (not a single all-green run). Original 1080p downloads/replay, standard 480p download/removal, desktop and mobile, keyboard, accessibility, all 8 Bengal windows offline, named presets, weather, sleep and focus flows were exercised.
+- Actual production render captures inspected (Dhaka Rain, Padma wood/drape window); no JS runtime exceptions in those captures. Refined drape silhouette and rickshaw placement after visual inspection.
+- Actual phone hardware FPS, battery consumption, native background playback, Safari and Firefox remain unverified. Automatic resolution/FPS adaptation is tested by synthetic measured-cost inputs, not a hardware benchmark. The pre-existing site statistics tracker was preserved and documented; all newly added weather/audio/preferences run locally.
+- These are local source checkpoints on top of original animated main 05c8744. No remote push or deployment is implied by local testing.

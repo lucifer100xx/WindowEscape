@@ -1,10 +1,11 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
-import type { AppMode, SceneDefinition, TimeOfDay, WeatherKind, WeatherState } from '@/data/types';
+import type { AppMode, SceneDefinition, TimeOfDay, WeatherKind, WeatherState, WindowDesign } from '@/data/types';
 import type { PlaybackQuality } from '@/data/cinematic';
-import { WEATHER_KINDS } from '@/data/types';
+import { WEATHER_KINDS, ORIGINAL_WINDOW } from '@/data/types';
 import { sceneMixDefaults } from '@/data/registry';
 import { storage } from './persist';
+import { weatherForMood, type WeatherMood } from '@/engine/visual/living';
 
 export const EMPTY_WEATHER: WeatherState = { rain: 0, snow: 0, fog: 0, lightning: 0, condensation: 0, dust: 0 };
 
@@ -16,7 +17,7 @@ export interface JourneyState {
   active: boolean;
 }
 
-export interface PlayerState {
+export interface PlayerState extends WindowDesign {
   sceneId: string | null;
   playing: boolean;
   mode: AppMode;
@@ -25,6 +26,7 @@ export interface PlayerState {
   muted: boolean;
   weather: WeatherState;
   linkRain: boolean;
+  livingWeather: boolean;
   time: TimeOfDay;
   autoTime: boolean;
   brightness: number;
@@ -46,8 +48,11 @@ export interface PlayerState {
   toggleMute: () => void;
   setWeather: (k: WeatherKind, v: number) => void;
   setLinkRain: (on: boolean) => void;
+  setLivingWeather: (on: boolean) => void;
+  applyWeatherMood: (scene: SceneDefinition, mood: WeatherMood, automatic?: boolean) => void;
   setTime: (t: TimeOfDay, manual?: boolean) => void;
   setAutoTime: (on: boolean) => void;
+  setWindowDesign: (design: Partial<WindowDesign>) => void;
   setBrightness: (v: number) => void;
   setWarmth: (v: number) => void;
   setQuality: (q: PlaybackQuality) => void;
@@ -69,6 +74,7 @@ export function sceneWeather(scene: SceneDefinition): WeatherState {
 export const usePlayer = create<PlayerState>()(
   persist(
     (set, get) => ({
+      ...ORIGINAL_WINDOW,
       sceneId: null,
       playing: false,
       mode: 'escape',
@@ -77,6 +83,7 @@ export const usePlayer = create<PlayerState>()(
       muted: false,
       weather: { ...EMPTY_WEATHER },
       linkRain: false,
+      livingWeather: false,
       time: 'night',
       autoTime:false,
       brightness: 1,
@@ -93,6 +100,7 @@ export const usePlayer = create<PlayerState>()(
         const levels = s.linkRain && scene.weather.supported.includes('rain') ? {...mix,rain:sceneWeather(scene).rain} : mix;
         set({
           sceneId: scene.id,
+          ...ORIGINAL_WINDOW,
           levels,
           weather: sceneWeather(scene),
           time: scene.time.default,
@@ -112,11 +120,18 @@ export const usePlayer = create<PlayerState>()(
       toggleMute: () => set((s) => ({ muted: !s.muted })),
       setWeather: (k, v) => set((s) => {
         const value=Math.max(0,Math.min(1,v));
-        return { weather: {...s.weather,[k]:value}, ...(k==='rain' && s.linkRain ? {levels:{...s.levels,rain:value}} : {}) };
+        return { livingWeather: false, weather: {...s.weather,[k]:value}, ...(k==='rain' && s.linkRain ? {levels:{...s.levels,rain:value}} : {}) };
+      }),
+      setLivingWeather: on => set({livingWeather:on}),
+      applyWeatherMood: (scene, mood, automatic = false) => set(s => {
+        if (scene.id !== s.sceneId || (automatic && !s.livingWeather)) return {};
+        const weather = weatherForMood(scene, mood);
+        return {weather, livingWeather: automatic && s.livingWeather, ...(s.linkRain ? {levels:{...s.levels,rain:weather.rain}} : {})};
       }),
       setLinkRain: (on) => set((s) => ({linkRain:on, ...(on ? {levels:{...s.levels,rain:s.weather.rain}} : {})})),
       setTime: (t,manual=true) => set({time:t,...(manual?{autoTime:false}:{})}),
       setAutoTime:on=>set({autoTime:on}),
+      setWindowDesign: design=>set(design),
       setBrightness: (v) => set({ brightness: Math.max(0.2, Math.min(1.3, v)) }),
       setWarmth: (v) => set({ warmth: Math.max(-1, Math.min(1, v)) }),
       setQuality: (q) => set({ quality: q }),
@@ -142,11 +157,13 @@ export const usePlayer = create<PlayerState>()(
         muted: s.muted,
         weather: s.weather,
         linkRain: s.linkRain,
+        livingWeather: s.livingWeather,
         time: s.time,
         autoTime:s.autoTime,
         brightness: s.brightness,
         warmth: s.warmth,
         quality: s.quality,
+        windowLook:s.windowLook, curtainLook:s.curtainLook, roomLight:s.roomLight,
         journey: { ...s.journey, active: false },
         lastActive: s.lastActive,
       }),

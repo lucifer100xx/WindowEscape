@@ -149,7 +149,7 @@ function Player({ sceneId }: { sceneId: string }) {
   const scenery = scene?.journey ? (journeyStage?.scenery ?? scene.journey.stages[0]?.scenery) : undefined;
 
   // Sleep dimming.
-  const sleepDim = sleep.endsAt && sleep.startedAt && sleep.dim ? sleepDimFactor(now, sleep.startedAt, sleep.endsAt) : 1;
+  const sleepDim = sleep.finishedDim ? .25 : sleep.endsAt && sleep.startedAt && sleep.dim ? sleepDimFactor(now, sleep.startedAt, sleep.endsAt) : 1;
 
   // Router updates render asynchronously, so quick repeated presses step from
   // the scene we last asked for rather than the one still on screen.
@@ -295,8 +295,10 @@ function Player({ sceneId }: { sceneId: string }) {
           verifiedVideo={dl?.status === 'complete'}
           verifiedQuality={dl?.status === 'complete' && VIDEO_QUALITIES.includes(dl.quality as VideoQuality) ? dl.quality as VideoQuality : undefined}
           profile={profile}
+          adaptive={settings.performance==='auto'}
           reducedMotion={reducedMotion}
           allowLightning={lightningAllowed}
+          design={{windowLook:p.windowLook,curtainLook:p.curtainLook,roomLight:p.roomLight}}
           speed={p.journey.active ? 1 : scene.journey ? 0.6 : 1}
           onLightning={onLightning}
           onSource={setSource}

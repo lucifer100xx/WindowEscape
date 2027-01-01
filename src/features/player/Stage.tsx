@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import type { SceneDefinition, TimeOfDay, VideoQuality, VideoSource, WeatherState } from '@/data/types';
+import type { SceneDefinition, TimeOfDay, VideoQuality, VideoSource, WeatherState, WindowDesign } from '@/data/types';
 import { EnvironmentRenderer } from '@/engine/visual/renderer';
 import type { ProfileSettings } from '@/engine/visual/profiles';
 import { pickSource, resolveMediaUrl } from '@/offline/downloads';
@@ -29,9 +29,11 @@ export interface StageProps {
   verifiedVideo?: boolean;
   verifiedQuality?: VideoQuality;
   profile: ProfileSettings;
+  adaptive?:boolean;
   reducedMotion: boolean;
   allowLightning: boolean;
   speed?: number;
+  design?:WindowDesign;
   onLightning?: (power: number) => void;
   onSource?: (s: StageSource) => void;
   onError?: (message: string) => void;
@@ -83,7 +85,7 @@ export function Stage(p: StageProps) {
     if (!bgRef.current || !fgRef.current) return;
     let r: EnvironmentRenderer;
     try {
-      r = new EnvironmentRenderer({ bg: bgRef.current, fg: fgRef.current, profile: cb.current.profile, reducedMotion: cb.current.reducedMotion });
+      r = new EnvironmentRenderer({ bg: bgRef.current, fg: fgRef.current, profile: cb.current.profile, reducedMotion: cb.current.reducedMotion,adaptive:cb.current.adaptive });
     } catch (err) {
       cb.current.onError?.(err instanceof Error ? err.message : 'Visuals could not start on this device.');
       return;
@@ -99,7 +101,7 @@ export function Stage(p: StageProps) {
   }, []);
 
   // Scene / time / scenery, with a crossfade from a snapshot of the old frame.
-  const sceneKey = [p.scene.id,p.time,p.scenery ?? '',artReady ? artPath : 'live'].join('|');
+  const sceneKey = [p.scene.id,p.time,p.scenery ?? '',artReady ? artPath : 'live',JSON.stringify(p.design??{})].join('|');
   const lastKey = useRef<string | null>(null);
   useEffect(() => {
     const r = rendererRef.current;
@@ -123,6 +125,7 @@ export function Stage(p: StageProps) {
       time: p.time,
       scenery: p.scenery,
       seed: hashString(p.scene.id),
+      design:p.design,
       photoWindow: artReady && art?.window ? {width:art.width,height:art.height,rect:art.window} : undefined,
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -171,6 +174,7 @@ export function Stage(p: StageProps) {
   }, [p.weather, p.allowLightning, p.reducedMotion]);
   useEffect(() => rendererRef.current?.setPlaying(p.playing), [p.playing]);
   useEffect(() => rendererRef.current?.setProfile(p.profile), [p.profile]);
+  useEffect(()=>rendererRef.current?.setAdaptive(!!p.adaptive),[p.adaptive]);
   useEffect(() => rendererRef.current?.setReducedMotion(p.reducedMotion), [p.reducedMotion]);
   useEffect(() => rendererRef.current?.setSpeed(p.speed ?? 1), [p.speed]);
 
@@ -200,6 +204,9 @@ export function Stage(p: StageProps) {
       className={cn('absolute inset-0 overflow-hidden bg-black', p.className)}
       style={boost > 1 ? { filter: `brightness(${boost})` } : undefined}
       aria-hidden
+      data-window-look={p.design?.windowLook??'original'}
+      data-curtain-look={p.design?.curtainLook??'original'}
+      data-room-light={p.design?.roomLight??'original'}
     >
       <canvas ref={bgRef} className={cn('absolute inset-0 h-full w-full', videoBg && 'invisible')} />
       {artPath && <img key={artPath} ref={artRef} src={artPath} alt="" data-testid="cinematic-art" onLoad={(e) => { lastDecodedArt.current=e.currentTarget; setReadyArt(artPath); }} onError={() => setFailedArt(artPath)} data-paused={!p.playing} className={cn('absolute inset-0 h-full w-full object-cover', artReady ? 'opacity-100' : 'opacity-0', !p.reducedMotion && p.profile.id !== 'eco' && 'cinematic-drift')} />}
@@ -227,7 +234,7 @@ export function Stage(p: StageProps) {
           style={{ background: p.warmth > 0 ? '#ff8a2a' : '#2a7bff', opacity: Math.abs(p.warmth) * 0.45 }}
         />
       )}
-      {dim < 1 && <div className="pointer-events-none absolute inset-0 bg-black" style={{ opacity: 1 - dim }} />}
+      {dim < 1 && <div className="pointer-events-none absolute inset-0 bg-black" style={{ opacity: 1 - dim,transition:p.reducedMotion?undefined:'opacity 2s linear' }} />}
       <canvas ref={fadeRef} className="pointer-events-none absolute inset-0 h-full w-full opacity-0" />
     </div>
   );

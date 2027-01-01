@@ -19,9 +19,9 @@ test('every thumbnail is a real image, not a placeholder', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('tab', { name: 'All' }).click();
   const broken = await page.evaluate(async () => {
-    const imgs = [...document.querySelectorAll<HTMLImageElement>('img[src^="/thumbs/"]')];
-    await Promise.all(imgs.map((i) => i.decode().catch(() => undefined)));
-    return imgs.filter((i) => i.naturalWidth === 0).map((i) => i.src);
+    const urls=[...new Set([...document.querySelectorAll<HTMLImageElement>('img[src^="/thumbs/"]')].map(i=>i.src))];
+    const results=await Promise.all(urls.map(async src=>{const img=new Image();img.src=src;await img.decode().catch(()=>undefined);return img.naturalWidth===0?src:null;}));
+    return results.filter(Boolean);
   });
   expect(broken).toEqual([]);
 });
@@ -34,13 +34,19 @@ for (const path of ['/', '/collection', '/settings', '/create']) {
   });
 }
 
-test('featured hero preserves cinematic artwork instead of covering it with the old live renderer',async({page})=>{
+test('featured hero preserves the original animated renderer',async({page})=>{
   await page.goto('/settings');
   await page.getByRole('radio',{name:'Cinematic',exact:true}).click();
   await page.getByRole('link',{name:'Explore',exact:true}).click();
   const hero=page.locator('section[aria-labelledby="featured-title"]');
-  const art=hero.getByTestId('cinematic-art');
-  await expect(art).toBeVisible({timeout:15000});
-  await expect.poll(()=>art.evaluate((i:HTMLImageElement)=>i.naturalWidth)).toBeGreaterThan(1400);
-  await expect(art).toHaveCSS('opacity','1');
+  await expect(hero.getByTestId('stage-foreground')).toBeVisible({timeout:15000});
+  await expect(hero.getByTestId('cinematic-art')).toHaveCount(0);
+});
+
+test('Bangladesh collection is searchable with Bengali words',async({page})=>{
+  await page.goto('/');
+  await expect(page.getByRole('heading',{name:/বাংলার জানালা/})).toBeVisible();
+  await page.getByLabel('Search scenes').fill('পদ্মা');
+  await expect(page.getByRole('heading',{name:'1 scene'})).toBeVisible();
+  await expect(page.getByRole('link',{name:/Padma River/})).toBeVisible();
 });

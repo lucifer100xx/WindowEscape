@@ -1,6 +1,6 @@
 import { hex, mix, rgba, type RGB } from '@/lib/color';
 import { mulberry32, pick } from '@/lib/rng';
-import { drawTiled, makeSurface, radialGlow, releaseSurface, scrollOffset } from '../canvas';
+import { drawTiled, makeSurface, phase, radialGlow, releaseSurface, scrollOffset } from '../canvas';
 import { depthColor } from '../palettes';
 import type { AnyCanvas, Canvas2D, FrameState, Layer, PrepareEnv } from '../types';
 
@@ -26,6 +26,8 @@ export interface TreeOptions {
   color?: RGB;
   /** Utility poles with sagging wires at this spacing (px). */
   poles?: number;
+  /** Gently shear an isolated foreground foliage layer around its rooted base. */
+  sway?: boolean;
 }
 
 type Ctx = Canvas2D;
@@ -336,7 +338,14 @@ export class TreeLayer implements Layer {
   draw(ctx: Canvas2D, f: FrameState) {
     if (!this.tile) return;
     const off = scrollOffset(f, this.tileW, this.o.scroll ?? 0);
-    drawTiled(ctx, this.tile, this.tileW, this.h, 0, off, f.w);
+    if(this.o.sway){
+      ctx.save();
+      const sway=(Math.sin(phase(f,.18)*Math.PI*2)*.008+Math.sin(phase(f,.3)*Math.PI*2)*.004)*(1+2*f.rain);
+      ctx.transform(1,0,sway,1,-sway*this.o.base*f.h,0);
+      // Include an extra repeat on either side to cover sheared edges.
+      drawTiled(ctx,this.tile,this.tileW,this.h,0,off+this.tileW,f.w+this.tileW);
+      ctx.restore();
+    }else drawTiled(ctx, this.tile, this.tileW, this.h, 0, off, f.w);
     const lamps = f.palette.lamps;
     if (lamps > 0.05 && this.lanterns.length) {
       const k = 0.85 + f.flicker * 0.15;

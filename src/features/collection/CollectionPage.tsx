@@ -1,3 +1,4 @@
+import { ORIGINAL_WINDOW } from '@/data/types';
 import {PlaylistPanel} from './PlaylistPanel';
 import { useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router';
@@ -41,7 +42,7 @@ function Grid({ scenes }: { scenes: SceneDefinition[] }) {
 
 export function applyScenePreset(p: ScenePreset, scene: SceneDefinition) {
   usePlayer.getState().loadScene(scene);
-  usePlayer.setState({ levels: p.levels, master: p.master, weather: p.weather, time: p.time, brightness: p.brightness, warmth: p.warmth });
+  usePlayer.setState({ levels: p.levels, master: p.master, weather: p.weather, time: p.time, brightness: p.brightness, warmth: p.warmth, windowLook:p.windowLook??ORIGINAL_WINDOW.windowLook,curtainLook:p.curtainLook??ORIGINAL_WINDOW.curtainLook,roomLight:p.roomLight??ORIGINAL_WINDOW.roomLight, autoTime:false,livingWeather:false,linkRain:false });
 }
 
 export function CollectionPage() {
